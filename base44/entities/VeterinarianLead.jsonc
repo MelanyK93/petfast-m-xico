@@ -1,0 +1,44 @@
+{
+  "name": "VeterinarianLead",
+  "type": "object",
+  "properties": {
+    "vet_name": {
+      "type": "string"
+    },
+    "clinic_name": {
+      "type": "string"
+    },
+    "city": {
+      "type": "string",
+      "enum": [
+        "CDMX",
+        "Quer\u00e9taro"
+      ]
+    },
+    "phone": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "license_number": {
+      "type": "string"
+    },
+    "request_type": {
+      "type": "string",
+      "enum": [
+        "Muestras",
+        "Informaci\u00f3n de precios",
+        "Ser distribuidor"
+      ]
+    }
+  },
+  "required": [
+    "vet_name",
+    "clinic_name",
+    "city",
+    "phone",
+    "email",
+    "request_type"
+  ]
+}

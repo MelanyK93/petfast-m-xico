@@ -63,9 +63,9 @@ module.exports = {
   			}
   		},
   		fontFamily: {
-  			heading: ['var(--font-heading)'],
-  			body: ['var(--font-body)'],
-  			display: ['var(--font-display)'],
+  			heading: ['"Plus Jakarta Sans"', 'var(--font-heading)', 'sans-serif'],
+  			body: ['Inter', 'var(--font-body)', 'sans-serif'],
+  			display: ['"Plus Jakarta Sans"', 'var(--font-display)', 'sans-serif'],
   			mono: ['var(--font-mono)']
   		},
   		keyframes: {

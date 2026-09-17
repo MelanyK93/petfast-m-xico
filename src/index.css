@@ -2,6 +2,18 @@
 @tailwind components;
 @tailwind utilities;
 
+html {
+  scroll-behavior: smooth;
+}
+
+@keyframes petfast-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-petfast-marquee {
+  animation: petfast-marquee 22s linear infinite;
+}
+
 @layer base {
   :root {
     --background: 0 0% 100%;

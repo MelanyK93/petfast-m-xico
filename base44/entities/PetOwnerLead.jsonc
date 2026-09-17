@@ -1,0 +1,52 @@
+{
+  "name": "PetOwnerLead",
+  "type": "object",
+  "properties": {
+    "full_name": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "city": {
+      "type": "string",
+      "enum": [
+        "CDMX",
+        "Quer\u00e9taro"
+      ]
+    },
+    "pet_type": {
+      "type": "string",
+      "enum": [
+        "Perro",
+        "Gato",
+        "Ambos"
+      ]
+    },
+    "products_interested": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "Mobility",
+          "Multivitamin",
+          "Dental",
+          "Calming",
+          "Omega"
+        ]
+      }
+    },
+    "quiz_recommended_product": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "full_name",
+    "email",
+    "phone",
+    "city"
+  ]
+}
