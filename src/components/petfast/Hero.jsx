@@ -3,6 +3,8 @@ import { Image } from "@/components/ui/image";
 import { IMAGES } from "./productsData";
 import { PlayCircle } from "lucide-react";
 
+const STRIP_VIDEO = "https://media.base44.com/videos/public/6aac1c5e7b793acd1314051e/8bb87ee0a_Strip_dissolving_loop.mp4";
+
 export default function Hero({ scrollToId }) {
   return (
     <section className="relative pt-32 pb-16 md:pt-44 md:pb-24 px-4 sm:px-6 overflow-hidden bg-white">
@@ -50,13 +52,20 @@ export default function Hero({ scrollToId }) {
           <div className="rounded-3xl overflow-hidden shadow-2xl bg-slate-50">
             <Image src={IMAGES.lineup} alt="Línea completa de suplementos PETFAST" className="w-full aspect-[4/5]" fittingType="fit" />
           </div>
-          <div className="absolute -bottom-6 -left-6 bg-white rounded-2xl shadow-xl p-4 flex items-center gap-3 border border-black/5">
-            <div className="w-14 h-14 rounded-xl bg-slate-100 flex items-center justify-center">
-              <PlayCircle className="w-7 h-7 text-[#005CB9]" />
+          <div className="absolute -bottom-8 -left-4 sm:-left-8 bg-white rounded-2xl shadow-xl p-3 border border-black/5 w-44 sm:w-52">
+            <div className="rounded-xl overflow-hidden bg-slate-100 mb-2">
+              <video
+                src={STRIP_VIDEO}
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="w-full h-20 sm:h-24 object-cover"
+              />
             </div>
-            <div>
-              <p className="text-xs font-bold text-slate-800">Video 8s — próximamente</p>
-              <p className="text-[11px] text-slate-500">La lámina disolviéndose</p>
+            <div className="flex items-center gap-1.5 px-1">
+              <PlayCircle className="w-4 h-4 text-[#005CB9] flex-shrink-0" />
+              <p className="text-[11px] font-bold text-slate-800 leading-tight">Se disuelve en segundos</p>
             </div>
           </div>
         </div>
