@@ -1,4 +1,5 @@
 import React from "react";
+import { Image } from "@/components/ui/image";
 import { PRODUCTS, IMAGES } from "./productsData";
 import { Star, PawPrint, ShieldCheck, Stethoscope, Award, ArrowRight, PlayCircle } from "lucide-react";
 
@@ -83,33 +84,14 @@ export default function PetOwnerHero({ scrollToId }) {
           </div>
         </div>
 
-        {/* Columna derecha: mascotas agrupadas sin marcos */}
-        <div className="relative h-[420px] md:h-[520px] flex items-center justify-center">
-          <div className="relative w-full h-full max-w-md mx-auto">
-            {/* Mascota central grande */}
-            <img
-              src={PRODUCTS[0].mascot}
-              alt={PRODUCTS[0].mascotName}
-              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 md:w-80 h-auto object-contain z-20"
-              style={{ mixBlendMode: "screen" }}
-            />
-
-            {/* Mascotas alrededor, agrupadas */}
-            {[
-              { p: PRODUCTS[1], pos: "top-0 left-0", size: "w-28 md:w-36", delay: "0s" },
-              { p: PRODUCTS[2], pos: "top-2 right-0", size: "w-24 md:w-32", delay: "0.5s" },
-              { p: PRODUCTS[3], pos: "bottom-0 left-2", size: "w-24 md:w-32", delay: "1s" },
-              { p: PRODUCTS[4], pos: "bottom-2 right-0", size: "w-28 md:w-36", delay: "1.5s" },
-            ].map((m, i) => (
-              <img
-                key={i}
-                src={m.p.mascot}
-                alt={m.p.mascotName}
-                className={`absolute ${m.pos} ${m.size} h-auto object-contain z-10 animate-bounce`}
-                style={{ mixBlendMode: "screen", animationDuration: "3s", animationDelay: m.delay, animationIterationCount: "infinite" }}
-              />
-            ))}
-          </div>
+        {/* Columna derecha: imagen promocional del lanzamiento */}
+        <div className="relative flex items-center justify-center">
+          <Image
+            src="https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/061cad470_Lonamantapetfastbimedalanzamiento.png"
+            alt="PETFAST - El futuro en suplementos"
+            fittingType="fit"
+            className="w-full max-w-lg rounded-2xl shadow-2xl"
+          />
         </div>
       </div>
 
