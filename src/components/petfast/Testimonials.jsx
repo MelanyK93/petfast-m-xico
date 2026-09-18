@@ -25,6 +25,41 @@ const TESTIMONIALS = [
     thumb: IMAGES.mascots,
     video: null,
   },
+  {
+    name: "Sofía",
+    role: "Dueña de French Bulldog",
+    quote: "Mi perro no tomaba pastillas. Con PETFAST se acabó el estrés diario.",
+    thumb: IMAGES.poster1,
+    video: "https://media.base44.com/videos/public/6aac1c5e7b793acd1314051e/65a79b960_MicrosoftTeams-video1.mp4",
+  },
+  {
+    name: "Dr. Luis",
+    role: "MVZ, CDMX",
+    quote: "La adherencia mejoró notablemente en mis pacientes geriátricos.",
+    thumb: IMAGES.poster2,
+    video: "https://media.base44.com/videos/public/6aac1c5e7b793acd1314051e/d1daaa172_MicrosoftTeams-video6.mp4",
+  },
+  {
+    name: "Valeria",
+    role: "Dueña de Beagle",
+    quote: "Lo administro en segundos, sin agua ni forcejeo. Increíble.",
+    thumb: IMAGES.mascots,
+    video: "https://media.base44.com/videos/public/6aac1c5e7b793acd1314051e/453f250ff_MicrosoftTeams-video5.mp4",
+  },
+  {
+    name: "Andrés",
+    role: "Dueño de Pomerania",
+    quote: "Mi perrita lo recibe como un premio, no como medicina.",
+    thumb: IMAGES.poster1,
+    video: "https://media.base44.com/videos/public/6aac1c5e7b793acd1314051e/9cce76e20_MicrosoftTeams-video2.mp4",
+  },
+  {
+    name: "Dra. Karen",
+    role: "MVZ, Querétaro",
+    quote: "La presentación en lámina cambia la experiencia para dueños y mascotas.",
+    thumb: IMAGES.poster2,
+    video: "https://media.base44.com/videos/public/6aac1c5e7b793acd1314051e/e1e6291fe_MicrosoftTeams-video.mp4",
+  },
 ];
 
 export default function Testimonials() {
