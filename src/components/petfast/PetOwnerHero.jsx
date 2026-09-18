@@ -3,7 +3,7 @@ import { Image } from "@/components/ui/image";
 import { PRODUCTS, IMAGES } from "./productsData";
 import { Star, PawPrint, ShieldCheck, Stethoscope, Award, ArrowRight, PlayCircle } from "lucide-react";
 
-const STRIP_VIDEO = "https://media.base44.com/videos/public/6aac1c5e7b793acd1314051e/8bb87ee0a_Strip_dissolving_loop.mp4";
+const STRIP_VIDEO = "https://media.base44.com/videos/public/6aac1c5e7b793acd1314051e/c1f0d96f4_MicrosoftTeams-video.mp4";
 
 const TRUST_BADGES = [
   { icon: Stethoscope, text: "Recomendado por veterinarios" },
