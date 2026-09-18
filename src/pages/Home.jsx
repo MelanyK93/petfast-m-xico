@@ -1,7 +1,9 @@
 import React, { useState } from "react";
 import Header from "@/components/petfast/Header";
 import Portal from "@/components/petfast/Portal";
-import Hero from "@/components/petfast/Hero";
+import PetOwnerHero from "@/components/petfast/PetOwnerHero";
+import HowItWorks from "@/components/petfast/HowItWorks";
+import MascotFamily from "@/components/petfast/MascotFamily";
 import WhyPetfast from "@/components/petfast/WhyPetfast";
 import ProductLine from "@/components/petfast/ProductLine";
 import VitalityQuiz from "@/components/petfast/VitalityQuiz";
@@ -33,21 +35,42 @@ export default function Home() {
     scrollToId("cupon");
   };
 
+  const handleMascotSelect = (productId) => {
+    if (productId) {
+      setPreselectedProduct(productId);
+      scrollToId("cupon");
+    } else {
+      scrollToId("quiz");
+    }
+  };
+
   return (
     <div className="bg-white">
       {showPortal && <Portal onSelect={handlePortalSelect} />}
       <Header mode={mode} setMode={setMode} scrollToId={scrollToId} />
-      <Hero scrollToId={scrollToId} />
-      <WhyPetfast />
-      <ProductLine />
-      <VitalityQuiz onFinish={handleQuizFinish} />
-      <Testimonials />
-      <section id="cupon" className="scroll-mt-20 py-20 px-4 sm:px-6 bg-slate-50">
-        <CouponForm preselectedProduct={preselectedProduct} />
-      </section>
-      <VetSection />
-      <TrustSection />
-      <FAQ />
+
+      {mode === "b2c" ? (
+        <>
+          <PetOwnerHero scrollToId={scrollToId} />
+          <HowItWorks />
+          <MascotFamily onSelectProduct={handleMascotSelect} />
+          <WhyPetfast />
+          <ProductLine />
+          <VitalityQuiz onFinish={handleQuizFinish} />
+          <Testimonials />
+          <section id="cupon" className="scroll-mt-20 py-20 px-4 sm:px-6 bg-slate-50">
+            <CouponForm preselectedProduct={preselectedProduct} />
+          </section>
+        </>
+      ) : (
+        <>
+          <VetSection />
+          <ProductLine />
+          <TrustSection />
+          <FAQ />
+        </>
+      )}
+
       <Footer />
     </div>
   );
