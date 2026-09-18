@@ -16,12 +16,6 @@ const TESTIMONIALS = [
     video: "https://media.base44.com/videos/public/6aac1c5e7b793acd1314051e/bf02cb4a2_MicrosoftTeams-video.mp4",
   },
   {
-    name: "Carlos",
-    role: "Dueño de gato senior",
-    quote: "Mi gato es exigente con todo, pero las láminas Mobility se disuelven antes de que se dé cuenta.",
-    video: "https://media.base44.com/videos/public/6aac1c5e7b793acd1314051e/c1f0d96f4_MicrosoftTeams-video.mp4",
-  },
-  {
     name: "Sofía",
     role: "Dueña de French Bulldog",
     quote: "Mi perro no tomaba pastillas. Con PETFAST se acabó el estrés diario.",
@@ -32,24 +26,6 @@ const TESTIMONIALS = [
     role: "MVZ, CDMX",
     quote: "La adherencia mejoró notablemente en mis pacientes geriátricos.",
     video: "https://media.base44.com/videos/public/6aac1c5e7b793acd1314051e/d1daaa172_MicrosoftTeams-video6.mp4",
-  },
-  {
-    name: "Valeria",
-    role: "Dueña de Beagle",
-    quote: "Lo administro en segundos, sin agua ni forcejeo. Increíble.",
-    video: "https://media.base44.com/videos/public/6aac1c5e7b793acd1314051e/453f250ff_MicrosoftTeams-video5.mp4",
-  },
-  {
-    name: "Andrés",
-    role: "Dueño de Pomerania",
-    quote: "Mi perrita lo recibe como un premio, no como medicina.",
-    video: "https://media.base44.com/videos/public/6aac1c5e7b793acd1314051e/9cce76e20_MicrosoftTeams-video2.mp4",
-  },
-  {
-    name: "Dra. Karen",
-    role: "MVZ, Querétaro",
-    quote: "La presentación en lámina cambia la experiencia para dueños y mascotas.",
-    video: "https://media.base44.com/videos/public/6aac1c5e7b793acd1314051e/e1e6291fe_MicrosoftTeams-video.mp4",
   },
 ];
 
