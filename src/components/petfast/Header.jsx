@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Menu, X, PawPrint, Stethoscope } from "lucide-react";
+import { IMAGES } from "./productsData";
 
 const NAV_LINKS = [
   { label: "Productos", id: "productos" },
@@ -22,13 +23,8 @@ export default function Header({ mode, setMode, scrollToId }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <span className="font-heading font-extrabold text-[#E4002B] text-lg tracking-tight">Bimeda</span>
-          <span className="h-5 w-px bg-black/10" />
-          <span
-            className="font-heading font-extrabold text-white text-sm px-3 py-1 rounded-full"
-            style={{ background: "linear-gradient(90deg,#005CB9,#F39200)" }}
-          >
-            PETFAST
-          </span>
+          <span className="h-6 w-px bg-black/10" />
+          <img src={IMAGES.logo} alt="PETFAST" className="h-9 w-auto" />
         </div>
 
         <nav className="hidden lg:flex items-center gap-7">

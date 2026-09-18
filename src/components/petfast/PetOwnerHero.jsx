@@ -36,9 +36,11 @@ export default function PetOwnerHero({ scrollToId }) {
             <span className="text-sm font-semibold text-white/90">Únete a miles de mascotas felices</span>
           </div>
 
-          <span className="inline-block text-xs font-bold uppercase tracking-widest text-white/80 mb-3">
-            Bimeda · Global Excellence in Animal Health
-          </span>
+          <div className="flex items-center gap-3 mb-4">
+            <span className="font-heading font-extrabold text-[#E4002B] text-lg tracking-tight">Bimeda</span>
+            <span className="h-5 w-px bg-white/30" />
+            <img src={IMAGES.logo} alt="PETFAST" className="h-10 w-auto" />
+          </div>
           <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl font-extrabold leading-[1.05] mb-5">
             Se disuelve en segundos.
             <br />

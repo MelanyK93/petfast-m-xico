@@ -1,5 +1,6 @@
 import React from "react";
 import { PawPrint, Stethoscope, ArrowRight } from "lucide-react";
+import { IMAGES } from "./productsData";
 
 export default function Portal({ onSelect }) {
   return (
@@ -34,11 +35,8 @@ export default function Portal({ onSelect }) {
         </span>
       </button>
 
-      <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-white font-heading font-extrabold text-xs px-3 py-1.5 rounded-full shadow-lg z-10"
-        style={{ background: "linear-gradient(90deg,#005CB9,#F39200)" }}
-      >
-        PETFAST
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 shadow-2xl">
+        <img src={IMAGES.logo} alt="PETFAST" className="h-14 md:h-20 w-auto" />
       </div>
     </div>
   );

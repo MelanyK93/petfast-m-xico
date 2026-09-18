@@ -13,6 +13,7 @@ export const IMAGES = {
   mascotDental: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/64ae73e64_PETFAST-Dentalstrips.png",
   mascotCalming: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/897436174_PETFAST-Calmingstrips.png",
   mascotOmega: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/d91b2f7a1_PETFAST-omega.png",
+  logo: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/b715e24b6_LOGOPETFAST.png",
 };
 
 export const PRODUCTS = [

@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Instagram, Facebook, Mail, Phone } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { IMAGES } from "./productsData";
 
 export default function Footer() {
   const [open, setOpen] = useState(false);
@@ -12,13 +13,8 @@ export default function Footer() {
           <div className="flex items-center gap-2 mb-3">
             <span className="font-heading font-extrabold text-[#E4002B] text-lg">Bimeda</span>
           </div>
-          <p className="text-sm leading-relaxed">Global Excellence in Animal Health.</p>
-          <span
-            className="inline-block mt-3 font-heading font-extrabold text-white text-xs px-3 py-1 rounded-full"
-            style={{ background: "linear-gradient(90deg,#005CB9,#F39200)" }}
-          >
-            PETFAST
-          </span>
+          <p className="text-sm leading-relaxed mb-3">Global Excellence in Animal Health.</p>
+          <img src={IMAGES.logo} alt="PETFAST" className="h-12 w-auto" />
         </div>
 
         <div>
