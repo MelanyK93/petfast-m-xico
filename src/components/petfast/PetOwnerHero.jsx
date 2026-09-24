@@ -1,5 +1,4 @@
 import React from "react";
-import { Image } from "@/components/ui/image";
 import { PRODUCTS, IMAGES } from "./productsData";
 import { Star, PawPrint, ShieldCheck, Stethoscope, Award, ArrowRight, PlayCircle } from "lucide-react";
 
@@ -86,11 +85,10 @@ export default function PetOwnerHero({ scrollToId }) {
 
         {/* Columna derecha: imagen promocional del lanzamiento */}
         <div className="relative flex items-center justify-center">
-          <Image
+          <img
             src="https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/061cad470_Lonamantapetfastbimedalanzamiento.png"
             alt="PETFAST - El futuro en suplementos"
-            fittingType="fit"
-            className="w-full max-w-lg rounded-2xl shadow-2xl"
+            className="w-full max-w-lg h-auto rounded-2xl shadow-2xl object-contain"
           />
         </div>
       </div>
