@@ -1,104 +1,105 @@
 import React from "react";
-import { PRODUCTS, IMAGES } from "./productsData";
-import { Star, PawPrint, ShieldCheck, Stethoscope, Award, ArrowRight, PlayCircle } from "lucide-react";
-
-const STRIP_VIDEO = "https://media.base44.com/videos/public/6aac1c5e7b793acd1314051e/c1f0d96f4_MicrosoftTeams-video.mp4";
-
-const TRUST_BADGES = [
-  { icon: Stethoscope, text: "Recomendado por veterinarios" },
-  { icon: ShieldCheck, text: "Tecnología única en México" },
-  { icon: Award, text: "Respaldo Bimeda" },
-];
+import { IMAGES } from "./productsData";
+import { ArrowRight, PawPrint, Heart, Sparkles } from "lucide-react";
 
 export default function PetOwnerHero({ scrollToId }) {
   return (
-    <section className="relative pt-28 pb-20 md:pt-36 md:pb-24 px-4 sm:px-6 overflow-hidden min-h-[85vh] flex items-center">
-      {/* Video de fondo con overlay de gradiente para legibilidad */}
-      <div className="absolute inset-0 overflow-hidden">
-        <video
-          src={STRIP_VIDEO}
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="w-full h-full object-cover opacity-50"
-        />
-        <div
-          className="absolute inset-0"
-          style={{ background: "linear-gradient(135deg, rgba(0,92,185,0.55) 0%, rgba(14,123,214,0.35) 40%, rgba(243,146,0,0.55) 100%)" }}
-        />
+    <section className="relative pt-28 pb-32 md:pt-36 md:pb-44 px-4 sm:px-6 overflow-hidden bg-[#1a263c]">
+      {/* Blobs decorativos */}
+      <div className="absolute top-10 right-[-40px] w-80 h-80 rounded-full opacity-25 blur-3xl" style={{ background: "#7e57c2" }} />
+      <div className="absolute bottom-10 left-[-60px] w-96 h-96 rounded-full opacity-20 blur-3xl" style={{ background: "#f98c56" }} />
+      <div className="absolute top-1/3 left-1/2 w-64 h-64 rounded-full opacity-10 blur-3xl" style={{ background: "#4fc3f7" }} />
+
+      {/* Huellas flotantes */}
+      <PawPrint className="absolute top-32 left-[8%] w-7 h-7 text-white/10 rotate-[20deg]" />
+      <PawPrint className="absolute bottom-40 right-[12%] w-6 h-6 text-white/10 -rotate-[15deg]" />
+      <PawPrint className="absolute top-1/2 left-[4%] w-5 h-5 text-white/10 rotate-[45deg]" />
+      <PawPrint className="absolute top-24 right-[40%] w-4 h-4 text-white/10 -rotate-[30deg]" />
+
+      {/* Badge burbuja */}
+      <div className="absolute top-28 right-4 md:right-12 z-20 bg-white rounded-2xl px-4 py-3 shadow-2xl max-w-[180px]">
+        <p className="text-[11px] font-heading font-extrabold text-[#1a263c] leading-tight tracking-wide">
+          PEQUEÑOS HÁBITOS<br />GRANDES MOMENTOS
+        </p>
+        <div className="absolute -bottom-1.5 left-6 w-4 h-4 bg-white rotate-45" />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto grid md:grid-cols-2 gap-10 items-center w-full">
-        {/* Columna izquierda: texto + social proof */}
-        <div className="text-white">
-          <div className="flex items-center gap-2 mb-4">
-            <div className="flex">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-5 h-5 fill-[#F39200] text-[#F39200]" />
-              ))}
+      <div className="relative z-10 max-w-7xl mx-auto">
+        <div className="grid md:grid-cols-2 gap-8 items-center">
+          {/* Columna izquierda */}
+          <div className="text-center md:text-left order-2 md:order-1">
+            <div className="flex items-center justify-center md:justify-start gap-3 mb-5">
+              <span className="font-heading font-extrabold text-[#E4002B] text-lg tracking-tight">Bimeda</span>
+              <span className="h-5 w-px bg-white/30" />
+              <img src={IMAGES.logo} alt="PETFAST" className="h-9 w-auto" />
             </div>
-            <span className="text-sm font-semibold text-white/90">Únete a miles de mascotas felices</span>
+
+            <h1 className="font-heading text-5xl sm:text-6xl md:text-7xl font-extrabold text-white leading-[1.02] mb-5 tracking-tight">
+              Cuidarlos<br />nunca fue<br />
+              <span className="text-[#f98c56]">tan fácil</span>
+            </h1>
+
+            <p className="text-lg text-white/75 max-w-md mx-auto md:mx-0 mb-8 leading-relaxed">
+              Suplementos en lámina de disolución rápida. Una lámina al día, sin pastillas ni agua — un gesto pequeño para grandes momentos.
+            </p>
+
+            <div className="flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
+              <button
+                onClick={() => scrollToId("quiz")}
+                className="min-h-[54px] px-8 rounded-full bg-[#f98c56] text-white font-heading font-extrabold text-base shadow-xl hover:scale-105 hover:bg-[#e87a3f] transition-all flex items-center justify-center gap-2"
+              >
+                Encuentra su PETFAST <ArrowRight className="w-5 h-5" />
+              </button>
+              <button
+                onClick={() => scrollToId("familia")}
+                className="min-h-[54px] px-7 rounded-full bg-white/10 backdrop-blur-sm border-2 border-white/25 text-white font-bold hover:bg-white/20 transition-colors flex items-center justify-center gap-2"
+              >
+                <Sparkles className="w-5 h-5" /> Ver las 5 láminas
+              </button>
+            </div>
           </div>
 
-          <div className="flex items-center gap-3 mb-4">
-            <span className="font-heading font-extrabold text-[#E4002B] text-lg tracking-tight">Bimeda</span>
-            <span className="h-5 w-px bg-white/30" />
-            <img src={IMAGES.logo} alt="PETFAST" className="h-10 w-auto" />
-          </div>
-          <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl font-extrabold leading-[1.05] mb-5 drop-shadow-lg">
-            Se disuelve en segundos.
-            <br />
-            <span className="text-[#FFE0B0]">Sin pelear.</span>
-          </h1>
-          <p className="text-lg text-white/95 max-w-md mb-7 leading-relaxed drop-shadow">
-            PETFAST son suplementos en lámina de rápida disolución para perros y gatos. Una lámina al día, sin
-            pastillas ni agua — solo un gesto pequeño con grandes cambios.
-          </p>
-
-          <div className="space-y-2.5 mb-8">
-            {TRUST_BADGES.map((b, i) => (
-              <div key={i} className="flex items-center gap-2.5">
-                <div className="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0">
-                  <b.icon className="w-4 h-4 text-white" />
-                </div>
-                <span className="text-sm font-semibold text-white/95 drop-shadow">{b.text}</span>
+          {/* Columna derecha: mascotas */}
+          <div className="relative flex items-center justify-center gap-2 md:gap-6 order-1 md:order-2 min-h-[300px] md:min-h-[420px]">
+            {/* Gato ballerina (Mobility) */}
+            <div className="relative animate-bounce" style={{ animationDuration: "3s" }}>
+              <img
+                src={IMAGES.mascotMobility}
+                alt="Mascota PETFAST Mobility"
+                className="w-40 md:w-56 h-auto object-contain drop-shadow-2xl -rotate-3"
+              />
+              <div className="absolute -top-2 -right-2 bg-[#7e57c2] rounded-full p-2 shadow-lg">
+                <Heart className="w-4 h-4 text-white" />
               </div>
-            ))}
+            </div>
+            {/* Perro con hoja (Dental) */}
+            <div className="relative animate-bounce" style={{ animationDuration: "3.5s", animationDelay: "0.5s" }}>
+              <img
+                src={IMAGES.mascotDental}
+                alt="Mascota PETFAST Dental"
+                className="w-40 md:w-56 h-auto object-contain drop-shadow-2xl rotate-3 mt-8"
+              />
+              <div className="absolute -top-2 -left-2 bg-[#26a69a] rounded-full p-2 shadow-lg">
+                <PawPrint className="w-4 h-4 text-white" />
+              </div>
+            </div>
           </div>
-
-          <div className="flex flex-wrap gap-4">
-            <button
-              onClick={() => scrollToId("quiz")}
-              className="min-h-[52px] px-7 rounded-full bg-[#F39200] text-white font-bold shadow-xl hover:scale-105 transition-transform flex items-center gap-2"
-            >
-              Descubre tu lámina ideal <ArrowRight className="w-5 h-5" />
-            </button>
-            <button
-              onClick={() => scrollToId("productos")}
-              className="min-h-[52px] px-7 rounded-full bg-white/15 backdrop-blur-sm border-2 border-white/40 text-white font-bold hover:bg-white/25 transition-colors flex items-center gap-2"
-            >
-              <PlayCircle className="w-5 h-5" /> Ver cómo funciona
-            </button>
-          </div>
-        </div>
-
-        {/* Columna derecha: imagen promocional del lanzamiento */}
-        <div className="relative flex items-center justify-center">
-          <img
-            src="https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/061cad470_Lonamantapetfastbimedalanzamiento.png"
-            alt="PETFAST - El futuro en suplementos"
-            className="w-full max-w-lg h-auto rounded-2xl shadow-2xl object-contain"
-          />
         </div>
       </div>
 
-      {/* Cinta de logos/mascotas en el fondo inferior */}
-      <div className="relative z-10 mt-12 flex items-center justify-center gap-2 flex-wrap">
-        <PawPrint className="w-5 h-5 text-white/40" />
-        <span className="text-white/50 text-sm font-medium drop-shadow">Para perros y gatos de todas las edades</span>
-        <PawPrint className="w-5 h-5 text-white/40" />
-      </div>
+      {/* Onda de transición */}
+      <svg
+        className="absolute bottom-0 left-0 w-full"
+        viewBox="0 0 1440 120"
+        fill="none"
+        preserveAspectRatio="none"
+        style={{ height: "80px" }}
+      >
+        <path
+          d="M0,40 C240,100 360,0 600,30 C840,60 960,20 1200,50 C1320,65 1380,30 1440,40 L1440,120 L0,120 Z"
+          fill="#ffffff"
+        />
+      </svg>
     </section>
   );
 }

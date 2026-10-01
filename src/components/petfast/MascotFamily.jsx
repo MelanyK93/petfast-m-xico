@@ -1,94 +1,113 @@
 import React, { useState } from "react";
-import { Image } from "@/components/ui/image";
 import { PRODUCTS } from "./productsData";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, PawPrint } from "lucide-react";
+
+const FUN_DATA = {
+  Mobility:     { bg: "#7e57c2", tagline: "PARA SEGUIR EN MOVIMIENTO" },
+  Multivitamin: { bg: "#f98c56", tagline: "BIENESTAR TODOS LOS DÍAS" },
+  Omega:        { bg: "#f1c40f", tagline: "PIEL, PELO Y VITALIDAD" },
+  Calming:      { bg: "#4fc3f7", tagline: "MÁS TRANQUILIDAD CADA DÍA" },
+  Dental:       { bg: "#26a69a", tagline: "UNA SONRISA MÁS SANA" },
+};
+
+const BLOB_SHAPES = [
+  "63% 37% 54% 46% / 55% 48% 52% 45%",
+  "37% 63% 46% 54% / 48% 55% 45% 52%",
+  "54% 46% 38% 62% / 52% 45% 55% 48%",
+  "46% 54% 62% 38% / 45% 52% 48% 55%",
+  "58% 42% 52% 48% / 48% 58% 42% 52%",
+];
 
 export default function MascotFamily({ onSelectProduct }) {
-  const [hovered, setHovered] = useState(null);
+  const [petFilter, setPetFilter] = useState("perro");
 
   return (
-    <section id="familia" className="scroll-mt-20 py-20 px-4 sm:px-6 bg-white relative overflow-hidden">
-      {/* Decoración de fondo */}
-      <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-blue-50/50 to-transparent -z-10" />
-      <div
-        className="absolute top-20 -right-20 w-80 h-80 rounded-full opacity-5 blur-3xl -z-10"
-        style={{ background: "linear-gradient(135deg,#005CB9,#F39200)" }}
-      />
+    <section id="familia" className="scroll-mt-20 py-20 px-4 sm:px-6 bg-[#fffaf0] relative overflow-hidden">
+      {/* Huellas decorativas */}
+      <PawPrint className="absolute top-10 right-[6%] w-10 h-10 text-[#1a263c]/8 -rotate-12" />
+      <PawPrint className="absolute bottom-20 left-[4%] w-8 h-8 text-[#1a263c]/8 rotate-12" />
 
       <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-12">
-          <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#F39200] mb-2">
-            Conoce a la familia
-          </span>
-          <h2 className="font-heading text-3xl md:text-4xl font-extrabold text-[#1A1A1B] mb-3">
-            5 láminas, 5 personalidades
+        {/* Título */}
+        <div className="text-center mb-8">
+          <h2 className="font-heading text-4xl md:text-5xl font-extrabold text-[#1a263c] mb-2 tracking-tight">
+            ¿Qué necesita hoy?
           </h2>
-          <p className="text-slate-500 max-w-xl mx-auto">
-            Cada PETFAST tiene su propio carácter. Descubre cuál encaja con tu mascota.
-          </p>
+          <p className="text-[#1a263c]/50 text-base mb-6">5 láminas, 5 formas de cuidarlo</p>
+
+          {/* Toggle Perro / Gato */}
+          <div className="inline-flex items-center bg-white rounded-full p-1.5 shadow-lg border border-black/5">
+            <button
+              onClick={() => setPetFilter("perro")}
+              className={`min-h-[44px] px-6 rounded-full font-heading font-extrabold text-sm transition-all flex items-center gap-2 ${
+                petFilter === "perro"
+                  ? "bg-[#f98c56] text-white shadow-md"
+                  : "text-[#1a263c]/50 hover:text-[#1a263c]"
+              }`}
+            >
+              <PawPrint className="w-4 h-4" /> Perro
+            </button>
+            <button
+              onClick={() => setPetFilter("gato")}
+              className={`min-h-[44px] px-6 rounded-full font-heading font-extrabold text-sm transition-all flex items-center gap-2 ${
+                petFilter === "gato"
+                  ? "bg-[#7e57c2] text-white shadow-md"
+                  : "text-[#1a263c]/50 hover:text-[#1a263c]"
+              }`}
+            >
+              <PawPrint className="w-4 h-4" /> Gato
+            </button>
+          </div>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-4 md:gap-5">
-          {PRODUCTS.map((p, i) => (
-            <button
-              key={p.id}
-              onClick={() => onSelectProduct(p.id)}
-              onMouseEnter={() => setHovered(p.id)}
-              onMouseLeave={() => setHovered(null)}
-              className="group text-left"
-            >
-              <div
-                className="relative rounded-3xl overflow-hidden border-2 transition-all duration-300 hover:scale-105 hover:shadow-2xl"
-                style={{
-                  borderColor: hovered === p.id ? p.color : "#00000010",
-                  backgroundColor: p.colorLight,
-                }}
+        {/* Grid de blobs */}
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-6 md:gap-5 mt-10">
+          {PRODUCTS.map((p, i) => {
+            const fun = FUN_DATA[p.id];
+            return (
+              <button
+                key={p.id}
+                onClick={() => onSelectProduct(p.id)}
+                className="group text-left"
               >
-                {/* Badge de color del producto */}
-                <div
-                  className="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wide text-white"
-                  style={{ backgroundColor: p.color }}
-                >
-                  {p.tagline}
-                </div>
-
-                <div className="aspect-square relative">
-                  <Image
+                <div className="relative">
+                  {/* Mascota encima del blob */}
+                  <img
                     src={p.mascot}
-                    alt={`Personaje ${p.mascotName} — ${p.name}`}
-                    className="w-full h-full"
-                    fittingType="fill"
+                    alt={`Personaje ${p.mascotName}`}
+                    className="absolute -top-2 left-1/2 -translate-x-1/2 w-[75%] h-auto object-contain z-20 transition-transform duration-300 group-hover:scale-110 group-hover:-translate-y-2"
                   />
-                  {/* Overlay con info al hover */}
+                  {/* Blob */}
                   <div
-                    className={`absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-4 transition-opacity ${
-                      hovered === p.id ? "opacity-100" : "opacity-0 md:opacity-0"
-                    }`}
+                    className="aspect-[3/4] flex flex-col items-center justify-end p-4 pt-[55%] transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-2 shadow-lg"
+                    style={{
+                      background: fun.bg,
+                      borderRadius: BLOB_SHAPES[i],
+                    }}
                   >
-                    <div className="text-white">
-                      <p className="font-heading font-extrabold text-lg">{p.mascotName}</p>
-                      <p className="text-xs text-white/80">{p.mascotDesc}</p>
-                    </div>
+                    <img
+                      src={p.image}
+                      alt={`Caja ${p.name}`}
+                      className="w-14 h-14 object-contain mb-2 drop-shadow-md"
+                    />
+                    <p className="text-white font-heading font-extrabold text-[10px] md:text-xs text-center leading-tight tracking-wide">
+                      {fun.tagline}
+                    </p>
+                    <p className="text-white/60 text-[9px] md:text-[10px] mt-1 font-medium">{p.name}</p>
                   </div>
                 </div>
-
-                {/* Nombre siempre visible */}
-                <div className="p-3 bg-white">
-                  <p className="font-heading font-bold text-sm text-[#1A1A1B]">{p.mascotName}</p>
-                  <p className="text-xs text-slate-400">{p.name}</p>
-                </div>
-              </div>
-            </button>
-          ))}
+              </button>
+            );
+          })}
         </div>
 
-        <div className="text-center mt-10">
+        {/* CTA inferior */}
+        <div className="text-center mt-12">
           <button
             onClick={() => onSelectProduct(null)}
-            className="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-full text-white font-bold shadow-lg hover:scale-105 transition-transform"
-            style={{ background: "linear-gradient(90deg,#005CB9,#F39200)" }}
+            className="inline-flex items-center gap-2 min-h-[52px] px-7 rounded-full bg-[#1a263c] text-white font-heading font-extrabold shadow-xl hover:scale-105 transition-transform"
           >
-            Haz el test de vitalidad <ArrowRight className="w-4 h-4" />
+            Haz el test de vitalidad <ArrowRight className="w-5 h-5" />
           </button>
         </div>
       </div>

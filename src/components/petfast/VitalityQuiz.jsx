@@ -1,28 +1,39 @@
 import React, { useState } from "react";
 import { PRODUCTS } from "./productsData";
-import { Image } from "@/components/ui/image";
-import { ArrowRight, ArrowLeft, PawPrint } from "lucide-react";
+import { ArrowRight, ArrowLeft, PawPrint, Dog, Cat } from "lucide-react";
 
 const STEPS = [
   {
     key: "petType",
-    question: "¿Tienes perro o gato?",
-    options: ["Perro", "Gato", "Ambos"],
+    question: "¿Quién es tu compañero?",
+    options: [
+      { value: "Perro", icon: Dog, color: "#f98c56" },
+      { value: "Gato", icon: Cat, color: "#7e57c2" },
+      { value: "Ambos", icon: PawPrint, color: "#4fc3f7" },
+    ],
   },
   {
     key: "age",
-    question: "¿Qué edad tiene tu mascota?",
-    options: ["Cachorro", "Adulto", "Senior"],
+    question: "¿Qué edad tiene?",
+    options: [
+      { value: "Cachorro", color: "#26a69a" },
+      { value: "Adulto", color: "#f98c56" },
+      { value: "Senior", color: "#7e57c2" },
+    ],
   },
   {
     key: "activity",
     question: "¿Cuál es su nivel de actividad?",
-    options: ["Bajo", "Medio", "Alto"],
+    options: [
+      { value: "Bajo", color: "#4fc3f7" },
+      { value: "Medio", color: "#26a69a" },
+      { value: "Alto", color: "#f98c56" },
+    ],
   },
   {
     key: "concern",
-    question: "¿Cuál es tu principal preocupación hoy?",
-    options: PRODUCTS.map((p) => p.concern),
+    question: "¿Qué necesitas hoy?",
+    options: PRODUCTS.map((p) => ({ value: p.concern, color: p.color })),
   },
 ];
 
@@ -50,76 +61,129 @@ export default function VitalityQuiz({ onFinish }) {
   };
 
   return (
-    <section id="quiz" className="scroll-mt-20 py-20 px-4 sm:px-6 bg-slate-50">
-      <div className="max-w-2xl mx-auto">
-        <div className="text-center mb-8">
-          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#005CB9] mb-2">
-            <PawPrint className="w-4 h-4" /> Test de vitalidad
+    <section id="quiz" className="scroll-mt-20 py-20 px-4 sm:px-6 bg-[#1a263c] relative overflow-hidden">
+      {/* Blobs decorativos */}
+      <div className="absolute top-0 right-0 w-80 h-80 rounded-full opacity-20 blur-3xl" style={{ background: "#7e57c2" }} />
+      <div className="absolute bottom-0 left-0 w-96 h-96 rounded-full opacity-15 blur-3xl" style={{ background: "#f98c56" }} />
+      <PawPrint className="absolute top-16 left-[8%] w-8 h-8 text-white/8 rotate-12" />
+      <PawPrint className="absolute bottom-20 right-[10%] w-6 h-6 text-white/8 -rotate-12" />
+
+      <div className="relative z-10 max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+        {/* Lado izquierdo: texto */}
+        <div className="text-center md:text-left">
+          <span className="inline-block text-[#f98c56] font-heading font-extrabold uppercase tracking-widest text-sm mb-3">
+            Encuentra su PETFAST
           </span>
-          <h2 className="font-heading text-3xl md:text-4xl font-extrabold text-[#1A1A1B]">
-            ¿Cuál PETFAST es para tu mascota?
+          <h2 className="font-heading text-4xl md:text-5xl font-extrabold text-white mb-4 leading-tight tracking-tight">
+            Un match para<br />su bienestar
           </h2>
+          <p className="text-white/70 text-lg mb-8 max-w-md mx-auto md:mx-0">
+            Cuéntanos quién es y qué necesita. Te recomendamos su PETFAST ideal en segundos.
+          </p>
+          <button
+            onClick={() => {
+              const phone = document.getElementById("quiz-phone");
+              if (phone) phone.scrollIntoView({ behavior: "smooth", block: "center" });
+            }}
+            className="hidden md:inline-flex items-center gap-2 min-h-[54px] px-8 rounded-full bg-[#f98c56] text-white font-heading font-extrabold shadow-xl hover:scale-105 transition-transform"
+          >
+            Hacer el test <ArrowRight className="w-5 h-5" />
+          </button>
         </div>
 
-        <div className="bg-white rounded-3xl shadow-lg border border-black/5 p-6 sm:p-10">
-          {!result ? (
-            <>
-              <div className="flex gap-1.5 mb-8">
-                {STEPS.map((_, i) => (
+        {/* Lado derecho: teléfono con quiz */}
+        <div className="flex justify-center" id="quiz-phone">
+          <div className="relative w-[300px] bg-white rounded-[2.5rem] shadow-2xl border-[7px] border-[#0d1521] overflow-hidden">
+            {/* Notch */}
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-6 bg-[#0d1521] rounded-b-2xl z-30" />
+
+            <div className="p-5 pt-8 min-h-[480px] flex flex-col">
+              {!result ? (
+                <>
+                  {/* Barra de progreso */}
+                  <div className="flex gap-1.5 mb-6 mt-2">
+                    {STEPS.map((_, i) => (
+                      <div
+                        key={i}
+                        className={`h-1.5 flex-1 rounded-full transition-colors ${i <= step ? "bg-[#f98c56]" : "bg-slate-200"}`}
+                      />
+                    ))}
+                  </div>
+
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2">
+                    Pregunta {step + 1} de {STEPS.length}
+                  </p>
+                  <h3 className="font-heading text-xl font-extrabold text-[#1a263c] mb-5 leading-tight">
+                    {STEPS[step].question}
+                  </h3>
+
+                  {/* Opciones */}
+                  <div className="space-y-2.5 flex-1">
+                    {STEPS[step].options.map((opt) => {
+                      const Icon = opt.icon;
+                      return (
+                        <button
+                          key={opt.value}
+                          onClick={() => choose(opt.value)}
+                          className="w-full min-h-[52px] px-4 rounded-2xl border-2 border-slate-100 text-left font-semibold text-[#1a263c] hover:border-[#f98c56] hover:bg-orange-50/50 transition-all flex items-center gap-3"
+                        >
+                          {Icon && (
+                            <span
+                              className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"
+                              style={{ backgroundColor: opt.color + "20" }}
+                            >
+                              <Icon className="w-5 h-5" style={{ color: opt.color }} />
+                            </span>
+                          )}
+                          <span className="text-sm">{opt.value}</span>
+                          <ArrowRight className="w-4 h-4 ml-auto text-slate-300" />
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {step > 0 && (
+                    <button
+                      onClick={() => setStep(step - 1)}
+                      className="mt-4 flex items-center gap-1 text-sm text-slate-400 hover:text-[#1a263c] self-start"
+                    >
+                      <ArrowLeft className="w-4 h-4" /> Regresar
+                    </button>
+                  )}
+                </>
+              ) : (
+                /* Resultado */
+                <div className="text-center flex-1 flex flex-col justify-center">
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-3">
+                    Tu match PETFAST
+                  </p>
                   <div
-                    key={i}
-                    className={`h-1.5 flex-1 rounded-full ${i <= step ? "bg-[#005CB9]" : "bg-slate-100"}`}
-                  />
-                ))}
-              </div>
-              <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#1A1A1B] mb-6">
-                {STEPS[step].question}
-              </h3>
-              <div className="grid sm:grid-cols-2 gap-3">
-                {STEPS[step].options.map((opt) => (
-                  <button
-                    key={opt}
-                    onClick={() => choose(opt)}
-                    className="min-h-[48px] px-5 py-3 rounded-xl border-2 border-slate-200 text-left font-semibold text-[#1A1A1B] hover:border-[#005CB9] hover:bg-blue-50/50 transition-colors"
+                    className="w-32 h-32 mx-auto rounded-3xl overflow-hidden mb-4 flex items-center justify-center"
+                    style={{ backgroundColor: result.colorLight }}
                   >
-                    {opt}
+                    <img src={result.image} alt={result.name} className="w-full h-full object-contain" />
+                  </div>
+                  <h3 className="font-heading text-2xl font-extrabold mb-1" style={{ color: result.color }}>
+                    {result.name}
+                  </h3>
+                  <p className="text-slate-500 text-sm mb-5">{result.benefits[0]}</p>
+                  <button
+                    onClick={() => onFinish(result.id)}
+                    className="min-h-[48px] px-6 rounded-full text-white font-heading font-extrabold shadow-lg inline-flex items-center justify-center gap-2 mx-auto"
+                    style={{ background: "linear-gradient(90deg,#f98c56,#7e57c2)" }}
+                  >
+                    Mi cupón de bienvenida <ArrowRight className="w-4 h-4" />
                   </button>
-                ))}
-              </div>
-              {step > 0 && (
-                <button
-                  onClick={() => setStep(step - 1)}
-                  className="mt-6 flex items-center gap-1 text-sm text-slate-500 hover:text-[#005CB9]"
-                >
-                  <ArrowLeft className="w-4 h-4" /> Regresar
-                </button>
+                  <button
+                    onClick={restart}
+                    className="mt-3 text-xs text-slate-400 hover:text-slate-600"
+                  >
+                    Volver a hacer el test
+                  </button>
+                </div>
               )}
-            </>
-          ) : (
-            <div className="text-center">
-              <p className="text-sm font-bold uppercase tracking-widest text-slate-400 mb-3">Tu ritual PETFAST</p>
-              <div
-                className="w-40 h-40 mx-auto rounded-2xl overflow-hidden mb-5"
-                style={{ backgroundColor: result.colorLight }}
-              >
-                <Image src={result.image} alt={result.name} className="w-full h-full" fittingType="fit" />
-              </div>
-              <h3 className="font-heading text-2xl font-extrabold mb-2" style={{ color: result.color }}>
-                {result.name}
-              </h3>
-              <p className="text-slate-600 max-w-sm mx-auto mb-6">{result.benefits[0]}.</p>
-              <button
-                onClick={() => onFinish(result.id)}
-                className="min-h-[48px] px-6 rounded-full text-white font-bold shadow-lg inline-flex items-center gap-2"
-                style={{ background: "linear-gradient(90deg,#005CB9,#F39200)" }}
-              >
-                Obtener mi cupón de bienvenida <ArrowRight className="w-4 h-4" />
-              </button>
-              <button onClick={restart} className="block mx-auto mt-4 text-sm text-slate-400 hover:text-slate-600">
-                Volver a hacer el test
-              </button>
             </div>
-          )}
+          </div>
         </div>
       </div>
     </section>
