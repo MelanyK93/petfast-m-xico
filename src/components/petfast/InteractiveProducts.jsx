@@ -27,22 +27,18 @@ export default function InteractiveProducts({ onShowProduct }) {
           </p>
         </div>
 
-        {/* Grid de 2 por fila, grandes y flotantes */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-0 sm:gap-0">
+        {/* Grid de 2 por fila, pegadas sin espacio */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-0">
           {orderedProducts.map((p, i) => (
-            <div
-              key={p.id}
-              className="animate-petfast-float"
-              style={{ animationDelay: `${i * 0.5}s` }}
-            >
+            <div key={p.id}>
               <button
                 onClick={() => onShowProduct(p.id)}
-                className="group relative w-full aspect-[4/5] flex items-center justify-center hover:scale-105 transition-transform duration-300"
+                className="group relative w-full flex items-center justify-center hover:scale-[1.02] transition-transform duration-300"
               >
                 <img
                   src={PRODUCT_CARDS[p.id]}
                   alt={p.name}
-                  className="w-full h-full object-contain drop-shadow-2xl"
+                  className="w-full h-auto object-cover drop-shadow-xl"
                 />
                 <div className="absolute bottom-6 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                   <span className="text-white text-sm font-bold bg-[#0a1f44]/80 px-5 py-2.5 rounded-full flex items-center gap-2 whitespace-nowrap">

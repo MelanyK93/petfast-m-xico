@@ -14,7 +14,6 @@ import VetSection from "@/components/petfast/VetSection";
 import TrustSection from "@/components/petfast/TrustSection";
 import FAQ from "@/components/petfast/FAQ";
 import Footer from "@/components/petfast/Footer";
-import FunCTA from "@/components/petfast/FunCTA";
 import ProductModal from "@/components/petfast/ProductModal";
 
 export default function Home() {
@@ -65,15 +64,14 @@ export default function Home() {
         <>
           <PetOwnerHero scrollToId={scrollToId} />
           <MascotFamily onShowProduct={setSelectedProduct} onSelectPet={handleSelectPet} onStartQuiz={() => scrollToId("quiz")} />
-          <VitalityQuiz key={quizKey} onFinish={handleQuizFinish} initialPet={quizInitialPet} />
           <HowItWorks />
+          <VitalityQuiz key={quizKey} onFinish={handleQuizFinish} initialPet={quizInitialPet} />
           <WhyPetfast />
           <InteractiveProducts onShowProduct={setSelectedProduct} />
           <Testimonials />
           <section id="cupon" className="scroll-mt-20 py-20 px-4 sm:px-6 bg-slate-50">
             <CouponForm preselectedProduct={preselectedProduct} />
           </section>
-          <FunCTA scrollToId={scrollToId} />
         </>
       ) : (
         <>

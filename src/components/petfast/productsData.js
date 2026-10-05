@@ -31,7 +31,7 @@ export const IMAGES = {
   productCardDental: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/5d8892b59_img-dental.png",
   productCardCalming: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/ac43bb8ac_img-calming.png",
   productCardOmega: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/4cfbd3c11_img-omega.png",
-  quizMatch: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/ff0863b05_quiz.png",
+  quizMatch: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/5fca92197_quiz.png",
   footerImage: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/2344e15c3_Imagen-footer.png",
 };
 
