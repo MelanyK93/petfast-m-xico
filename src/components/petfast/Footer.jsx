@@ -7,7 +7,11 @@ export default function Footer() {
   const [open, setOpen] = useState(false);
 
   return (
-    <footer id="cupon-footer" className="bg-[#0B1622] text-white/70 pt-14 pb-8 px-4 sm:px-6">
+    <footer id="cupon-footer" className="bg-[#0B1622] text-white/70">
+      <div className="w-full">
+        <img src={IMAGES.footerImage} alt="PETFAST ¡Cuidarlos nunca fue tan fácil!" className="w-full h-auto object-cover" />
+      </div>
+      <div className="pt-14 pb-8 px-4 sm:px-6">
       <div className="max-w-7xl mx-auto grid sm:grid-cols-2 md:grid-cols-4 gap-10 mb-10">
         <div>
           <div className="flex items-center gap-2 mb-3">
@@ -72,6 +76,7 @@ export default function Footer() {
 
       <div className="max-w-7xl mx-auto border-t border-white/10 pt-6 text-xs text-white/40 text-center">
         © {new Date().getFullYear()} PETFAST · Bimeda. Sitio de generación de contactos, no realiza ventas directas.
+      </div>
       </div>
     </footer>
   );

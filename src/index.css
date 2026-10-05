@@ -14,6 +14,22 @@ html {
   animation: petfast-marquee 22s linear infinite;
 }
 
+@keyframes petfast-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-16px); }
+}
+.animate-petfast-float {
+  animation: petfast-float 4s ease-in-out infinite;
+}
+
+@keyframes petfast-float-sm {
+  0%, 100% { transform: translateY(0px) rotate(-1deg); }
+  50% { transform: translateY(-10px) rotate(1deg); }
+}
+.animate-petfast-float-sm {
+  animation: petfast-float-sm 3.5s ease-in-out infinite;
+}
+
 @layer base {
   :root {
     --background: 0 0% 100%;

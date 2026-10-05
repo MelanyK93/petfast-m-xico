@@ -1,30 +1,34 @@
 import React from "react";
 import { PRODUCTS, IMAGES } from "./productsData";
 
-export default function MascotFamily({ onSelectProduct, onSelectPet, onStartQuiz }) {
+export default function MascotFamily({ onShowProduct, onSelectPet, onStartQuiz }) {
   return (
     <section id="familia" className="scroll-mt-20 py-20 px-4 sm:px-6 bg-white">
       <div className="max-w-6xl mx-auto">
-        {/* 5 iconos de productos */}
-        <div className="flex flex-wrap justify-center gap-4 md:gap-6 mb-20">
-          {PRODUCTS.map((p) => (
-            <button
+        {/* 5 iconos de productos - grandes y flotantes */}
+        <div className="flex flex-wrap justify-center items-end gap-6 md:gap-10 mb-24">
+          {PRODUCTS.map((p, i) => (
+            <div
               key={p.id}
-              onClick={() => onSelectProduct(p.id)}
-              className="group w-[42%] sm:w-[28%] md:w-[17%] max-w-[180px]"
+              className="animate-petfast-float-sm"
+              style={{ animationDelay: `${i * 0.4}s` }}
             >
-              <img
-                src={p.iconBadge}
-                alt={p.name}
-                className="w-full h-auto object-contain transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-2 drop-shadow-md"
-              />
-            </button>
+              <button
+                onClick={() => onShowProduct(p.id)}
+                className="group block w-[140px] sm:w-[170px] md:w-[200px] transition-transform duration-300 hover:scale-110"
+              >
+                <img
+                  src={p.iconBadge}
+                  alt={p.name}
+                  className="w-full h-auto object-contain drop-shadow-xl"
+                />
+              </button>
+            </div>
           ))}
         </div>
 
         {/* ELIGE A TU COMPAÑERO: imagen izquierda, botones derecha */}
         <div className="flex flex-col md:flex-row items-center gap-10 md:gap-16">
-          {/* Imagen a la izquierda */}
           <div className="text-center md:text-left flex-shrink-0">
             <img
               src={IMAGES.eligeTuCompanero}
@@ -33,7 +37,6 @@ export default function MascotFamily({ onSelectProduct, onSelectPet, onStartQuiz
             />
           </div>
 
-          {/* Botones a la derecha */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-5 sm:gap-8 flex-1 max-w-2xl w-full">
             <button
               onClick={() => onSelectPet("Perro")}
