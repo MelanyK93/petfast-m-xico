@@ -30,7 +30,7 @@ export default function InteractiveProducts({ onShowProduct }) {
         </div>
 
         {/* Grid de 2 por fila, pegadas sin espacio */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-0 gap-y-14 sm:gap-y-20">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-0 gap-y-20 sm:gap-y-28">
           {orderedProducts.map((p, i) => (
             <div key={p.id} className="overflow-hidden">
               <button
