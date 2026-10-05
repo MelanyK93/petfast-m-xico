@@ -20,8 +20,10 @@ export const IMAGES = {
   iconDental: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/791f8698a_Icono-cuidadobucal.png",
   iconCalming: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/17dbae889_Icono-antiestres.png",
   iconOmega: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/0c36ef823_Icono-derma.png",
-  selectorPerro: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/2c8dbf565_Icono-seleccionperroazul.png",
-  selectorGato: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/a23e609f4_Icono-selecciongatoazul.png",
+  selectorPerroBlanco: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/093b487fe_Icono-seleccionperroblanco.png",
+  selectorPerroAzul: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/e4dd6a1a5_Icono-seleccionperroazul.png",
+  selectorGatoBlanco: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/2cc4048c5_Icono-selecciongatoblanco.png",
+  selectorGatoAzul: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/896648c72_Icono-selecciongatoazul.png",
 };
 
 export const PRODUCTS = [

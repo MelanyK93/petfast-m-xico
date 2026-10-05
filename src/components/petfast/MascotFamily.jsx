@@ -22,36 +22,49 @@ export default function MascotFamily({ onSelectProduct, onSelectPet }) {
           ))}
         </div>
 
-        {/* ELIGE A TU COMPAÑERO */}
-        <div className="text-center mb-10">
-          <h2 className="font-heading text-4xl md:text-5xl font-extrabold text-[#0a1f44] leading-[1.1] tracking-tight">
-            ELIGE A TU<br />COMPAÑERO
-          </h2>
-          <div className="mx-auto mt-1 h-2.5 w-44 rounded-full bg-[#ff822e]" />
-        </div>
+        {/* ELIGE A TU COMPAÑERO: texto izquierda, botones derecha */}
+        <div className="flex flex-col md:flex-row items-center gap-10 md:gap-16">
+          {/* Texto a la izquierda */}
+          <div className="text-center md:text-left flex-shrink-0">
+            <h2 className="font-heading text-4xl md:text-5xl font-extrabold text-[#0a1f44] leading-[1.1] tracking-tight">
+              ELIGE A TU<br />COMPAÑERO
+            </h2>
+            <div className="mx-auto md:mx-0 mt-1 h-2.5 w-44 rounded-full bg-[#ff822e]" />
+          </div>
 
-        {/* Selector Perro / Gato */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-5 sm:gap-8 max-w-3xl mx-auto">
-          <button
-            onClick={() => onSelectPet("Perro")}
-            className="group w-full sm:flex-1 max-w-sm transition-transform hover:scale-105"
-          >
-            <img
-              src={IMAGES.selectorPerro}
-              alt="Perro"
-              className="w-full h-auto object-contain drop-shadow-lg"
-            />
-          </button>
-          <button
-            onClick={() => onSelectPet("Gato")}
-            className="group w-full sm:flex-1 max-w-sm transition-transform hover:scale-105"
-          >
-            <img
-              src={IMAGES.selectorGato}
-              alt="Gato"
-              className="w-full h-auto object-contain drop-shadow-lg"
-            />
-          </button>
+          {/* Botones a la derecha */}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-5 sm:gap-8 flex-1 max-w-2xl w-full">
+            <button
+              onClick={() => onSelectPet("Perro")}
+              className="group relative w-full sm:flex-1 max-w-sm transition-transform hover:scale-105"
+            >
+              <img
+                src={IMAGES.selectorPerroBlanco}
+                alt="Perro"
+                className="w-full h-auto object-contain drop-shadow-md transition-opacity duration-200 group-hover:opacity-0"
+              />
+              <img
+                src={IMAGES.selectorPerroAzul}
+                alt="Perro"
+                className="absolute inset-0 w-full h-full object-contain drop-shadow-md opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+              />
+            </button>
+            <button
+              onClick={() => onSelectPet("Gato")}
+              className="group relative w-full sm:flex-1 max-w-sm transition-transform hover:scale-105"
+            >
+              <img
+                src={IMAGES.selectorGatoBlanco}
+                alt="Gato"
+                className="w-full h-auto object-contain drop-shadow-md transition-opacity duration-200 group-hover:opacity-0"
+              />
+              <img
+                src={IMAGES.selectorGatoAzul}
+                alt="Gato"
+                className="absolute inset-0 w-full h-full object-contain drop-shadow-md opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+              />
+            </button>
+          </div>
         </div>
       </div>
     </section>
