@@ -6,7 +6,7 @@ export default function MascotFamily({ onShowProduct, onSelectPet, onStartQuiz }
     <section id="familia" className="scroll-mt-20 py-20 px-4 sm:px-6 bg-white">
       <div className="max-w-6xl mx-auto">
         {/* 5 iconos de productos - grandes y flotantes */}
-        <div className="flex flex-wrap justify-center items-end gap-6 md:gap-10 mb-24">
+        <div className="flex flex-wrap justify-center items-end gap-3 sm:gap-4 md:gap-6 mb-20">
           {PRODUCTS.map((p, i) => (
             <div
               key={p.id}
@@ -15,7 +15,7 @@ export default function MascotFamily({ onShowProduct, onSelectPet, onStartQuiz }
             >
               <button
                 onClick={() => onShowProduct(p.id)}
-                className="group block w-[140px] sm:w-[170px] md:w-[200px] transition-transform duration-300 hover:scale-110"
+                className="group block w-[100px] sm:w-[130px] md:w-[160px] transition-transform duration-300 hover:scale-110"
               >
                 <img
                   src={p.iconBadge}
@@ -71,19 +71,6 @@ export default function MascotFamily({ onShowProduct, onSelectPet, onStartQuiz }
           </div>
         </div>
 
-        {/* Imagen del quiz clickeable */}
-        <div className="mt-16 flex justify-center">
-          <button
-            onClick={onStartQuiz}
-            className="group relative w-full max-w-4xl transition-transform hover:scale-[1.02]"
-          >
-            <img
-              src={IMAGES.quizImage}
-              alt="Haz el quiz"
-              className="w-full h-auto object-contain drop-shadow-lg"
-            />
-          </button>
-        </div>
       </div>
     </section>
   );

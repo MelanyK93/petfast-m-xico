@@ -84,11 +84,11 @@ export default function VitalityQuiz({ onFinish, initialPet }) {
   return (
     <section id="quiz" className="scroll-mt-20 min-h-screen flex flex-col md:flex-row">
       {/* Lado izquierdo: imagen */}
-      <div className="w-full md:w-1/2 relative bg-[#1a263c] min-h-[260px] md:min-h-screen">
+      <div className="w-full md:w-1/2 relative bg-[#152a4a] min-h-[260px] md:min-h-screen flex items-center justify-center p-4 md:p-8">
         <img
           src={IMAGES.quizMatch}
           alt="Un match para su bienestar"
-          className="w-full h-full object-cover absolute inset-0"
+          className="max-w-full max-h-full object-contain"
         />
       </div>
 
