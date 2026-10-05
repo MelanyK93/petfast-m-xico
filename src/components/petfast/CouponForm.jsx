@@ -47,18 +47,18 @@ export default function CouponForm({ preselectedProduct }) {
   if (done) {
     return (
       <div className="max-w-lg mx-auto text-center bg-white rounded-[2rem] shadow-2xl border-4 border-[#f98c56]/20 p-10 relative overflow-hidden">
-        <div className="absolute -top-6 -right-6 text-[#f98c56]/10">
+        <div className="absolute -top-6 -right-6 text-[#F2854D]/10">
           <PawPrint className="w-32 h-32" />
         </div>
-        <div className="absolute -bottom-4 -left-4 text-[#7e57c2]/10">
+        <div className="absolute -bottom-4 -left-4 text-[#7C8AAF]/10">
           <Sparkles className="w-24 h-24" />
         </div>
         <div className="relative z-10">
-          <div className="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-[#f98c56] to-[#7e57c2] flex items-center justify-center mb-5 shadow-lg">
+          <div className="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-[#F2854D] to-[#7C8AAF] flex items-center justify-center mb-5 shadow-lg">
             <CheckCircle2 className="w-12 h-12 text-white" />
           </div>
           <h3 className="font-heading text-3xl font-extrabold mb-2">
-            <span className="bg-gradient-to-r from-[#f98c56] to-[#7e57c2] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#F2854D] to-[#7C8AAF] bg-clip-text text-transparent">
               ¡Listo, {form.full_name}! 🎉
             </span>
           </h3>
@@ -74,16 +74,16 @@ export default function CouponForm({ preselectedProduct }) {
   return (
     <div className="max-w-3xl mx-auto relative">
       {/* Decoraciones */}
-      <div className="absolute -top-8 -left-8 text-[#f98c56]/15 hidden md:block">
+      <div className="absolute -top-8 -left-8 text-[#F2854D]/15 hidden md:block">
         <PawPrint className="w-20 h-20 rotate-12" />
       </div>
-      <div className="absolute -top-4 -right-4 text-[#7e57c2]/15 hidden md:block">
+      <div className="absolute -top-4 -right-4 text-[#7C8AAF]/15 hidden md:block">
         <Sparkles className="w-16 h-16" />
       </div>
 
       <div className="bg-white rounded-[2rem] shadow-2xl border border-black/5 overflow-hidden">
         {/* Header con gradiente */}
-        <div className="bg-gradient-to-br from-[#0f2249] via-[#7e57c2] to-[#f98c56] p-8 md:p-10 text-center relative overflow-hidden">
+        <div className="bg-gradient-to-br from-[#7C8AAF] to-[#F2854D] p-8 md:p-10 text-center relative overflow-hidden">
           <div className="absolute top-4 left-4 text-white/10">
             <PawPrint className="w-12 h-12" />
           </div>
@@ -111,7 +111,7 @@ export default function CouponForm({ preselectedProduct }) {
                 value={form.full_name}
                 onChange={(e) => setForm({ ...form, full_name: e.target.value })}
                 placeholder="Nombre completo"
-                className="w-full min-h-[56px] px-5 text-base rounded-2xl border-2 border-slate-200 focus:border-[#f98c56] outline-none font-semibold transition-colors"
+                className="w-full min-h-[56px] px-5 text-base rounded-2xl border-2 border-slate-200 focus:border-[#F2854D] outline-none font-semibold transition-colors"
               />
               {errors.full_name && <p className="text-xs text-red-500 mt-1">{errors.full_name}</p>}
             </div>
@@ -121,7 +121,7 @@ export default function CouponForm({ preselectedProduct }) {
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   placeholder="Correo electrónico"
-                  className="w-full min-h-[56px] px-5 text-base rounded-2xl border-2 border-slate-200 focus:border-[#f98c56] outline-none font-semibold transition-colors"
+                  className="w-full min-h-[56px] px-5 text-base rounded-2xl border-2 border-slate-200 focus:border-[#F2854D] outline-none font-semibold transition-colors"
                 />
                 {errors.email && <p className="text-xs text-red-500 mt-1">{errors.email}</p>}
               </div>
@@ -130,7 +130,7 @@ export default function CouponForm({ preselectedProduct }) {
                   value={form.phone}
                   onChange={(e) => setForm({ ...form, phone: e.target.value })}
                   placeholder="Teléfono (10 dígitos)"
-                  className="w-full min-h-[56px] px-5 text-base rounded-2xl border-2 border-slate-200 focus:border-[#f98c56] outline-none font-semibold transition-colors"
+                  className="w-full min-h-[56px] px-5 text-base rounded-2xl border-2 border-slate-200 focus:border-[#F2854D] outline-none font-semibold transition-colors"
                 />
                 {errors.phone && <p className="text-xs text-red-500 mt-1">{errors.phone}</p>}
               </div>
@@ -165,7 +165,7 @@ export default function CouponForm({ preselectedProduct }) {
 
             <div>
               <p className="text-sm font-extrabold text-[#0f2249] mb-3 flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-[#f98c56]" /> ¿Qué producto te interesa?
+                <Sparkles className="w-4 h-4 text-[#F2854D]" /> ¿Qué producto te interesa?
               </p>
               <div className="flex flex-wrap gap-2">
                 {PRODUCTS.map((p) => {
@@ -193,7 +193,7 @@ export default function CouponForm({ preselectedProduct }) {
               type="submit"
               disabled={submitting}
               className="w-full min-h-[60px] rounded-full text-white font-heading font-extrabold text-lg shadow-xl disabled:opacity-60 transition-all hover:scale-[1.02] flex items-center justify-center gap-2"
-              style={{ background: "linear-gradient(90deg,#f98c56,#7e57c2,#005CB9)" }}
+              style={{ background: "linear-gradient(90deg,#F2854D,#7C8AAF)" }}
             >
               {submitting ? "Enviando..." : "Obtener mi cupón"} <Gift className="w-5 h-5" />
             </button>

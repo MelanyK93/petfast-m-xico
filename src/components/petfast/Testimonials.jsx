@@ -60,7 +60,7 @@ export default function Testimonials() {
         <div className="flex items-end justify-between mb-8 gap-4">
           <div>
             <h2 className="font-heading text-4xl md:text-5xl font-extrabold mb-3">
-              <span className="bg-gradient-to-r from-[#005CB9] via-[#E4002B] to-[#F39200] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#7C8AAF] to-[#F2854D] bg-clip-text text-transparent">
                 Lo que dicen dueños y veterinarios
               </span>
             </h2>

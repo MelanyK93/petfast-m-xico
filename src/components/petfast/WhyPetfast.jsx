@@ -13,7 +13,7 @@ export default function WhyPetfast() {
     <section id="beneficios" className="scroll-mt-20 py-12 px-4 sm:px-6 bg-slate-50">
       <div className="max-w-7xl mx-auto">
         <h2 className="font-heading text-4xl md:text-5xl font-extrabold text-center mb-3">
-          <span className="bg-gradient-to-r from-[#005CB9] via-[#7e57c2] to-[#F39200] bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-[#7C8AAF] to-[#F2854D] bg-clip-text text-transparent">
             Por qué PETFAST
           </span>
         </h2>

@@ -20,7 +20,7 @@ export default function InteractiveProducts({ onShowProduct }) {
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-6">
           <h2 className="font-heading text-4xl md:text-5xl font-extrabold mb-2">
-            <span className="bg-gradient-to-r from-[#7e57c2] via-[#005CB9] to-[#F39200] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#7C8AAF] to-[#F2854D] bg-clip-text text-transparent">
               La línea PETFAST
             </span>
           </h2>
@@ -30,7 +30,7 @@ export default function InteractiveProducts({ onShowProduct }) {
         </div>
 
         {/* Grid de 2 por fila, pegadas sin espacio */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-0 overflow-hidden">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-0 gap-y-10 sm:gap-y-14">
           {orderedProducts.map((p, i) => (
             <div key={p.id} className="overflow-hidden">
               <button

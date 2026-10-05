@@ -34,6 +34,9 @@ export const IMAGES = {
   quizMatch: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/5fca92197_quiz.png",
   footerImage: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/2344e15c3_Imagen-footer.png",
   laminaAlDia: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/9e2db5a54_1laminaaldia.png",
+  stepIcon1: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/cd201f55e_image.png",
+  stepIcon2: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/53c55e6bc_image.png",
+  stepIcon3: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/e313552df_image.png",
 };
 
 export const PRODUCTS = [
