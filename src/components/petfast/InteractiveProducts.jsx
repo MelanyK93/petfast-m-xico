@@ -24,13 +24,13 @@ export default function InteractiveProducts({ onShowProduct }) {
               La línea PETFAST
             </span>
           </h2>
-          <p className="text-slate-500 max-w-xl mx-auto">
+          <p className="text-lg text-slate-500 max-w-xl mx-auto">
             Toca cada producto para conocer sus beneficios y cómo usarlo.
           </p>
         </div>
 
         {/* Grid de 2 por fila, pegadas sin espacio */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-0 gap-y-10 sm:gap-y-14">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-0 gap-y-14 sm:gap-y-20">
           {orderedProducts.map((p, i) => (
             <div key={p.id} className="overflow-hidden">
               <button

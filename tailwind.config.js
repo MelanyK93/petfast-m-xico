@@ -63,9 +63,9 @@ module.exports = {
   			}
   		},
   		fontFamily: {
-  			heading: ['"Plus Jakarta Sans"', 'var(--font-heading)', 'sans-serif'],
-  			body: ['Inter', 'var(--font-body)', 'sans-serif'],
-  			display: ['"Plus Jakarta Sans"', 'var(--font-display)', 'sans-serif'],
+  			heading: ['"Fredoka"', 'var(--font-heading)', 'sans-serif'],
+  			body: ['"Fredoka"', 'var(--font-body)', 'sans-serif'],
+  			display: ['"Fredoka"', 'var(--font-display)', 'sans-serif'],
   			mono: ['var(--font-mono)']
   		},
   		keyframes: {
