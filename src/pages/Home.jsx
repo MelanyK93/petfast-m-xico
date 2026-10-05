@@ -5,6 +5,7 @@ import PetOwnerHero from "@/components/petfast/PetOwnerHero";
 import HowItWorks from "@/components/petfast/HowItWorks";
 import MascotFamily from "@/components/petfast/MascotFamily";
 import WhyPetfast from "@/components/petfast/WhyPetfast";
+import InteractiveProducts from "@/components/petfast/InteractiveProducts";
 import ProductLine from "@/components/petfast/ProductLine";
 import VitalityQuiz from "@/components/petfast/VitalityQuiz";
 import Testimonials from "@/components/petfast/Testimonials";
@@ -61,11 +62,11 @@ export default function Home() {
       {mode === "b2c" ? (
         <>
           <PetOwnerHero scrollToId={scrollToId} />
-          <MascotFamily onSelectProduct={handleMascotSelect} onSelectPet={handleSelectPet} />
+          <MascotFamily onSelectProduct={handleMascotSelect} onSelectPet={handleSelectPet} onStartQuiz={() => scrollToId("quiz")} />
           <VitalityQuiz key={quizKey} onFinish={handleQuizFinish} initialPet={quizInitialPet} />
           <HowItWorks />
           <WhyPetfast />
-          <ProductLine />
+          <InteractiveProducts onSelectProduct={handleMascotSelect} />
           <Testimonials />
           <section id="cupon" className="scroll-mt-20 py-20 px-4 sm:px-6 bg-slate-50">
             <CouponForm preselectedProduct={preselectedProduct} />

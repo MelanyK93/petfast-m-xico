@@ -3,7 +3,7 @@ import { IMAGES } from "./productsData";
 
 export default function PetOwnerHero() {
   return (
-    <section className="relative h-screen min-h-[560px] w-full overflow-hidden bg-black">
+    <section className="relative w-full overflow-hidden bg-black">
       <video
         src={IMAGES.heroVideo}
         autoPlay
@@ -11,7 +11,7 @@ export default function PetOwnerHero() {
         loop
         playsInline
         preload="auto"
-        className="absolute inset-0 w-full h-full object-cover"
+        className="w-full h-auto block"
       />
     </section>
   );

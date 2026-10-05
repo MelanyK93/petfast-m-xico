@@ -1,7 +1,7 @@
 import React from "react";
 import { PRODUCTS, IMAGES } from "./productsData";
 
-export default function MascotFamily({ onSelectProduct, onSelectPet }) {
+export default function MascotFamily({ onSelectProduct, onSelectPet, onStartQuiz }) {
   return (
     <section id="familia" className="scroll-mt-20 py-20 px-4 sm:px-6 bg-white">
       <div className="max-w-6xl mx-auto">
@@ -22,14 +22,15 @@ export default function MascotFamily({ onSelectProduct, onSelectPet }) {
           ))}
         </div>
 
-        {/* ELIGE A TU COMPAÑERO: texto izquierda, botones derecha */}
+        {/* ELIGE A TU COMPAÑERO: imagen izquierda, botones derecha */}
         <div className="flex flex-col md:flex-row items-center gap-10 md:gap-16">
-          {/* Texto a la izquierda */}
+          {/* Imagen a la izquierda */}
           <div className="text-center md:text-left flex-shrink-0">
-            <h2 className="font-heading text-4xl md:text-5xl font-extrabold text-[#0a1f44] leading-[1.1] tracking-tight">
-              ELIGE A TU<br />COMPAÑERO
-            </h2>
-            <div className="mx-auto md:mx-0 mt-1 h-2.5 w-44 rounded-full bg-[#ff822e]" />
+            <img
+              src={IMAGES.eligeTuCompanero}
+              alt="Elige a tu compañero"
+              className="w-full max-w-[400px] h-auto object-contain"
+            />
           </div>
 
           {/* Botones a la derecha */}
@@ -65,6 +66,20 @@ export default function MascotFamily({ onSelectProduct, onSelectPet }) {
               />
             </button>
           </div>
+        </div>
+
+        {/* Imagen del quiz clickeable */}
+        <div className="mt-16 flex justify-center">
+          <button
+            onClick={onStartQuiz}
+            className="group relative w-full max-w-4xl transition-transform hover:scale-[1.02]"
+          >
+            <img
+              src={IMAGES.quizImage}
+              alt="Haz el quiz"
+              className="w-full h-auto object-contain drop-shadow-lg"
+            />
+          </button>
         </div>
       </div>
     </section>

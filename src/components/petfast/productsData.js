@@ -24,6 +24,13 @@ export const IMAGES = {
   selectorPerroAzul: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/e4dd6a1a5_Icono-seleccionperroazul.png",
   selectorGatoBlanco: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/2cc4048c5_Icono-selecciongatoblanco.png",
   selectorGatoAzul: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/896648c72_Icono-selecciongatoazul.png",
+  eligeTuCompanero: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/7f16d5b0d_Eligeatucompaero.png",
+  quizImage: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/4e5607665_quiz.png",
+  productCardMobility: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/d0a812212_img-mobility.png",
+  productCardMultivitamin: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/be499ac52_img-multivitamin.png",
+  productCardDental: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/5d8892b59_img-dental.png",
+  productCardCalming: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/ac43bb8ac_img-calming.png",
+  productCardOmega: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/4cfbd3c11_img-omega.png",
 };
 
 export const PRODUCTS = [
