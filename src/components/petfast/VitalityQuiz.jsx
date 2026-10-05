@@ -296,7 +296,11 @@ export default function VitalityQuiz({ onFinish, initialPet }) {
                 type="text"
                 value={nameInput}
                 onChange={(e) => setNameInput(e.target.value)}
-                onKeyDown={(e) => e.key === "Enter" && nameInput.trim() && setAnswers({ ...answers, name: nameInput.trim() }) || setStep(3)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" && nameInput.trim()) {
+                    setAnswers({ ...answers, name: nameInput.trim() });
+                  }
+                }}
                 placeholder="Escribe su nombre"
                 autoFocus
                 className="w-full min-h-[56px] px-5 rounded-2xl border-2 border-slate-200 focus:border-[#F2854D] outline-none font-semibold text-lg text-[#0f2249] mb-6"

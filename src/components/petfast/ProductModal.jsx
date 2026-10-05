@@ -1,6 +1,6 @@
 import React from "react";
-import { PRODUCTS } from "./productsData";
-import { ArrowRight, X } from "lucide-react";
+import { PRODUCTS, IMAGES } from "./productsData";
+import { ArrowRight, X, Check } from "lucide-react";
 
 export default function ProductModal({ productId, onClose, onSelectCoupon }) {
   const product = PRODUCTS.find((p) => p.id === productId);
@@ -8,75 +8,79 @@ export default function ProductModal({ productId, onClose, onSelectCoupon }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0a1f44]/80 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl max-h-[90vh] overflow-y-auto"
+        className="bg-white rounded-3xl max-w-3xl w-full shadow-2xl relative overflow-visible max-h-[92vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="relative p-6" style={{ backgroundColor: product.colorLight }}>
-          <button
-            onClick={onClose}
-            className="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/80 flex items-center justify-center hover:bg-white transition-colors"
-            aria-label="Cerrar"
-          >
-            <X className="w-5 h-5" />
-          </button>
-          <div className="flex items-center gap-4 pr-10">
-            <img src={product.image} alt={product.name} className="w-24 h-24 object-contain flex-shrink-0" />
-            <div>
-              <h3 className="font-heading text-2xl font-extrabold" style={{ color: product.color }}>
-                {product.name}
-              </h3>
-              <p className="text-slate-600 text-sm">{product.tagline}</p>
-            </div>
-          </div>
+        {/* Close button */}
+        <button
+          onClick={onClose}
+          className="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center transition-colors z-20"
+          aria-label="Cerrar"
+        >
+          <X className="w-5 h-5 text-slate-600" />
+        </button>
+
+        {/* Circular icon at top-left, overlapping border */}
+        <div
+          className="absolute -top-6 -left-6 w-16 h-16 rounded-full flex items-center justify-center shadow-lg z-20"
+          style={{ backgroundColor: product.color }}
+        >
+          <img src={product.iconBadge} alt={product.name} className="w-10 h-10 object-contain" />
         </div>
 
-        <div className="p-6 space-y-5">
-          <div>
-            <h4 className="font-bold text-[#0a1f44] mb-2 text-sm uppercase tracking-wide">Beneficios</h4>
-            <ul className="space-y-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-0">
+          {/* Left: product image + badge */}
+          <div
+            className="relative flex items-center justify-center p-8 sm:p-10 min-h-[280px]"
+            style={{ backgroundColor: product.colorLight }}
+          >
+            <img
+              src={product.image}
+              alt={product.name}
+              className="w-full max-w-[200px] h-auto object-contain drop-shadow-2xl"
+            />
+            {/* Badge 1 lámina al día */}
+            <div className="absolute bottom-4 left-4 bg-[#F1C40F] text-[#0a1f44] px-3 py-1.5 rounded-lg text-center shadow-md">
+              <p className="text-xs font-extrabold leading-tight">1 LÁMINA AL DÍA</p>
+              <p className="text-[10px] font-semibold leading-tight">CUALQUIER TAMAÑO</p>
+            </div>
+          </div>
+
+          {/* Right: info */}
+          <div className="p-6 sm:p-8 flex flex-col justify-center">
+            <h3 className="font-heading text-2xl font-extrabold mb-1" style={{ color: product.color }}>
+              {product.name.toUpperCase()}
+            </h3>
+            <p className="text-sm font-semibold text-[#0a1f44] mb-4">{product.tagline}</p>
+
+            <ul className="space-y-2.5 mb-5">
               {product.benefits.map((b, i) => (
-                <li key={i} className="flex items-start gap-2 text-sm text-slate-600">
-                  <span
-                    className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0"
-                    style={{ backgroundColor: product.color }}
-                  />
+                <li key={i} className="flex items-start gap-2.5 text-sm text-[#0a1f44]">
+                  <span className="w-5 h-5 rounded-full bg-[#F2854D] flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <Check className="w-3 h-3 text-white" strokeWidth={3} />
+                  </span>
                   {b}
                 </li>
               ))}
             </ul>
-          </div>
 
-          <div className="grid grid-cols-2 gap-4 text-sm">
-            <div>
-              <h4 className="font-bold text-[#0a1f44] mb-1 uppercase tracking-wide text-xs">Sabor</h4>
-              <p className="text-slate-600">{product.flavor}</p>
+            <div className="border-t border-slate-100 pt-3">
+              <p className="text-sm font-bold text-[#0a1f44]">Cuidado diario perros y gatos.</p>
+              <p className="text-xs text-slate-500 mt-1">{product.uso}</p>
             </div>
-            <div>
-              <h4 className="font-bold text-[#0a1f44] mb-1 uppercase tracking-wide text-xs">Dosis</h4>
-              <p className="text-slate-600">{product.dose}</p>
-            </div>
-          </div>
 
-          <div>
-            <h4 className="font-bold text-[#0a1f44] mb-1 uppercase tracking-wide text-xs">Cómo usar</h4>
-            <p className="text-slate-600 text-sm">{product.uso}</p>
+            <button
+              onClick={() => onSelectCoupon(product.id)}
+              className="mt-5 w-full min-h-[48px] rounded-full text-white font-heading font-extrabold shadow-lg flex items-center justify-center gap-2 hover:scale-[1.02] transition-transform"
+              style={{ background: `linear-gradient(90deg, ${product.color}, #F2854D)` }}
+            >
+              Quiero este producto <ArrowRight className="w-5 h-5" />
+            </button>
           </div>
-
-          <div className="pt-2 border-t border-slate-100">
-            <p className="text-xs text-slate-400 italic">{product.respaldo}</p>
-          </div>
-
-          <button
-            onClick={() => onSelectCoupon(product.id)}
-            className="w-full min-h-[52px] rounded-full text-white font-heading font-extrabold shadow-lg flex items-center justify-center gap-2 hover:scale-[1.02] transition-transform"
-            style={{ background: `linear-gradient(90deg, ${product.color}, #f98c56)` }}
-          >
-            Quiero este producto <ArrowRight className="w-5 h-5" />
-          </button>
         </div>
       </div>
     </div>
