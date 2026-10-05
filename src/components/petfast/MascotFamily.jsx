@@ -3,19 +3,19 @@ import { PRODUCTS, IMAGES } from "./productsData";
 
 export default function MascotFamily({ onShowProduct, onSelectPet, onStartQuiz }) {
   return (
-    <section id="familia" className="scroll-mt-20 py-20 px-4 sm:px-6 bg-white">
-      <div className="max-w-6xl mx-auto">
+    <section id="familia" className="scroll-mt-20 py-10 px-4 sm:px-6 bg-white">
+      <div className="max-w-7xl mx-auto">
         {/* 5 iconos de productos - grandes y flotantes */}
-        <div className="flex flex-wrap justify-center items-end gap-3 sm:gap-4 md:gap-6 mb-20">
+        <div className="grid grid-cols-3 sm:grid-cols-5 gap-2 sm:gap-3 md:gap-4 mb-10 items-end">
           {PRODUCTS.map((p, i) => (
             <div
               key={p.id}
-              className="animate-petfast-float-sm"
+              className="animate-petfast-float-sm flex justify-center"
               style={{ animationDelay: `${i * 0.4}s` }}
             >
               <button
                 onClick={() => onShowProduct(p.id)}
-                className="group block w-[100px] sm:w-[130px] md:w-[160px] transition-transform duration-300 hover:scale-110"
+                className="group block w-full max-w-[235px] transition-transform duration-300 hover:scale-110"
               >
                 <img
                   src={p.iconBadge}

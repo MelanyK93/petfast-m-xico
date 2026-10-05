@@ -55,12 +55,14 @@ export default function Testimonials() {
   const scrollNext = () => emblaApi?.scrollNext();
 
   return (
-    <section id="testimonios" className="scroll-mt-20 py-20 px-4 sm:px-6 bg-white overflow-hidden">
+    <section id="testimonios" className="scroll-mt-20 py-12 px-4 sm:px-6 bg-white overflow-hidden">
       <div className="max-w-7xl mx-auto">
-        <div className="flex items-end justify-between mb-10 gap-4">
+        <div className="flex items-end justify-between mb-8 gap-4">
           <div>
-            <h2 className="font-heading text-3xl md:text-4xl font-extrabold text-[#1A1A1B] mb-3">
-              Lo que dicen dueños y veterinarios
+            <h2 className="font-heading text-4xl md:text-5xl font-extrabold mb-3">
+              <span className="bg-gradient-to-r from-[#005CB9] via-[#E4002B] to-[#F39200] bg-clip-text text-transparent">
+                Lo que dicen dueños y veterinarios
+              </span>
             </h2>
             <p className="text-slate-500 max-w-xl">
               Testimonios en video sobre el uso y la aplicación de PETFAST.

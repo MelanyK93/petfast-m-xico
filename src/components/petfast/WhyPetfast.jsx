@@ -10,12 +10,14 @@ const ITEMS = [
 
 export default function WhyPetfast() {
   return (
-    <section id="beneficios" className="scroll-mt-20 py-20 px-4 sm:px-6 bg-slate-50">
+    <section id="beneficios" className="scroll-mt-20 py-12 px-4 sm:px-6 bg-slate-50">
       <div className="max-w-7xl mx-auto">
-        <h2 className="font-heading text-3xl md:text-4xl font-extrabold text-center text-[#1A1A1B] mb-3">
-          Por qué PETFAST
+        <h2 className="font-heading text-4xl md:text-5xl font-extrabold text-center mb-3">
+          <span className="bg-gradient-to-r from-[#005CB9] via-[#7e57c2] to-[#F39200] bg-clip-text text-transparent">
+            Por qué PETFAST
+          </span>
         </h2>
-        <p className="text-center text-slate-500 max-w-xl mx-auto mb-12">
+        <p className="text-center text-slate-500 max-w-xl mx-auto mb-8">
           Cuidado sin estrés, respaldado por décadas de experiencia veterinaria de Bimeda.
         </p>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">

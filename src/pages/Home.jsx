@@ -69,7 +69,7 @@ export default function Home() {
           <WhyPetfast />
           <InteractiveProducts onShowProduct={setSelectedProduct} />
           <Testimonials />
-          <section id="cupon" className="scroll-mt-20 py-20 px-4 sm:px-6 bg-slate-50">
+          <section id="cupon" className="scroll-mt-20 py-12 px-4 sm:px-6 bg-slate-50">
             <CouponForm preselectedProduct={preselectedProduct} />
           </section>
         </>
