@@ -19,6 +19,8 @@ export default function Home() {
   const [mode, setMode] = useState("b2c");
   const [showPortal, setShowPortal] = useState(true);
   const [preselectedProduct, setPreselectedProduct] = useState(null);
+  const [quizInitialPet, setQuizInitialPet] = useState(null);
+  const [quizKey, setQuizKey] = useState(0);
 
   const scrollToId = (id) => {
     const el = document.getElementById(id);
@@ -45,6 +47,12 @@ export default function Home() {
     }
   };
 
+  const handleSelectPet = (pet) => {
+    setQuizInitialPet(pet);
+    setQuizKey((k) => k + 1);
+    setTimeout(() => scrollToId("quiz"), 100);
+  };
+
   return (
     <div className="bg-white">
       {showPortal && <Portal onSelect={handlePortalSelect} />}
@@ -53,11 +61,11 @@ export default function Home() {
       {mode === "b2c" ? (
         <>
           <PetOwnerHero scrollToId={scrollToId} />
+          <MascotFamily onSelectProduct={handleMascotSelect} onSelectPet={handleSelectPet} />
+          <VitalityQuiz key={quizKey} onFinish={handleQuizFinish} initialPet={quizInitialPet} />
           <HowItWorks />
-          <MascotFamily onSelectProduct={handleMascotSelect} />
           <WhyPetfast />
           <ProductLine />
-          <VitalityQuiz onFinish={handleQuizFinish} />
           <Testimonials />
           <section id="cupon" className="scroll-mt-20 py-20 px-4 sm:px-6 bg-slate-50">
             <CouponForm preselectedProduct={preselectedProduct} />

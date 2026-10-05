@@ -5,6 +5,7 @@ import { ArrowRight, ArrowLeft, PawPrint, Dog, Cat } from "lucide-react";
 const STEPS = [
   {
     key: "petType",
+    type: "choice",
     question: "¿Quién es tu compañero?",
     options: [
       { value: "Perro", icon: Dog, color: "#f98c56" },
@@ -13,7 +14,14 @@ const STEPS = [
     ],
   },
   {
+    key: "name",
+    type: "text",
+    question: "¿Cuál es su nombre?",
+    placeholder: "Escribe su nombre...",
+  },
+  {
     key: "age",
+    type: "choice",
     question: "¿Qué edad tiene?",
     options: [
       { value: "Cachorro", color: "#26a69a" },
@@ -23,6 +31,7 @@ const STEPS = [
   },
   {
     key: "activity",
+    type: "choice",
     question: "¿Cuál es su nivel de actividad?",
     options: [
       { value: "Bajo", color: "#4fc3f7" },
@@ -32,15 +41,17 @@ const STEPS = [
   },
   {
     key: "concern",
+    type: "choice",
     question: "¿Qué necesitas hoy?",
     options: PRODUCTS.map((p) => ({ value: p.concern, color: p.color })),
   },
 ];
 
-export default function VitalityQuiz({ onFinish }) {
-  const [step, setStep] = useState(0);
-  const [answers, setAnswers] = useState({});
+export default function VitalityQuiz({ onFinish, initialPet }) {
+  const [step, setStep] = useState(initialPet ? 1 : 0);
+  const [answers, setAnswers] = useState(initialPet ? { petType: initialPet } : {});
   const [result, setResult] = useState(null);
+  const [nameInput, setNameInput] = useState("");
 
   const choose = (value) => {
     const key = STEPS[step].key;
@@ -54,11 +65,21 @@ export default function VitalityQuiz({ onFinish }) {
     }
   };
 
+  const submitName = () => {
+    if (!nameInput.trim()) return;
+    const next = { ...answers, name: nameInput.trim() };
+    setAnswers(next);
+    setStep(step + 1);
+  };
+
   const restart = () => {
     setStep(0);
     setAnswers({});
     setResult(null);
+    setNameInput("");
   };
+
+  const currentStep = STEPS[step];
 
   return (
     <section id="quiz" className="scroll-mt-20 py-20 px-4 sm:px-6 bg-[#1a263c] relative overflow-hidden">
@@ -114,32 +135,53 @@ export default function VitalityQuiz({ onFinish }) {
                     Pregunta {step + 1} de {STEPS.length}
                   </p>
                   <h3 className="font-heading text-xl font-extrabold text-[#1a263c] mb-5 leading-tight">
-                    {STEPS[step].question}
+                    {currentStep.question}
                   </h3>
 
-                  {/* Opciones */}
+                  {/* Opciones o input de texto */}
                   <div className="space-y-2.5 flex-1">
-                    {STEPS[step].options.map((opt) => {
-                      const Icon = opt.icon;
-                      return (
+                    {currentStep.type === "text" ? (
+                      <div className="space-y-3">
+                        <input
+                          type="text"
+                          value={nameInput}
+                          onChange={(e) => setNameInput(e.target.value)}
+                          onKeyDown={(e) => e.key === "Enter" && submitName()}
+                          placeholder={currentStep.placeholder}
+                          autoFocus
+                          className="w-full min-h-[52px] px-4 rounded-2xl border-2 border-slate-100 focus:border-[#f98c56] outline-none font-semibold text-[#1a263c] text-sm"
+                        />
                         <button
-                          key={opt.value}
-                          onClick={() => choose(opt.value)}
-                          className="w-full min-h-[52px] px-4 rounded-2xl border-2 border-slate-100 text-left font-semibold text-[#1a263c] hover:border-[#f98c56] hover:bg-orange-50/50 transition-all flex items-center gap-3"
+                          onClick={submitName}
+                          disabled={!nameInput.trim()}
+                          className="w-full min-h-[52px] rounded-2xl bg-[#f98c56] text-white font-heading font-extrabold disabled:opacity-40 transition-opacity flex items-center justify-center gap-2"
                         >
-                          {Icon && (
-                            <span
-                              className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"
-                              style={{ backgroundColor: opt.color + "20" }}
-                            >
-                              <Icon className="w-5 h-5" style={{ color: opt.color }} />
-                            </span>
-                          )}
-                          <span className="text-sm">{opt.value}</span>
-                          <ArrowRight className="w-4 h-4 ml-auto text-slate-300" />
+                          Continuar <ArrowRight className="w-4 h-4" />
                         </button>
-                      );
-                    })}
+                      </div>
+                    ) : (
+                      currentStep.options.map((opt) => {
+                        const Icon = opt.icon;
+                        return (
+                          <button
+                            key={opt.value}
+                            onClick={() => choose(opt.value)}
+                            className="w-full min-h-[52px] px-4 rounded-2xl border-2 border-slate-100 text-left font-semibold text-[#1a263c] hover:border-[#f98c56] hover:bg-orange-50/50 transition-all flex items-center gap-3"
+                          >
+                            {Icon && (
+                              <span
+                                className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"
+                                style={{ backgroundColor: opt.color + "20" }}
+                              >
+                                <Icon className="w-5 h-5" style={{ color: opt.color }} />
+                              </span>
+                            )}
+                            <span className="text-sm">{opt.value}</span>
+                            <ArrowRight className="w-4 h-4 ml-auto text-slate-300" />
+                          </button>
+                        );
+                      })
+                    )}
                   </div>
 
                   {step > 0 && (
@@ -155,7 +197,7 @@ export default function VitalityQuiz({ onFinish }) {
                 /* Resultado */
                 <div className="text-center flex-1 flex flex-col justify-center">
                   <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-3">
-                    Tu match PETFAST
+                    {answers.name ? `¡${answers.name} va a amar esto!` : "Tu match PETFAST"}
                   </p>
                   <div
                     className="w-32 h-32 mx-auto rounded-3xl overflow-hidden mb-4 flex items-center justify-center"
