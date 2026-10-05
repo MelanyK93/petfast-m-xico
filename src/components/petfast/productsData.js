@@ -14,7 +14,7 @@ export const IMAGES = {
   mascotCalming: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/897436174_PETFAST-Calmingstrips.png",
   mascotOmega: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/d91b2f7a1_PETFAST-omega.png",
   logo: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/b715e24b6_LOGOPETFAST.png",
-  heroVideo: "https://media.base44.com/videos/public/6aac1c5e7b793acd1314051e/18291b77b_petfast-herosection.mp4",
+  heroVideo: "https://media.base44.com/videos/public/6aac1c5e7b793acd1314051e/1ec78652a_petfast-herosection.mp4",
   iconMobility: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/3975cfed6_Icono-Articular.png",
   iconMultivitamin: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/9216a2592_Icono-multivitaminico.png",
   iconDental: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/791f8698a_Icono-cuidadobucal.png",
@@ -31,8 +31,8 @@ export const IMAGES = {
   productCardDental: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/5d8892b59_img-dental.png",
   productCardCalming: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/ac43bb8ac_img-calming.png",
   productCardOmega: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/4cfbd3c11_img-omega.png",
-  quizMatch: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/2fccd84e2_image.png",
-  footerImage: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/0dccbbc55_Imagen-footer.png",
+  quizMatch: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/ff0863b05_quiz.png",
+  footerImage: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/2344e15c3_Imagen-footer.png",
 };
 
 export const PRODUCTS = [

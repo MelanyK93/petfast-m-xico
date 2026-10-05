@@ -28,7 +28,7 @@ export default function InteractiveProducts({ onShowProduct }) {
         </div>
 
         {/* Grid de 2 por fila, grandes y flotantes */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-0 sm:gap-0">
           {orderedProducts.map((p, i) => (
             <div
               key={p.id}
