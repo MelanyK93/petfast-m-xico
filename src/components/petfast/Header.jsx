@@ -10,12 +10,16 @@ const NAV_LINKS = [
   { label: "Contacto", id: "cupon" },
 ];
 
-export default function Header({ mode, setMode, scrollToId }) {
+export default function Header({ mode, setMode, scrollToId, onOpenCoupon }) {
   const [open, setOpen] = useState(false);
 
   const go = (id) => {
     setOpen(false);
-    scrollToId(id);
+    if (id === "cupon") {
+      onOpenCoupon();
+    } else {
+      scrollToId(id);
+    }
   };
 
   return (

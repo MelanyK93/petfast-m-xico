@@ -15,6 +15,7 @@ import TrustSection from "@/components/petfast/TrustSection";
 import FAQ from "@/components/petfast/FAQ";
 import Footer from "@/components/petfast/Footer";
 import ProductModal from "@/components/petfast/ProductModal";
+import { X } from "lucide-react";
 
 export default function Home() {
   const [mode, setMode] = useState("b2c");
@@ -23,6 +24,7 @@ export default function Home() {
   const [quizInitialPet, setQuizInitialPet] = useState(null);
   const [quizKey, setQuizKey] = useState(0);
   const [selectedProduct, setSelectedProduct] = useState(null);
+  const [showCoupon, setShowCoupon] = useState(false);
 
   const scrollToId = (id) => {
     const el = document.getElementById(id);
@@ -35,15 +37,18 @@ export default function Home() {
     setTimeout(() => (selected === "b2c" ? window.scrollTo({ top: 0, behavior: "smooth" }) : scrollToId("veterinarios")), 150);
   };
 
+  const openCoupon = (productId) => {
+    if (productId) setPreselectedProduct(productId);
+    setShowCoupon(true);
+  };
+
   const handleQuizFinish = (productId) => {
-    setPreselectedProduct(productId);
-    scrollToId("cupon");
+    openCoupon(productId);
   };
 
   const handleMascotSelect = (productId) => {
     if (productId) {
-      setPreselectedProduct(productId);
-      scrollToId("cupon");
+      openCoupon(productId);
     } else {
       scrollToId("quiz");
     }
@@ -58,7 +63,7 @@ export default function Home() {
   return (
     <div className="bg-white">
       {showPortal && <Portal onSelect={handlePortalSelect} />}
-      <Header mode={mode} setMode={setMode} scrollToId={scrollToId} />
+      <Header mode={mode} setMode={setMode} scrollToId={scrollToId} onOpenCoupon={() => openCoupon()} />
 
       {mode === "b2c" ? (
         <>
@@ -69,9 +74,6 @@ export default function Home() {
           <WhyPetfast />
           <InteractiveProducts onShowProduct={setSelectedProduct} />
           <Testimonials />
-          <section id="cupon" className="scroll-mt-20 py-12 px-4 sm:px-6 bg-slate-50">
-            <CouponForm preselectedProduct={preselectedProduct} />
-          </section>
         </>
       ) : (
         <>
@@ -94,14 +96,31 @@ export default function Home() {
         onSelectCoupon={(id) => {
           setSelectedProduct(null);
           if (mode === "b2c") {
-            setPreselectedProduct(id);
-            scrollToId("cupon");
+            openCoupon(id);
           } else {
             scrollToId("veterinarios");
           }
         }}
       />
       <Footer />
+
+      {showCoupon && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0a1f44]/80 backdrop-blur-sm overflow-y-auto"
+          onClick={() => setShowCoupon(false)}
+        >
+          <div className="w-full max-w-3xl my-8 relative" onClick={(e) => e.stopPropagation()}>
+            <button
+              onClick={() => setShowCoupon(false)}
+              className="absolute -top-3 right-0 z-10 w-10 h-10 rounded-full bg-white shadow-lg flex items-center justify-center hover:bg-slate-100 transition-colors"
+              aria-label="Cerrar"
+            >
+              <X className="w-5 h-5 text-slate-600" />
+            </button>
+            <CouponForm preselectedProduct={preselectedProduct} />
+          </div>
+        </div>
+      )}
     </div>
   );
 }
