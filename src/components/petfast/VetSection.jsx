@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
-import { Stethoscope, CheckCircle2 } from "lucide-react";
+import { Stethoscope, CheckCircle2, Building2, PawPrint, Sparkles } from "lucide-react";
 
 const emptyForm = {
   vet_name: "",
@@ -39,43 +39,74 @@ export default function VetSection() {
     setDone(true);
   };
 
-  return (
-    <section id="veterinarios" className="scroll-mt-20 py-20 px-4 sm:px-6 bg-[#0B1622] text-white">
-      <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-12 items-start">
-        <div>
-          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#F39200] mb-3">
-            <Stethoscope className="w-4 h-4" /> Portal para médicos veterinarios
-          </span>
-          <h2 className="font-heading text-3xl md:text-4xl font-extrabold mb-4">Soy veterinario / distribuidor</h2>
-          <p className="text-white/70 leading-relaxed mb-6">
-            PETFAST es la primera tecnología en lámina de disolución rápida disponible en México. Solicite muestras
-            clínicas, información de precios al mayoreo o inicie una relación comercial directa con el equipo de
-            Bimeda en CDMX y Querétaro.
-          </p>
-          <ul className="space-y-3 text-sm text-white/80">
-            <li>• Formulaciones respaldadas por Bimeda, uso veterinario.</li>
-            <li>• 5 líneas: Mobility, Multivitamin, Dental, Calming, Omega.</li>
-            <li>• Fácil recomendación: 1 lámina al día, para perros y gatos.</li>
-          </ul>
+  if (done) {
+    return (
+      <div className="max-w-lg mx-auto text-center bg-white rounded-[2rem] shadow-2xl border-4 border-[#7C8AAF]/20 p-10 relative overflow-hidden">
+        <div className="absolute -top-6 -right-6 text-[#F2854D]/10">
+          <PawPrint className="w-32 h-32" />
         </div>
+        <div className="absolute -bottom-4 -left-4 text-[#7C8AAF]/10">
+          <Sparkles className="w-24 h-24" />
+        </div>
+        <div className="relative z-10">
+          <div className="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-[#7C8AAF] to-[#F2854D] flex items-center justify-center mb-5 shadow-lg">
+            <CheckCircle2 className="w-12 h-12 text-white" />
+          </div>
+          <h3 className="font-heading text-3xl font-extrabold mb-2">
+            <span className="bg-gradient-to-r from-[#7C8AAF] to-[#F2854D] bg-clip-text text-transparent">
+              ¡Gracias, {form.vet_name}! 🎉
+            </span>
+          </h3>
+          <p className="text-slate-500 text-lg leading-relaxed">
+            El equipo comercial de Bimeda México se pondrá en contacto con usted a la brevedad.
+          </p>
+        </div>
+      </div>
+    );
+  }
 
-        {done ? (
-          <div className="bg-white text-[#1A1A1B] rounded-3xl p-10 text-center">
-            <CheckCircle2 className="w-14 h-14 text-[#E4002B] mx-auto mb-4" />
-            <h3 className="font-heading text-2xl font-extrabold mb-2">Gracias, {form.vet_name}</h3>
-            <p className="text-slate-500">
-              El equipo comercial de Bimeda México se pondrá en contacto con usted a la brevedad.
+  return (
+    <div className="max-w-3xl mx-auto relative">
+      {/* Decoraciones */}
+      <div className="absolute -top-8 -left-8 text-[#7C8AAF]/15 hidden md:block">
+        <Stethoscope className="w-20 h-20 rotate-12" />
+      </div>
+      <div className="absolute -top-4 -right-4 text-[#F2854D]/15 hidden md:block">
+        <Building2 className="w-16 h-16" />
+      </div>
+
+      <div className="bg-white rounded-[2rem] shadow-2xl border border-black/5 overflow-hidden">
+        {/* Header con gradiente */}
+        <div className="bg-gradient-to-br from-[#7C8AAF] to-[#F2854D] p-8 md:p-10 text-center relative overflow-hidden">
+          <div className="absolute top-4 left-4 text-white/10">
+            <Stethoscope className="w-12 h-12" />
+          </div>
+          <div className="absolute bottom-4 right-4 text-white/10">
+            <Building2 className="w-14 h-14" />
+          </div>
+          <div className="relative z-10">
+            <span className="inline-flex items-center gap-2 text-white/80 text-sm font-bold uppercase tracking-widest mb-2">
+              <Stethoscope className="w-4 h-4" /> Portal veterinario
+            </span>
+            <h3 className="font-heading text-3xl md:text-4xl font-extrabold text-white mb-2">
+              Solicitar muestras médicas
+            </h3>
+            <p className="text-white/80 text-base max-w-md mx-auto">
+              Solicite muestras clínicas, información de precios al mayoreo o inicie una relación comercial directa con el equipo de Bimeda en CDMX y Querétaro.
             </p>
           </div>
-        ) : (
-          <form onSubmit={handleSubmit} className="bg-white text-[#1A1A1B] rounded-3xl p-6 sm:p-8 space-y-4">
+        </div>
+
+        {/* Formulario */}
+        <div className="p-6 md:p-8">
+          <form onSubmit={handleSubmit} className="space-y-4">
             <div className="grid sm:grid-cols-2 gap-4">
               <div>
                 <input
                   value={form.vet_name}
                   onChange={(e) => setForm({ ...form, vet_name: e.target.value })}
                   placeholder="Nombre del MVZ"
-                  className="w-full min-h-[48px] px-4 rounded-xl border border-slate-200 focus:border-[#E4002B] outline-none"
+                  className="w-full min-h-[56px] px-5 text-base rounded-2xl border-2 border-slate-200 focus:border-[#F2854D] outline-none font-semibold transition-colors"
                 />
                 {errors.vet_name && <p className="text-xs text-red-500 mt-1">{errors.vet_name}</p>}
               </div>
@@ -84,7 +115,7 @@ export default function VetSection() {
                   value={form.clinic_name}
                   onChange={(e) => setForm({ ...form, clinic_name: e.target.value })}
                   placeholder="Nombre de la clínica"
-                  className="w-full min-h-[48px] px-4 rounded-xl border border-slate-200 focus:border-[#E4002B] outline-none"
+                  className="w-full min-h-[56px] px-5 text-base rounded-2xl border-2 border-slate-200 focus:border-[#F2854D] outline-none font-semibold transition-colors"
                 />
                 {errors.clinic_name && <p className="text-xs text-red-500 mt-1">{errors.clinic_name}</p>}
               </div>
@@ -94,7 +125,7 @@ export default function VetSection() {
                 <select
                   value={form.city}
                   onChange={(e) => setForm({ ...form, city: e.target.value })}
-                  className="w-full min-h-[48px] px-4 rounded-xl border border-slate-200 focus:border-[#E4002B] outline-none"
+                  className="w-full min-h-[56px] px-5 text-base rounded-2xl border-2 border-slate-200 focus:border-[#F2854D] outline-none font-semibold transition-colors bg-white"
                 >
                   <option value="">Ciudad</option>
                   <option value="CDMX">CDMX</option>
@@ -106,32 +137,36 @@ export default function VetSection() {
                 <input
                   value={form.phone}
                   onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                  placeholder="Teléfono"
-                  className="w-full min-h-[48px] px-4 rounded-xl border border-slate-200 focus:border-[#E4002B] outline-none"
+                  placeholder="Teléfono (10 dígitos)"
+                  className="w-full min-h-[56px] px-5 text-base rounded-2xl border-2 border-slate-200 focus:border-[#F2854D] outline-none font-semibold transition-colors"
                 />
                 {errors.phone && <p className="text-xs text-red-500 mt-1">{errors.phone}</p>}
               </div>
             </div>
-            <div>
-              <input
-                value={form.email}
-                onChange={(e) => setForm({ ...form, email: e.target.value })}
-                placeholder="Correo electrónico"
-                className="w-full min-h-[48px] px-4 rounded-xl border border-slate-200 focus:border-[#E4002B] outline-none"
-              />
-              {errors.email && <p className="text-xs text-red-500 mt-1">{errors.email}</p>}
+            <div className="grid sm:grid-cols-2 gap-4">
+              <div>
+                <input
+                  value={form.email}
+                  onChange={(e) => setForm({ ...form, email: e.target.value })}
+                  placeholder="Correo electrónico"
+                  className="w-full min-h-[56px] px-5 text-base rounded-2xl border-2 border-slate-200 focus:border-[#F2854D] outline-none font-semibold transition-colors"
+                />
+                {errors.email && <p className="text-xs text-red-500 mt-1">{errors.email}</p>}
+              </div>
+              <div>
+                <input
+                  value={form.license_number}
+                  onChange={(e) => setForm({ ...form, license_number: e.target.value })}
+                  placeholder="Cédula profesional (opcional)"
+                  className="w-full min-h-[56px] px-5 text-base rounded-2xl border-2 border-slate-200 focus:border-[#F2854D] outline-none font-semibold transition-colors"
+                />
+              </div>
             </div>
-            <input
-              value={form.license_number}
-              onChange={(e) => setForm({ ...form, license_number: e.target.value })}
-              placeholder="Cédula profesional (opcional)"
-              className="w-full min-h-[48px] px-4 rounded-xl border border-slate-200 focus:border-[#E4002B] outline-none"
-            />
             <div>
               <select
                 value={form.request_type}
                 onChange={(e) => setForm({ ...form, request_type: e.target.value })}
-                className="w-full min-h-[48px] px-4 rounded-xl border border-slate-200 focus:border-[#E4002B] outline-none"
+                className="w-full min-h-[56px] px-5 text-base rounded-2xl border-2 border-slate-200 focus:border-[#F2854D] outline-none font-semibold transition-colors bg-white"
               >
                 <option value="">¿Qué desea solicitar?</option>
                 <option value="Muestras">Muestras</option>
@@ -140,16 +175,18 @@ export default function VetSection() {
               </select>
               {errors.request_type && <p className="text-xs text-red-500 mt-1">{errors.request_type}</p>}
             </div>
+
             <button
               type="submit"
               disabled={submitting}
-              className="w-full min-h-[48px] rounded-full bg-[#E4002B] text-white font-bold shadow-lg disabled:opacity-60"
+              className="w-full min-h-[60px] rounded-full text-white font-heading font-extrabold text-lg shadow-xl disabled:opacity-60 transition-all hover:scale-[1.02] flex items-center justify-center gap-2"
+              style={{ background: "linear-gradient(90deg,#F2854D,#7C8AAF)" }}
             >
-              {submitting ? "Enviando..." : "Solicitar muestras médicas"}
+              {submitting ? "Enviando..." : "Solicitar muestras médicas"} <Stethoscope className="w-5 h-5" />
             </button>
           </form>
-        )}
+        </div>
       </div>
-    </section>
+    </div>
   );
 }

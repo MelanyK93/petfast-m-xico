@@ -6,7 +6,7 @@ import HowItWorks from "@/components/petfast/HowItWorks";
 import MascotFamily from "@/components/petfast/MascotFamily";
 import WhyPetfast from "@/components/petfast/WhyPetfast";
 import InteractiveProducts from "@/components/petfast/InteractiveProducts";
-import ProductLine from "@/components/petfast/ProductLine";
+import VetProductFamily from "@/components/petfast/VetProductFamily";
 import VitalityQuiz from "@/components/petfast/VitalityQuiz";
 import Testimonials from "@/components/petfast/Testimonials";
 import CouponForm from "@/components/petfast/CouponForm";
@@ -75,8 +75,14 @@ export default function Home() {
         </>
       ) : (
         <>
-          <VetSection />
-          <ProductLine />
+          <PetOwnerHero />
+          <VetProductFamily onShowProduct={setSelectedProduct} />
+          <HowItWorks />
+          <WhyPetfast />
+          <InteractiveProducts onShowProduct={setSelectedProduct} />
+          <section id="veterinarios" className="scroll-mt-20 py-12 px-4 sm:px-6 bg-slate-50">
+            <VetSection />
+          </section>
           <TrustSection />
           <FAQ />
         </>
@@ -87,7 +93,12 @@ export default function Home() {
         onClose={() => setSelectedProduct(null)}
         onSelectCoupon={(id) => {
           setSelectedProduct(null);
-          handleMascotSelect(id);
+          if (mode === "b2c") {
+            setPreselectedProduct(id);
+            scrollToId("cupon");
+          } else {
+            scrollToId("veterinarios");
+          }
         }}
       />
       <Footer />
