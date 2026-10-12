@@ -220,6 +220,11 @@ export default function VitalityQuiz({ onFinish, initialPet }) {
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
+  const scrollToDistributors = () => {
+    const el = document.getElementById("distribuidores");
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   // ── Progress bar ──
   const ProgressBar = () => (
     <div className="flex items-center gap-2 mb-6">
@@ -641,11 +646,11 @@ export default function VitalityQuiz({ onFinish, initialPet }) {
                 className="flex flex-col gap-3"
               >
                 <button
-                  onClick={() => onFinish(result.main)}
+                  onClick={scrollToDistributors}
                   className="min-h-[56px] rounded-full text-white font-heading font-extrabold text-lg shadow-xl transition-transform hover:scale-105 inline-flex items-center justify-center gap-2"
                   style={{ background: "linear-gradient(90deg,#F2854D,#7C8AAF)" }}
                 >
-                  VER MI COMBO PETFAST <ArrowRight className="w-5 h-5" />
+                  CONSEGUIR PETFAST <ArrowRight className="w-5 h-5" />
                 </button>
                 <button
                   onClick={scrollToProducts}
