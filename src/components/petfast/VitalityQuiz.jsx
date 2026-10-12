@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef } from "react";
 import { PRODUCTS, IMAGES } from "./productsData";
 import { ArrowRight, ArrowLeft, PawPrint, Dog, Cat, Sparkles, Heart, AlertCircle } from "lucide-react";
+import confetti from "canvas-confetti";
+import { motion } from "framer-motion";
 
 // ──────────────────────────────────────────────
 // Quiz config
@@ -172,6 +174,17 @@ export default function VitalityQuiz({ onFinish, initialPet }) {
     }, 900);
     return () => clearInterval(loadingTimer.current);
   }, [step, answers.name]);
+
+  // Confetti on result
+  useEffect(() => {
+    if (step !== 9) return;
+    confetti({
+      particleCount: 80,
+      spread: 70,
+      origin: { y: 0.6 },
+      colors: ["#F2854D", "#7C8AAF", "#F1C40F", "#1ABC9C", "#8E44AD"],
+    });
+  }, [step]);
 
   const goToResult = () => {
     const scores = computeScores(answers);
@@ -510,19 +523,31 @@ export default function VitalityQuiz({ onFinish, initialPet }) {
 
           {/* Result */}
           {step === 9 && result && (
-            <div>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+            >
               {answers.safety === "yes" && (
                 <div className="bg-[#E6123D]/5 border border-[#E6123D]/20 rounded-2xl p-4 mb-5 text-sm text-[#E6123D] leading-relaxed">
                   Lo mejor es consultar primero con su médico veterinario. PETFAST puede complementar su rutina de bienestar, pero no sustituye una valoración profesional.
                 </div>
               )}
-              <div className="text-center mb-5">
+              <div className="text-center mb-6">
+                <motion.div
+                  initial={{ scale: 0, rotate: -180 }}
+                  animate={{ scale: 1, rotate: 0 }}
+                  transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
+                  className="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-[#F2854D] to-[#7C8AAF] flex items-center justify-center mb-4 shadow-xl"
+                >
+                  <Sparkles className="w-10 h-10 text-white" />
+                </motion.div>
                 <span className="inline-block text-sm font-extrabold uppercase tracking-[0.2em] text-[#F2854D] mb-2">
                   ✦ Resultado
                 </span>
                 <h3 className="font-heading text-2xl md:text-3xl font-extrabold">
                   <span className="bg-gradient-to-r from-[#7C8AAF] to-[#F2854D] bg-clip-text text-transparent">
-                    ¡Encontramos el match de {answers.name || "tu compañero"}!
+                    ¡Encontramos el match de {answers.name || "tu compañero"}! 🎉
                   </span>
                 </h3>
               </div>
@@ -531,32 +556,59 @@ export default function VitalityQuiz({ onFinish, initialPet }) {
               {(() => {
                 const main = PRODUCTS.find((p) => p.id === result.main);
                 return (
-                  <div className="bg-white rounded-3xl p-5 shadow-xl border-2 mb-4" style={{ borderColor: main.color + "40" }}>
-                    <span className="inline-block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Su producto principal</span>
-                    <div className="flex items-center gap-4">
-                      <div className="w-20 h-20 rounded-2xl flex items-center justify-center flex-shrink-0" style={{ backgroundColor: main.colorLight }}>
-                        <img src={main.image} alt={main.name} className="w-full h-full object-contain p-1" />
+                  <motion.div
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.4, duration: 0.4 }}
+                    className="rounded-3xl p-5 shadow-2xl mb-4 relative overflow-hidden border-2"
+                    style={{ borderColor: main.color + "30", background: `linear-gradient(135deg, ${main.color}10, white)` }}
+                  >
+                    <div className="absolute top-0 right-0 w-32 h-32 rounded-full blur-3xl opacity-20" style={{ backgroundColor: main.color }} />
+                    <div className="relative z-10">
+                      <span className="inline-block text-xs font-bold uppercase tracking-wider text-white px-3 py-1 rounded-full mb-3" style={{ backgroundColor: main.color }}>
+                        ★ Su producto principal
+                      </span>
+                      <div className="flex items-center gap-4">
+                        <motion.div
+                          initial={{ scale: 0, rotate: -10 }}
+                          animate={{ scale: 1, rotate: 0 }}
+                          transition={{ delay: 0.5, type: "spring", stiffness: 200 }}
+                          className="w-24 h-24 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg"
+                          style={{ backgroundColor: main.colorLight }}
+                        >
+                          <img src={main.image} alt={main.name} className="w-full h-full object-contain p-1 animate-petfast-float-sm" />
+                        </motion.div>
+                        <div className="flex-1 text-left">
+                          <h4 className="font-heading text-xl font-extrabold" style={{ color: main.color }}>{main.name}</h4>
+                          <p className="text-sm text-slate-600 mt-1">{main.benefits[0]}</p>
+                          <p className="text-xs font-bold text-slate-400 mt-1">1 lámina al día · Perros y gatos de cualquier tamaño</p>
+                        </div>
                       </div>
-                      <div className="flex-1 text-left">
-                        <h4 className="font-heading text-lg font-extrabold" style={{ color: main.color }}>{main.name}</h4>
-                        <p className="text-xs text-slate-500 mt-1">{main.benefits[0]}</p>
-                        <p className="text-xs font-bold text-slate-400 mt-1">1 lámina al día · Perros y gatos de cualquier tamaño</p>
-                      </div>
+                      <p className="text-xs text-slate-500 mt-3 italic bg-white/60 rounded-xl p-2">Por qué apareció en su match: {matchReason(main.id, answers)}</p>
                     </div>
-                    <p className="text-xs text-slate-400 mt-3 italic">Por qué apareció en su match: {matchReason(main.id, answers)}</p>
-                  </div>
+                  </motion.div>
                 );
               })()}
 
               {/* Complementary products */}
               {result.complementary.length > 0 && (
-                <>
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.6 }}
+                >
                   <p className="text-sm font-bold text-slate-500 mb-3 text-center">También puede complementar su rutina con:</p>
                   <div className="space-y-3 mb-5">
-                    {result.complementary.map((pid) => {
+                    {result.complementary.map((pid, idx) => {
                       const p = PRODUCTS.find((x) => x.id === pid);
                       return (
-                        <div key={pid} className="bg-white rounded-2xl p-4 shadow-md border border-black/5 flex items-center gap-4">
+                        <motion.div
+                          key={pid}
+                          initial={{ opacity: 0, x: 20 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ delay: 0.7 + idx * 0.1 }}
+                          className="bg-white rounded-2xl p-4 shadow-md border border-black/5 flex items-center gap-4 hover:scale-[1.02] transition-transform"
+                        >
                           <div className="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0" style={{ backgroundColor: p.colorLight }}>
                             <img src={p.image} alt={p.name} className="w-full h-full object-contain p-1" />
                           </div>
@@ -564,20 +616,30 @@ export default function VitalityQuiz({ onFinish, initialPet }) {
                             <h4 className="font-heading font-extrabold text-base" style={{ color: p.color }}>{p.name}</h4>
                             <p className="text-xs text-slate-500 mt-0.5">{p.benefits[0]}</p>
                           </div>
-                        </div>
+                        </motion.div>
                       );
                     })}
                   </div>
-                </>
+                </motion.div>
               )}
 
               {/* Summary */}
-              <div className="bg-slate-50 rounded-2xl p-4 mb-5 text-sm text-slate-600 leading-relaxed text-center">
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.9 }}
+                className="bg-gradient-to-r from-[#7C8AAF]/10 to-[#F2854D]/10 rounded-2xl p-4 mb-5 text-sm text-slate-600 leading-relaxed text-center border border-[#F2854D]/10"
+              >
                 Elegimos esta combinación porque nos contaste que {result.summary}.
-              </div>
+              </motion.div>
 
               {/* Buttons */}
-              <div className="flex flex-col gap-3">
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 1 }}
+                className="flex flex-col gap-3"
+              >
                 <button
                   onClick={() => onFinish(result.main)}
                   className="min-h-[56px] rounded-full text-white font-heading font-extrabold text-lg shadow-xl transition-transform hover:scale-105 inline-flex items-center justify-center gap-2"
@@ -591,7 +653,7 @@ export default function VitalityQuiz({ onFinish, initialPet }) {
                 >
                   CONOCER LOS PRODUCTOS
                 </button>
-              </div>
+              </motion.div>
 
               {/* Disclaimer */}
               <p className="text-xs text-slate-400 mt-5 leading-relaxed text-center">
@@ -601,7 +663,7 @@ export default function VitalityQuiz({ onFinish, initialPet }) {
               <button onClick={restart} className="mt-4 text-sm text-slate-400 hover:text-slate-600 block mx-auto">
                 Volver a hacer el quiz
               </button>
-            </div>
+            </motion.div>
           )}
         </div>
       </div>

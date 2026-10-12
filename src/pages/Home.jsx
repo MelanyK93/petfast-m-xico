@@ -26,7 +26,7 @@ export default function Home() {
   const [quizInitialPet, setQuizInitialPet] = useState(null);
   const [quizKey, setQuizKey] = useState(0);
   const [selectedProduct, setSelectedProduct] = useState(null);
-  const [showCoupon, setShowCoupon] = useState(false);
+  const [showInfoForm, setShowCoupon] = useState(false);
 
   const scrollToId = (id) => {
     const el = document.getElementById(id);
@@ -39,18 +39,18 @@ export default function Home() {
     setTimeout(() => (selected === "b2c" ? window.scrollTo({ top: 0, behavior: "smooth" }) : scrollToId("veterinarios")), 150);
   };
 
-  const openCoupon = (productId) => {
+  const openInfoForm = (productId) => {
     if (productId) setPreselectedProduct(productId);
     setShowCoupon(true);
   };
 
   const handleQuizFinish = (productId) => {
-    openCoupon(productId);
+    openInfoForm(productId);
   };
 
   const handleMascotSelect = (productId) => {
     if (productId) {
-      openCoupon(productId);
+      openInfoForm(productId);
     } else {
       scrollToId("quiz");
     }
@@ -65,7 +65,7 @@ export default function Home() {
   return (
     <div className="bg-white">
       {showPortal && <Portal onSelect={handlePortalSelect} />}
-      <Header mode={mode} setMode={setMode} scrollToId={scrollToId} onOpenCoupon={() => openCoupon()} />
+      <Header mode={mode} setMode={setMode} scrollToId={scrollToId} onOpenInfoForm={() => openInfoForm()} />
 
       {mode === "b2c" ? (
         <>
@@ -100,7 +100,7 @@ export default function Home() {
         onSelectCoupon={(id) => {
           setSelectedProduct(null);
           if (mode === "b2c") {
-            openCoupon(id);
+            openInfoForm(id);
           } else {
             scrollToId("veterinarios");
           }
@@ -108,7 +108,7 @@ export default function Home() {
       />
       <Footer />
 
-      {showCoupon && (
+      {showInfoForm && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0a1f44]/80 backdrop-blur-sm overflow-y-auto"
           onClick={() => setShowCoupon(false)}

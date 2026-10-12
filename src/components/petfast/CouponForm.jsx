@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { PRODUCTS, IMAGES } from "./productsData";
-import { CheckCircle2, PawPrint, Sparkles, Gift } from "lucide-react";
+import { CheckCircle2, PawPrint, Sparkles, Mail } from "lucide-react";
 
 const emptyForm = { full_name: "", email: "", phone: "", city: "", pet_type: "" };
 
@@ -63,8 +63,7 @@ export default function CouponForm({ preselectedProduct }) {
             </span>
           </h3>
           <p className="text-slate-500 text-lg leading-relaxed">
-            Un asesor de Bimeda se pondrá en contacto pronto para indicarte dónde comprar y entregarte tu
-            cupón de bienvenida.
+            Un asesor de Bimeda se pondrá en contacto pronto con más información sobre PETFAST y dónde comprarlo.
           </p>
         </div>
       </div>
@@ -88,17 +87,17 @@ export default function CouponForm({ preselectedProduct }) {
             <PawPrint className="w-12 h-12" />
           </div>
           <div className="absolute bottom-4 right-4 text-white/10">
-            <Gift className="w-14 h-14" />
+            <Mail className="w-14 h-14" />
           </div>
           <div className="relative z-10">
             <span className="inline-flex items-center gap-2 text-white/80 text-sm font-bold uppercase tracking-widest mb-2">
-              <Gift className="w-4 h-4" /> Cupón de bienvenida
+              <Mail className="w-4 h-4" /> Solicitar información
             </span>
             <h3 className="font-heading text-3xl md:text-4xl font-extrabold text-white mb-2">
-              Quiero mi cupón
+              Quiero saber más
             </h3>
             <p className="text-white/80 text-base max-w-md mx-auto">
-              Déjanos tus datos y un asesor de Bimeda te contactará con tu descuento o regalo de primera compra.
+              Déjanos tus datos y un asesor de Bimeda te contactará con toda la información sobre PETFAST, la línea innovadora de láminas de disolución rápida.
             </p>
           </div>
         </div>
@@ -195,7 +194,7 @@ export default function CouponForm({ preselectedProduct }) {
               className="w-full min-h-[60px] rounded-full text-white font-heading font-extrabold text-lg shadow-xl disabled:opacity-60 transition-all hover:scale-[1.02] flex items-center justify-center gap-2"
               style={{ background: "linear-gradient(90deg,#F2854D,#7C8AAF)" }}
             >
-              {submitting ? "Enviando..." : "Obtener mi cupón"} <Gift className="w-5 h-5" />
+              {submitting ? "Enviando..." : "Solicitar información"} <Mail className="w-5 h-5" />
             </button>
           </form>
         </div>

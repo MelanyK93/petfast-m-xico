@@ -10,13 +10,13 @@ const NAV_LINKS = [
   { label: "Contacto", id: "cupon" },
 ];
 
-export default function Header({ mode, setMode, scrollToId, onOpenCoupon }) {
+export default function Header({ mode, setMode, scrollToId, onOpenInfoForm }) {
   const [open, setOpen] = useState(false);
 
   const go = (id) => {
     setOpen(false);
     if (id === "cupon") {
-      onOpenCoupon();
+      onOpenInfoForm();
     } else {
       scrollToId(id);
     }
@@ -67,7 +67,7 @@ export default function Header({ mode, setMode, scrollToId, onOpenCoupon }) {
             className="ml-2 min-h-[48px] px-5 rounded-full text-white text-sm font-bold shadow-md hover:shadow-lg transition-shadow"
             style={{ background: "linear-gradient(90deg,#005CB9,#F39200)" }}
           >
-            Quiero mi cupón
+            Quiero saber más
           </button>
         </div>
 
@@ -88,7 +88,7 @@ export default function Header({ mode, setMode, scrollToId, onOpenCoupon }) {
             className="min-h-[48px] px-5 rounded-full text-white text-sm font-bold"
             style={{ background: "linear-gradient(90deg,#005CB9,#F39200)" }}
           >
-            Quiero mi cupón
+            Quiero saber más
           </button>
         </div>
       )}
