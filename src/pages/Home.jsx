@@ -15,6 +15,8 @@ import TrustSection from "@/components/petfast/TrustSection";
 import FAQ from "@/components/petfast/FAQ";
 import Footer from "@/components/petfast/Footer";
 import ProductModal from "@/components/petfast/ProductModal";
+import DistributorMap from "@/components/petfast/DistributorMap";
+import BecomeDistributor from "@/components/petfast/BecomeDistributor";
 import { X } from "lucide-react";
 
 export default function Home() {
@@ -74,6 +76,7 @@ export default function Home() {
           <WhyPetfast />
           <InteractiveProducts onShowProduct={setSelectedProduct} />
           <Testimonials />
+          <DistributorMap />
         </>
       ) : (
         <>
@@ -82,6 +85,7 @@ export default function Home() {
           <HowItWorks />
           <WhyPetfast />
           <InteractiveProducts onShowProduct={setSelectedProduct} />
+          <BecomeDistributor onCTA={() => scrollToId("veterinarios")} />
           <section id="veterinarios" className="scroll-mt-20 py-12 px-4 sm:px-6 bg-slate-50">
             <VetSection />
           </section>

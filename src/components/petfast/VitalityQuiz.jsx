@@ -291,7 +291,7 @@ export default function VitalityQuiz({ onFinish, initialPet }) {
             <div>
               <ProgressBar />
               <p className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-2">Huella 2 de {TOTAL_Q}</p>
-              <h3 className="font-heading text-2xl font-extrabold text-[#0f2249] mb-4">¿Cómo se llama?</h3>
+              <h3 className="font-heading text-2xl font-extrabold text-[#0f2249] mb-4">¿Cómo se llama tu compañero?</h3>
               <input
                 type="text"
                 value={nameInput}
