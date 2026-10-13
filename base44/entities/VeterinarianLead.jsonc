@@ -27,9 +27,9 @@
     "request_type": {
       "type": "string",
       "enum": [
-        "Muestras",
+        "Hablar con un asesor",
         "Informaci\u00f3n de precios",
-        "Ser distribuidor"
+        "Llevar PETFAST a mi cl\u00ednica"
       ]
     }
   },

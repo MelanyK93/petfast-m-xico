@@ -89,10 +89,10 @@ export default function VetSection() {
               <Stethoscope className="w-4 h-4" /> Portal veterinario
             </span>
             <h3 className="font-heading text-3xl md:text-4xl font-extrabold text-white mb-2">
-              Solicitar muestras médicas
+              Hablar con un asesor PETFAST
             </h3>
             <p className="text-white/80 text-base max-w-md mx-auto">
-              Solicite muestras clínicas, información de precios al mayoreo o inicie una relación comercial directa con el equipo de Bimeda en CDMX y Querétaro.
+              Contacta con el equipo Bimeda para recibir asesoría profesional, información de precios o llevar PETFAST a tu clínica veterinaria en CDMX y Querétaro.
             </p>
           </div>
         </div>
@@ -169,9 +169,9 @@ export default function VetSection() {
                 className="w-full min-h-[56px] px-5 text-base rounded-2xl border-2 border-slate-200 focus:border-[#F2854D] outline-none font-semibold transition-colors bg-white"
               >
                 <option value="">¿Qué desea solicitar?</option>
-                <option value="Muestras">Muestras</option>
+                <option value="Hablar con un asesor">Hablar con un asesor</option>
                 <option value="Información de precios">Información de precios</option>
-                <option value="Ser distribuidor">Ser distribuidor</option>
+                <option value="Llevar PETFAST a mi clínica">Llevar PETFAST a mi clínica</option>
               </select>
               {errors.request_type && <p className="text-xs text-red-500 mt-1">{errors.request_type}</p>}
             </div>
@@ -182,7 +182,7 @@ export default function VetSection() {
               className="w-full min-h-[60px] rounded-full text-white font-heading font-extrabold text-lg shadow-xl disabled:opacity-60 transition-all hover:scale-[1.02] flex items-center justify-center gap-2"
               style={{ background: "linear-gradient(90deg,#F2854D,#7C8AAF)" }}
             >
-              {submitting ? "Enviando..." : "Solicitar muestras médicas"} <Stethoscope className="w-5 h-5" />
+              {submitting ? "Enviando..." : "Contactar al equipo Bimeda"} <Stethoscope className="w-5 h-5" />
             </button>
           </form>
         </div>

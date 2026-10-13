@@ -17,7 +17,7 @@ const BENEFITS = [
   {
     icon: TrendingUp,
     title: "Márgenes atractivos",
-    text: "Precios competitivos para distribuidores. Tu clínica gana mientras ofrece lo mejor.",
+    text: "Precios competitivos para tu clínica. Ganas mientras ofreces lo mejor a tus pacientes.",
     color: "#E67E22",
   },
   {
@@ -53,11 +53,11 @@ export default function BecomeDistributor({ onCTA }) {
           </span>
           <h2 className="font-heading text-4xl md:text-5xl font-extrabold mb-4 max-w-3xl mx-auto leading-tight">
             <span className="bg-gradient-to-r from-[#7C8AAF] to-[#F2854D] bg-clip-text text-transparent">
-              Regístrate para convertirte en un distribuidor PETFAST
+              Lleva PETFAST a tu clínica veterinaria
             </span>
           </h2>
           <p className="text-lg text-slate-500 max-w-2xl mx-auto leading-relaxed">
-            Lleva grandes beneficios a tu clínica veterinaria. Únete a la red de distribuidores de la línea de suplementos más innovadora de Bimeda.
+            Ofrece a tus pacientes la línea de suplementos más innovadora de Bimeda. Lleva grandes beneficios a tu clínica veterinaria con láminas de disolución rápida.
           </p>
         </div>
 
@@ -98,7 +98,7 @@ export default function BecomeDistributor({ onCTA }) {
             onClick={onCTA}
             className="min-h-[56px] px-10 rounded-full bg-white text-[#0f2249] font-heading font-extrabold text-lg shadow-xl hover:scale-105 transition-transform inline-flex items-center gap-2"
           >
-            QUIERO SER DISTRIBUIDOR <ArrowRight className="w-5 h-5" />
+            QUIERO LLEVAR PETFAST A MI CLÍNICA <ArrowRight className="w-5 h-5" />
           </button>
         </div>
       </div>

@@ -28,7 +28,7 @@ export default function Portal({ onSelect }) {
         <Stethoscope className="w-16 h-16 mb-6 opacity-90 group-hover:scale-110 transition-transform" />
         <h2 className="font-heading text-3xl md:text-4xl font-extrabold mb-2">Mi Clínica</h2>
         <p className="text-white/80 max-w-xs text-center px-6">
-          Información técnica, muestras y distribución para médicos veterinarios.
+          Información técnica y asesoría profesional para médicos veterinarios.
         </p>
         <span className="mt-6 flex items-center gap-2 text-sm font-bold bg-white/15 px-5 py-3 rounded-full group-hover:bg-white/25 transition-colors min-h-[48px]">
           Ver información <ArrowRight className="w-4 h-4" />
