@@ -595,6 +595,29 @@ export default function VitalityQuiz({ onFinish, initialPet }) {
                 );
               })()}
 
+              {/* Product video */}
+              {(() => {
+                const main = PRODUCTS.find((p) => p.id === result.main);
+                if (!main.video) return null;
+                return (
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.55, duration: 0.4 }}
+                    className="rounded-3xl overflow-hidden shadow-xl border-2 border-black/5 mb-4"
+                  >
+                    <video
+                      src={main.video}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      className="w-full h-auto"
+                    />
+                  </motion.div>
+                );
+              })()}
+
               {/* Complementary products */}
               {result.complementary.length > 0 && (
                 <motion.div
