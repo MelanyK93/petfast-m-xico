@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { IMAGES } from "./productsData";
 
 export default function Portal({ onSelect }) {
@@ -30,20 +30,18 @@ export default function Portal({ onSelect }) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay }}
     >
-      {/* Base image (active) determines height */}
-      <img
-        src={activeImg}
-        alt=""
-        aria-hidden="true"
-        className="w-full h-auto block"
-      />
-      {/* Default image on top, crossfades out on hover */}
-      <img
-        src={defaultImg}
-        alt={alt}
-        className="absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ease-in-out"
-        style={{ opacity: hovered === mode ? 0 : 1 }}
-      />
+      <AnimatePresence mode="popLayout">
+        <motion.img
+          key={hovered === mode ? "active" : "default"}
+          src={hovered === mode ? activeImg : defaultImg}
+          alt={alt}
+          className="w-full h-auto"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.25 }}
+        />
+      </AnimatePresence>
     </motion.button>
   );
 
