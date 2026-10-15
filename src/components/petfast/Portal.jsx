@@ -30,11 +30,18 @@ export default function Portal({ onSelect }) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay }}
     >
-      <img
-        src={hovered === mode ? activeImg : defaultImg}
-        alt={alt}
-        className="w-full h-auto"
-      />
+      <div className="relative w-full">
+        {/* Imagen base, siempre visible */}
+        <img src={defaultImg} alt={alt} className="w-full h-auto block" />
+        {/* Imagen activa sobrepuesta, sin transición de opacidad */}
+        <img
+          src={activeImg}
+          alt=""
+          aria-hidden="true"
+          className="absolute bottom-0 left-0 w-full h-auto pointer-events-none"
+          style={{ visibility: hovered === mode ? "visible" : "hidden" }}
+        />
+      </div>
     </motion.button>
   );
 
