@@ -1,47 +1,27 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { motion } from "framer-motion";
 import { IMAGES } from "./productsData";
 
 export default function Portal({ onSelect }) {
-  const [hovered, setHovered] = useState(null);
-
-  // Preload active images so the swap is instant
-  useEffect(() => {
-    [IMAGES.portalTutorActive, IMAGES.portalVetActive].forEach((src) => {
-      const img = new Image();
-      img.src = src;
-    });
-  }, []);
-
   const handleSelect = (mode) => {
-    setHovered(mode);
-    setTimeout(() => onSelect(mode), 600);
+    setTimeout(() => onSelect(mode), 300);
   };
 
-  const Card = ({ mode, defaultImg, activeImg, alt, delay }) => (
+  const Card = ({ mode, img, alt, delay }) => (
     <motion.button
       onClick={() => handleSelect(mode)}
-      onMouseEnter={() => setHovered(mode)}
-      onMouseLeave={() => setHovered(null)}
-      className="flex-1 relative cursor-pointer block"
-      whileHover={{ scale: 1.03, transition: { type: "spring", stiffness: 300 } }}
-      whileTap={{ scale: 0.97, transition: { type: "spring", stiffness: 300 } }}
+      className="flex-1 relative cursor-pointer block overflow-hidden rounded-3xl"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay }}
     >
-      <div className="relative w-full">
-        {/* Imagen base, siempre visible */}
-        <img src={defaultImg} alt={alt} className="w-full h-auto block" />
-        {/* Imagen activa sobrepuesta, sin transición de opacidad */}
-        <img
-          src={activeImg}
-          alt=""
-          aria-hidden="true"
-          className="absolute bottom-0 left-0 w-full h-auto pointer-events-none"
-          style={{ visibility: hovered === mode ? "visible" : "hidden" }}
-        />
-      </div>
+      <motion.img
+        src={img}
+        alt={alt}
+        className="w-full h-auto block"
+        whileHover={{ scale: 1.05 }}
+        transition={{ duration: 0.4, ease: "easeOut" }}
+      />
     </motion.button>
   );
 
@@ -72,15 +52,13 @@ export default function Portal({ onSelect }) {
         <div className="flex flex-col md:flex-row gap-3 md:gap-6 w-full max-w-4xl">
           <Card
             mode="b2c"
-            defaultImg={IMAGES.portalTutorDefault}
-            activeImg={IMAGES.portalTutorActive}
+            img={IMAGES.portalTutorActive}
             alt="Para mi mascota"
             delay={0.15}
           />
           <Card
             mode="b2b"
-            defaultImg={IMAGES.portalVetDefault}
-            activeImg={IMAGES.portalVetActive}
+            img={IMAGES.portalVetActive}
             alt="Para mi clínica"
             delay={0.2}
           />
