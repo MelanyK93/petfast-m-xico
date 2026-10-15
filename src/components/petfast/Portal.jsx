@@ -28,7 +28,7 @@ export default function Portal({ onSelect }) {
       }}
     >
       {/* White overlay */}
-      <div className="absolute inset-0 bg-white/80" />
+      <div className="absolute inset-0 bg-white" />
 
       {/* Content */}
       <div className="relative z-10 min-h-full flex flex-col items-center justify-center px-4 py-8 md:py-12">
@@ -46,7 +46,7 @@ export default function Portal({ onSelect }) {
         <motion.img
           src={IMAGES.portalTitle}
           alt="¿Cómo quieres conocer PETFAST?"
-          className="w-full max-w-xl mb-6 md:mb-10"
+          className="w-full max-w-3xl mb-6 md:mb-10"
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.1 }}
