@@ -82,7 +82,7 @@ export default function BecomeDistributor({ onCTA }) {
           })}
         </div>
 
-        <div className="bg-gradient-to-r from-[#7C8AAF] to-[#F2854D] rounded-3xl p-8 md:p-10 text-center shadow-xl">
+        <div className="rounded-3xl p-8 md:p-10 text-center shadow-xl" style={{ backgroundColor: "#7C3AED" }}>
           <div className="flex items-center justify-center gap-1 mb-3">
             {[0, 1, 2, 3, 4].map((i) => (
               <Star key={i} className="w-6 h-6 text-white fill-white" />
