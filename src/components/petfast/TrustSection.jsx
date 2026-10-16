@@ -1,5 +1,7 @@
 import React from "react";
-import { Globe, Award, ShieldCheck } from "lucide-react";
+import { Globe, Award, ShieldCheck, ExternalLink } from "lucide-react";
+
+const BIMEDA_LOGO = "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/362b3e39b_Bimeda-logotipoPNG.png";
 
 const TICKER_TEXT =
   "Bimeda — Global Excellence in Animal Health · Más de 60 años de trayectoria · Respaldo veterinario · Fabricado en instalaciones certificadas · ";
@@ -31,6 +33,21 @@ export default function TrustSection() {
           <div className="flex items-center gap-2 text-sm font-semibold">
             <ShieldCheck className="w-5 h-5 text-[#7C8AAF]" /> Respaldo veterinario
           </div>
+        </div>
+
+        <div className="flex flex-col items-center gap-5 mt-10">
+          <div className="bg-white rounded-2xl p-4 shadow-md border border-black/5">
+            <img src={BIMEDA_LOGO} alt="Bimeda" className="h-20 w-auto object-contain" />
+          </div>
+          <a
+            href="http://bimeda.com.mx"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 min-h-[48px] px-7 rounded-full text-white text-sm font-bold shadow-md hover:scale-105 transition-transform"
+            style={{ background: "#E4002B" }}
+          >
+            Visitar bimeda.com.mx <ExternalLink className="w-4 h-4" />
+          </a>
         </div>
       </div>
 

@@ -5,7 +5,21 @@
     "vet_name": {
       "type": "string"
     },
+    "profile_type": {
+      "type": "string",
+      "enum": [
+        "Veterinario",
+        "Distribuidor",
+        "Estudiante"
+      ]
+    },
     "clinic_name": {
+      "type": "string"
+    },
+    "business_name": {
+      "type": "string"
+    },
+    "school": {
       "type": "string"
     },
     "city": {
@@ -29,13 +43,13 @@
       "enum": [
         "Hablar con un asesor",
         "Informaci\u00f3n de precios",
-        "Llevar PETFAST a mi cl\u00ednica"
+        "Llevar PETFAST a mi negocio"
       ]
     }
   },
   "required": [
     "vet_name",
-    "clinic_name",
+    "profile_type",
     "city",
     "phone",
     "email",
