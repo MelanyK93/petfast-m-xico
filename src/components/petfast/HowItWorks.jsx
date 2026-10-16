@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { IMAGES } from "./productsData";
 
 const STEPS = [
@@ -8,6 +9,17 @@ const STEPS = [
 ];
 
 export default function HowItWorks() {
+  const [current, setCurrent] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrent((c) => (c + 1) % STEPS.length);
+    }, 2800);
+    return () => clearInterval(timer);
+  }, []);
+
+  const s = STEPS[current];
+
   return (
     <section className="py-12 px-4 sm:px-6 bg-slate-50 relative overflow-hidden">
       {/* Decoraciones de fondo */}
@@ -26,32 +38,71 @@ export default function HowItWorks() {
           </h2>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-6 relative">
+        {/* Desktop: grid de 3 columnas */}
+        <div className="hidden md:grid md:grid-cols-3 gap-6 relative">
           {/* Línea conectora */}
-          <div className="hidden md:block absolute top-20 left-[18%] right-[18%] h-0.5 rounded-full bg-gradient-to-r from-[#7C8AAF] via-[#F2854D] to-[#E6123D] opacity-25" />
+          <div className="absolute top-20 left-[18%] right-[18%] h-0.5 rounded-full bg-gradient-to-r from-[#7C8AAF] via-[#F2854D] to-[#E6123D] opacity-25" />
 
-          {STEPS.map((s, i) => (
+          {STEPS.map((step, i) => (
             <div
               key={i}
               className="relative bg-white rounded-3xl p-6 shadow-xl border border-black/5 text-center hover:scale-105 transition-transform duration-300"
             >
-              {/* Número de fondo */}
               <span
                 className="absolute top-2 right-4 text-7xl font-extrabold opacity-5"
-                style={{ color: s.color }}
+                style={{ color: step.color }}
               >
                 {i + 1}
               </span>
-
-              {/* Ícono personalizado con animación */}
               <div className="relative w-24 h-24 mx-auto mb-4 animate-petfast-float-sm" style={{ animationDelay: `${i * 0.5}s` }}>
-                <img src={s.icon} alt={s.title} className="w-full h-full object-contain drop-shadow-lg" />
+                <img src={step.icon} alt={step.title} className="w-full h-full object-contain drop-shadow-lg" />
               </div>
-
-              <h3 className="font-heading font-extrabold text-2xl text-[#1A1A1B] mb-1">{s.title}</h3>
-              <p className="text-sm text-slate-500 leading-relaxed">{s.text}</p>
+              <h3 className="font-heading font-extrabold text-2xl text-[#1A1A1B] mb-1">{step.title}</h3>
+              <p className="text-sm text-slate-500 leading-relaxed">{step.text}</p>
             </div>
           ))}
+        </div>
+
+        {/* Mobile: carrusel automático */}
+        <div className="md:hidden">
+          <div className="relative h-[340px] flex items-center justify-center">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={current}
+                initial={{ opacity: 0, x: 60 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -60 }}
+                transition={{ duration: 0.45, ease: "easeOut" }}
+                className="relative w-full max-w-xs bg-white rounded-3xl p-6 shadow-xl border border-black/5 text-center"
+              >
+                <span
+                  className="absolute top-2 right-4 text-7xl font-extrabold opacity-5"
+                  style={{ color: s.color }}
+                >
+                  {current + 1}
+                </span>
+                <div className="relative w-24 h-24 mx-auto mb-4 animate-petfast-float-sm">
+                  <img src={s.icon} alt={s.title} className="w-full h-full object-contain drop-shadow-lg" />
+                </div>
+                <h3 className="font-heading font-extrabold text-2xl text-[#1A1A1B] mb-1">{s.title}</h3>
+                <p className="text-sm text-slate-500 leading-relaxed">{s.text}</p>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          {/* Indicadores */}
+          <div className="flex items-center justify-center gap-2 mt-2">
+            {STEPS.map((_, i) => (
+              <button
+                key={i}
+                onClick={() => setCurrent(i)}
+                aria-label={`Paso ${i + 1}`}
+                className={`h-2.5 rounded-full transition-all duration-300 ${
+                  i === current ? "w-8 bg-[#F2854D]" : "w-2.5 bg-slate-300"
+                }`}
+              />
+            ))}
+          </div>
         </div>
       </div>
     </section>
