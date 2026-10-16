@@ -22,11 +22,11 @@ export default function VetProductFamily({ onShowProduct }) {
         </div>
 
         {/* 5 iconos de productos - grandes y flotantes */}
-        <div className="grid grid-cols-3 sm:grid-cols-5 gap-2 sm:gap-3 md:gap-4 mb-12 items-end">
+        <div className="flex flex-wrap justify-center gap-3 sm:gap-3 md:gap-4 mb-12 items-end">
           {PRODUCTS.map((p, i) => (
             <div
               key={p.id}
-              className="animate-petfast-float-sm flex justify-center"
+              className="animate-petfast-float-sm flex justify-center w-[44%] sm:w-auto sm:flex-1"
               style={{ animationDelay: `${i * 0.4}s` }}
             >
               <button
