@@ -65,7 +65,7 @@ export default function Header({ mode, setMode, scrollToId, onOpenInfoForm }) {
           <button
             onClick={() => go("cupon")}
             className="ml-2 min-h-[48px] px-5 rounded-full text-white text-sm font-bold shadow-md hover:shadow-lg transition-shadow"
-            style={{ background: "linear-gradient(90deg,#005CB9,#F39200)" }}
+            style={{ background: "#F2854D" }}
           >
             Quiero saber más
           </button>
@@ -86,7 +86,7 @@ export default function Header({ mode, setMode, scrollToId, onOpenInfoForm }) {
           <button
             onClick={() => go("cupon")}
             className="min-h-[48px] px-5 rounded-full text-white text-sm font-bold"
-            style={{ background: "linear-gradient(90deg,#005CB9,#F39200)" }}
+            style={{ background: "#F2854D" }}
           >
             Quiero saber más
           </button>
