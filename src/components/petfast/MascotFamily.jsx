@@ -3,10 +3,10 @@ import { PRODUCTS, IMAGES } from "./productsData";
 
 export default function MascotFamily({ onShowProduct, onSelectPet, onStartQuiz }) {
   return (
-    <section id="familia" className="scroll-mt-20 py-10 px-4 sm:px-6 bg-white">
+    <section id="familia" className="scroll-mt-20 py-6 md:py-10 px-4 sm:px-6 bg-white">
       <div className="max-w-7xl mx-auto">
         {/* 5 iconos de productos - grandes y flotantes */}
-        <div className="flex flex-wrap justify-center gap-3 sm:gap-3 md:gap-4 mb-10 items-end">
+        <div className="flex flex-wrap justify-center gap-3 sm:gap-3 md:gap-4 mb-4 md:mb-10 items-end">
           {PRODUCTS.map((p, i) => (
             <div
               key={p.id}
@@ -37,10 +37,10 @@ export default function MascotFamily({ onShowProduct, onSelectPet, onStartQuiz }
             />
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-8 flex-1 max-w-2xl w-full">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-8 flex-1 max-w-2xl w-full">
             <button
               onClick={() => onSelectPet("Perro")}
-              className="group relative w-full sm:flex-1 max-w-sm transition-transform hover:scale-105"
+              className="group relative w-[80%] sm:flex-1 max-w-[220px] sm:max-w-sm transition-transform hover:scale-105 -my-1 sm:my-0"
             >
               <img
                 src={IMAGES.selectorPerroBlanco}
@@ -55,7 +55,7 @@ export default function MascotFamily({ onShowProduct, onSelectPet, onStartQuiz }
             </button>
             <button
               onClick={() => onSelectPet("Gato")}
-              className="group relative w-full sm:flex-1 max-w-sm transition-transform hover:scale-105"
+              className="group relative w-[80%] sm:flex-1 max-w-[220px] sm:max-w-sm transition-transform hover:scale-105 -my-1 sm:my-0"
             >
               <img
                 src={IMAGES.selectorGatoBlanco}
