@@ -76,7 +76,7 @@ export default function InteractiveProducts({ onShowProduct }) {
 
         {/* Mobile: carrusel automático */}
         <div className="sm:hidden">
-          <div className="relative h-[420px] flex items-center justify-center">
+          <div className="relative h-[460px] flex items-center justify-center">
             <AnimatePresence mode="wait">
               <motion.div
                 key={slide.id}
@@ -84,13 +84,13 @@ export default function InteractiveProducts({ onShowProduct }) {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -60 }}
                 transition={{ duration: 0.45, ease: "easeOut" }}
-                className="relative w-full max-w-xs flex items-center justify-center"
+                className="relative w-full flex items-center justify-center"
               >
                 {slide.badge ? (
                   <img
                     src={IMAGES.laminaAlDia}
                     alt="1 lámina al día"
-                    className="w-full h-auto object-contain drop-shadow-xl animate-petfast-float"
+                    className="w-full max-w-sm h-auto object-contain drop-shadow-xl animate-petfast-float"
                   />
                 ) : (
                   <button

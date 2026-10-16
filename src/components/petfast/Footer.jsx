@@ -9,7 +9,8 @@ export default function Footer() {
   return (
     <footer id="cupon-footer" className="bg-[#0B1622] text-white/70">
       <div className="w-full">
-        <img src={IMAGES.footerImage} alt="PETFAST ¡Cuidarlos nunca fue tan fácil!" className="w-full h-auto object-cover" />
+        <img src={IMAGES.footerImageMobile} alt="PETFAST ¡Cuidarlos nunca fue tan fácil!" className="w-full h-auto object-cover sm:hidden" />
+        <img src={IMAGES.footerImage} alt="PETFAST ¡Cuidarlos nunca fue tan fácil!" className="w-full h-auto object-cover hidden sm:block" />
       </div>
       <div className="pt-14 pb-8 px-4 sm:px-6">
       <div className="max-w-7xl mx-auto grid sm:grid-cols-2 md:grid-cols-4 gap-10 mb-10">
