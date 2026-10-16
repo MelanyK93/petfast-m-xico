@@ -36,7 +36,7 @@ export default function Home() {
   const handlePortalSelect = (selected) => {
     setMode(selected);
     setShowPortal(false);
-    setTimeout(() => (selected === "b2c" ? window.scrollTo({ top: 0, behavior: "smooth" }) : scrollToId("veterinarios")), 150);
+    setTimeout(() => (selected === "b2c" ? scrollToId("quiz") : scrollToId("veterinarios")), 150);
   };
 
   const openInfoForm = (productId) => {

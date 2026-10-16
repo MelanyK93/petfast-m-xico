@@ -51,7 +51,7 @@ export default function Header({ mode, setMode, scrollToId, onOpenInfoForm }) {
                 mode === "b2c" ? "bg-white shadow text-[#005CB9]" : "text-slate-500"
               }`}
             >
-              <PawPrint className="w-3.5 h-3.5" /> Dueño
+              <PawPrint className="w-3.5 h-3.5" /> Tutor
             </button>
             <button
               onClick={() => setMode("b2b")}

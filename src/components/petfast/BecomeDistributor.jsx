@@ -11,7 +11,7 @@ const BENEFITS = [
   {
     icon: Award,
     title: "Respaldo de Bimeda",
-    text: "Décadas de experiencia veterinaria global. Un nombre en el que tus clientes ya confían.",
+    text: "Experiencia en salud animal global. Un nombre en el que tus clientes ya confían.",
     color: "#7C8AAF",
   },
   {

@@ -5,7 +5,7 @@ const ITEMS = [
   { icon: IMAGES.whyIcon1, title: "1 lámina al día", text: "Una sola lámina, cualquier tamaño de mascota." },
   { icon: IMAGES.whyIcon2, title: "Se disuelve en segundos", text: "Sin agua ni pelear. Fácil de administrar." },
   { icon: IMAGES.whyIcon3, title: "Para perros y gatos", text: "Toda la línea funciona para ambas especies." },
-  { icon: IMAGES.whyIcon4, title: "Respaldado por Bimeda", text: "Décadas de experiencia veterinaria global." },
+  { icon: IMAGES.whyIcon4, title: "Respaldado por Bimeda", text: "Experiencia en salud animal global." },
 ];
 
 export default function WhyPetfast() {

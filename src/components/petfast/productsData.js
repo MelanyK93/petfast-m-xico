@@ -65,7 +65,7 @@ export const PRODUCTS = [
     concern: "Movilidad",
     icon: "Bone",
     benefits: [
-      "Soporte articular para caderas y articulaciones",
+      "Aporta los nutrientes necesarios para la síntesis de la matriz extracelular",
       "Favorece la movilidad día a día",
       "Ideal para mascotas activas o de edad avanzada",
     ],

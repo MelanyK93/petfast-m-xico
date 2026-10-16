@@ -61,7 +61,7 @@ export default function Testimonials() {
           <div>
             <h2 className="font-heading text-4xl md:text-5xl font-extrabold mb-3">
               <span className="bg-gradient-to-r from-[#7C8AAF] to-[#F2854D] bg-clip-text text-transparent">
-                Lo que dicen dueños y veterinarios
+                Lo que dicen tutores y veterinarios
               </span>
             </h2>
             <p className="text-slate-500 max-w-xl">
