@@ -102,7 +102,7 @@ export default function BecomeDistributor({ onCTA }) {
         </div>
 
         {/* Banner morado con foto de productos */}
-        <div className="rounded-3xl p-8 md:p-10 text-center shadow-xl overflow-hidden" style={{ backgroundColor: "#7C3AED" }}>
+        <div className="rounded-3xl p-8 md:p-10 text-center shadow-xl overflow-hidden" style={{ backgroundColor: "#5D2E7C" }}>
           <div className="grid md:grid-cols-2 gap-6 items-center">
             <div className="order-2 md:order-1 text-center md:text-left">
               <div className="flex items-center justify-center md:justify-start gap-1 mb-3">
