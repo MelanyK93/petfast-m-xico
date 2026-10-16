@@ -11,7 +11,16 @@ export default function PetOwnerHero() {
         loop
         playsInline
         preload="auto"
-        className="w-full h-auto block"
+        className="w-full h-auto block hidden md:block"
+      />
+      <video
+        src={IMAGES.heroVideoMobile}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        className="w-full h-auto block md:hidden"
       />
     </section>
   );
