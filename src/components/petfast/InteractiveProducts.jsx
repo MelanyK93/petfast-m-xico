@@ -30,7 +30,7 @@ export default function InteractiveProducts({ onShowProduct }) {
   const slide = slides[current];
 
   return (
-    <section id="productos" className="scroll-mt-20 py-8 px-4 sm:px-6 bg-gradient-to-b from-white to-slate-50">
+    <section id="productos" className="scroll-mt-20 py-4 sm:py-8 px-0 sm:px-6 bg-gradient-to-b from-white to-slate-50">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-6">
           <h2 className="font-heading text-4xl md:text-5xl font-extrabold mb-2">
@@ -76,7 +76,7 @@ export default function InteractiveProducts({ onShowProduct }) {
 
         {/* Mobile: carrusel automático */}
         <div className="sm:hidden">
-          <div className="relative h-[460px] flex items-center justify-center">
+          <div className="relative flex items-center justify-center overflow-hidden">
             <AnimatePresence mode="wait">
               <motion.div
                 key={slide.id}
@@ -84,23 +84,23 @@ export default function InteractiveProducts({ onShowProduct }) {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -60 }}
                 transition={{ duration: 0.45, ease: "easeOut" }}
-                className="relative w-full flex items-center justify-center"
+                className="relative w-full aspect-square flex items-center justify-center"
               >
                 {slide.badge ? (
                   <img
                     src={IMAGES.laminaAlDia}
                     alt="1 lámina al día"
-                    className="w-full max-w-sm h-auto object-contain drop-shadow-xl animate-petfast-float"
+                    className="w-[70%] max-w-sm h-auto object-contain drop-shadow-xl animate-petfast-float"
                   />
                 ) : (
                   <button
                     onClick={() => onShowProduct(slide.id)}
-                    className="group relative w-full flex items-center justify-center hover:scale-[1.02] transition-transform duration-300"
+                    className="group relative w-full h-full flex items-center justify-center hover:scale-[1.02] transition-transform duration-300"
                   >
                     <img
                       src={PRODUCT_CARDS[slide.id]}
                       alt={slide.name}
-                      className="w-full h-auto object-contain drop-shadow-xl"
+                      className="w-full h-full object-cover drop-shadow-xl"
                     />
                     <div className="absolute bottom-6 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10">
                       <span className="text-white text-sm font-bold bg-[#0a1f44]/80 px-5 py-2.5 rounded-full flex items-center gap-2 whitespace-nowrap">

@@ -26,7 +26,7 @@ export default function Header({ mode, setMode, scrollToId, onOpenInfoForm }) {
     <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-black/5">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <span className="font-heading font-extrabold text-[#E4002B] text-3xl tracking-tight leading-none">Bimeda</span>
+          <img src={IMAGES.bimedaLogo} alt="Bimeda" className="h-9 w-auto" />
           <span className="h-6 w-px bg-black/10" />
           <img src={IMAGES.logo} alt="PETFAST" className="h-9 w-auto" />
         </div>
