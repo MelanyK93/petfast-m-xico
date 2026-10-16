@@ -28,16 +28,16 @@ export default function MascotFamily({ onShowProduct, onSelectPet, onStartQuiz }
         </div>
 
         {/* ELIGE A TU COMPAÑERO: imagen izquierda, botones derecha */}
-        <div className="flex flex-col md:flex-row items-center gap-10 md:gap-16">
+        <div className="flex flex-col md:flex-row items-center gap-4 md:gap-16">
           <div className="text-center md:text-left flex-shrink-0">
             <img
               src={IMAGES.eligeTuCompanero}
               alt="Elige a tu compañero"
-              className="w-full max-w-[400px] h-auto object-contain"
+              className="w-full max-w-[280px] md:max-w-[400px] h-auto object-contain"
             />
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-5 sm:gap-8 flex-1 max-w-2xl w-full">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-8 flex-1 max-w-2xl w-full">
             <button
               onClick={() => onSelectPet("Perro")}
               className="group relative w-full sm:flex-1 max-w-sm transition-transform hover:scale-105"
