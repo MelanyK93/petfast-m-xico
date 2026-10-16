@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { PRODUCTS, IMAGES } from "./productsData";
 import { ArrowRight } from "lucide-react";
 
@@ -14,6 +15,19 @@ const PRODUCT_ORDER = ["Mobility", "Dental", "Multivitamin", "Calming", "Omega"]
 
 export default function InteractiveProducts({ onShowProduct }) {
   const orderedProducts = PRODUCT_ORDER.map((id) => PRODUCTS.find((p) => p.id === id));
+  const [current, setCurrent] = useState(0);
+
+  // Slides: 5 productos + badge 1 lámina al día
+  const slides = [...orderedProducts, { badge: true, id: "lamina" }];
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrent((c) => (c + 1) % slides.length);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, [slides.length]);
+
+  const slide = slides[current];
 
   return (
     <section id="productos" className="scroll-mt-20 py-8 px-4 sm:px-6 bg-gradient-to-b from-white to-slate-50">
@@ -29,9 +43,9 @@ export default function InteractiveProducts({ onShowProduct }) {
           </p>
         </div>
 
-        {/* Grid de 2 por fila, pegadas sin espacio */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-0 gap-y-20 sm:gap-y-28">
-          {orderedProducts.map((p, i) => (
+        {/* Desktop: grid de 2 por fila */}
+        <div className="hidden sm:grid grid-cols-2 gap-x-0 gap-y-20 sm:gap-y-28">
+          {orderedProducts.map((p) => (
             <div key={p.id} className="px-2 py-6 sm:py-10">
               <button
                 onClick={() => onShowProduct(p.id)}
@@ -57,6 +71,60 @@ export default function InteractiveProducts({ onShowProduct }) {
               alt="1 lámina al día"
               className="w-full max-w-sm h-auto object-contain drop-shadow-xl animate-petfast-float"
             />
+          </div>
+        </div>
+
+        {/* Mobile: carrusel automático */}
+        <div className="sm:hidden">
+          <div className="relative h-[420px] flex items-center justify-center">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={slide.id}
+                initial={{ opacity: 0, x: 60 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -60 }}
+                transition={{ duration: 0.45, ease: "easeOut" }}
+                className="relative w-full max-w-xs flex items-center justify-center"
+              >
+                {slide.badge ? (
+                  <img
+                    src={IMAGES.laminaAlDia}
+                    alt="1 lámina al día"
+                    className="w-full h-auto object-contain drop-shadow-xl animate-petfast-float"
+                  />
+                ) : (
+                  <button
+                    onClick={() => onShowProduct(slide.id)}
+                    className="group relative w-full flex items-center justify-center hover:scale-[1.02] transition-transform duration-300"
+                  >
+                    <img
+                      src={PRODUCT_CARDS[slide.id]}
+                      alt={slide.name}
+                      className="w-full h-auto object-contain drop-shadow-xl"
+                    />
+                    <div className="absolute bottom-6 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10">
+                      <span className="text-white text-sm font-bold bg-[#0a1f44]/80 px-5 py-2.5 rounded-full flex items-center gap-2 whitespace-nowrap">
+                        Ver más <ArrowRight className="w-4 h-4" />
+                      </span>
+                    </div>
+                  </button>
+                )}
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          {/* Indicadores */}
+          <div className="flex items-center justify-center gap-2 mt-2">
+            {slides.map((s, i) => (
+              <button
+                key={s.id}
+                onClick={() => setCurrent(i)}
+                aria-label={`Producto ${i + 1}`}
+                className={`h-2.5 rounded-full transition-all duration-300 ${
+                  i === current ? "w-8 bg-[#F2854D]" : "w-2.5 bg-slate-300"
+                }`}
+              />
+            ))}
           </div>
         </div>
       </div>

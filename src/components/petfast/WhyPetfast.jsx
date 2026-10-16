@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { IMAGES } from "./productsData";
 
 const ITEMS = [
@@ -9,6 +10,17 @@ const ITEMS = [
 ];
 
 export default function WhyPetfast() {
+  const [current, setCurrent] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrent((c) => (c + 1) % ITEMS.length);
+    }, 2800);
+    return () => clearInterval(timer);
+  }, []);
+
+  const item = ITEMS[current];
+
   return (
     <section id="beneficios" className="scroll-mt-20 py-14 px-4 sm:px-6 bg-slate-50 relative overflow-hidden">
       <div className="absolute top-10 right-10 w-32 h-32 rounded-full bg-[#7C8AAF]/5 blur-3xl" />
@@ -29,8 +41,9 @@ export default function WhyPetfast() {
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {ITEMS.map((item, i) => (
+        {/* Desktop: grid de 4 columnas */}
+        <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {ITEMS.map((it, i) => (
             <div
               key={i}
               className="bg-white rounded-3xl p-6 shadow-lg hover:shadow-xl transition-all border border-black/5 text-center hover:scale-105 duration-300"
@@ -39,12 +52,48 @@ export default function WhyPetfast() {
                 className="w-20 h-20 mx-auto mb-4 animate-petfast-float-sm"
                 style={{ animationDelay: `${i * 0.4}s` }}
               >
-                <img src={item.icon} alt={item.title} className="w-full h-full object-contain drop-shadow-lg" />
+                <img src={it.icon} alt={it.title} className="w-full h-full object-contain drop-shadow-lg" />
               </div>
-              <h3 className="font-heading font-extrabold text-xl text-[#1A1A1B] mb-1">{item.title}</h3>
-              <p className="text-base text-slate-500 leading-relaxed">{item.text}</p>
+              <h3 className="font-heading font-extrabold text-xl text-[#1A1A1B] mb-1">{it.title}</h3>
+              <p className="text-base text-slate-500 leading-relaxed">{it.text}</p>
             </div>
           ))}
+        </div>
+
+        {/* Mobile: carrusel automático */}
+        <div className="sm:hidden">
+          <div className="relative h-[280px] flex items-center justify-center">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={current}
+                initial={{ opacity: 0, x: 60 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -60 }}
+                transition={{ duration: 0.45, ease: "easeOut" }}
+                className="relative w-full max-w-xs bg-white rounded-3xl p-6 shadow-lg border border-black/5 text-center"
+              >
+                <div className="w-20 h-20 mx-auto mb-4 animate-petfast-float-sm">
+                  <img src={item.icon} alt={item.title} className="w-full h-full object-contain drop-shadow-lg" />
+                </div>
+                <h3 className="font-heading font-extrabold text-xl text-[#1A1A1B] mb-1">{item.title}</h3>
+                <p className="text-base text-slate-500 leading-relaxed">{item.text}</p>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          {/* Indicadores */}
+          <div className="flex items-center justify-center gap-2 mt-2">
+            {ITEMS.map((_, i) => (
+              <button
+                key={i}
+                onClick={() => setCurrent(i)}
+                aria-label={`Beneficio ${i + 1}`}
+                className={`h-2.5 rounded-full transition-all duration-300 ${
+                  i === current ? "w-8 bg-[#F2854D]" : "w-2.5 bg-slate-300"
+                }`}
+              />
+            ))}
+          </div>
         </div>
       </div>
     </section>

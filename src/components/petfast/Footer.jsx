@@ -15,7 +15,7 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto grid sm:grid-cols-2 md:grid-cols-4 gap-10 mb-10">
         <div>
           <div className="flex items-center gap-2 mb-3">
-            <span className="font-heading font-extrabold text-[#E4002B] text-lg">Bimeda</span>
+            <span className="font-heading font-extrabold text-[#E4002B] text-3xl">Bimeda</span>
           </div>
           <p className="text-sm leading-relaxed mb-3">Global Excellence in Animal Health.</p>
           <img src={IMAGES.logo} alt="PETFAST" className="h-12 w-auto" />
