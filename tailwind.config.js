@@ -63,7 +63,7 @@ module.exports = {
   			}
   		},
   		fontFamily: {
-  			heading: ['"Fredoka"', 'var(--font-heading)', 'sans-serif'],
+  			heading: ['"VAG Rounded Next"', 'var(--font-heading)', 'sans-serif'],
   			body: ['"Fredoka"', 'var(--font-body)', 'sans-serif'],
   			display: ['"Fredoka"', 'var(--font-display)', 'sans-serif'],
   			mono: ['var(--font-mono)']
