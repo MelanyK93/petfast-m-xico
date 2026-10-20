@@ -4,15 +4,16 @@ import { ONLINE_STORES } from "./distributorsData";
 
 export default function OnlineStores() {
   return (
-    <div className="mt-6 rounded-3xl bg-white p-6 sm:p-8 shadow-md border-2 border-[#F2854D]/20 text-center">
+    <div className="rounded-3xl bg-white p-6 sm:p-8 shadow-md border-2 border-[#F2854D]/20 text-center">
       <span className="inline-block text-xs font-extrabold uppercase tracking-[0.2em] text-[#005CB9] mb-2">
         ✦ Compra en línea
       </span>
       <h3 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#0f2249] mb-2">
-        ¿Prefieres comprar desde casa?
+        Surte tu clínica en línea
       </h3>
       <p className="text-slate-500 max-w-xl mx-auto mb-5">
-        Pide la línea PETFAST en línea con nuestros distribuidores autorizados.
+        Distritovet atiende exclusivamente a médicos veterinarios y negocios del sector. Compra la línea PETFAST al
+        mayoreo con entrega a domicilio.
       </p>
       <div className="flex flex-wrap justify-center gap-3">
         {ONLINE_STORES.map((store) => (

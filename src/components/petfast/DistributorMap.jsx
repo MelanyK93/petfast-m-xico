@@ -1,7 +1,6 @@
 import React, { useMemo, useState } from "react";
 import DistributorLocationsMap from "./DistributorLocationsMap";
 import DistributorCarousel from "./DistributorCarousel";
-import OnlineStores from "./OnlineStores";
 import { DISTRIBUTOR_LOCATIONS, DISTRIBUTOR_REGIONS } from "./distributorsData";
 
 const REGION_FILTERS = ["Todos", ...DISTRIBUTOR_REGIONS];
@@ -55,8 +54,6 @@ export default function DistributorMap() {
         <DistributorLocationsMap locations={locations} />
 
         <DistributorCarousel locations={locations} />
-
-        <OnlineStores />
 
         <div className="mt-6 rounded-2xl bg-gradient-to-br from-[#7C8AAF]/10 to-[#F2854D]/10 p-4 text-center text-sm text-slate-500 font-semibold">
           📍 Próximamente más distribuidores en tu ciudad.
