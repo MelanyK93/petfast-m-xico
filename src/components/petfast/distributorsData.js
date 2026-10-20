@@ -35,4 +35,13 @@ export const DISTRIBUTOR_LOCATIONS = [
     lng: -99.2100093,
     mapsUrl: "https://share.google/F0rgdMWl0TvJDJG9b",
   },
+  {
+    id: "fynsa",
+    name: "Fynsa",
+    city: "CDMX",
+    address: "Ejido 94, San Felipe de Jesús, Gustavo A. Madero, 07510",
+    lat: 19.4944954,
+    lng: -99.0792923,
+    mapsUrl: "https://share.google/gwYs4lSpFJxw4F6YP",
+  },
 ];
