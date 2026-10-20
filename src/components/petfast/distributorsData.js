@@ -59,9 +59,19 @@ export const DISTRIBUTOR_LOCATIONS = [
     lng: -99.0792923,
     mapsUrl: "https://share.google/gwYs4lSpFJxw4F6YP",
   },
+  {
+    id: "tayvet",
+    name: "TayVet",
+    city: "Puebla, Puebla",
+    region: "Puebla",
+    address: "Monte Olimpo 32, Plazas de Guadalupe, 72270, Puebla",
+    lat: 19.0596375,
+    lng: -98.172625,
+    mapsUrl: "https://share.google/xQR0miLEm7uRD22o8",
+  },
 ];
 
-export const DISTRIBUTOR_REGIONS = ["CDMX", "Estado de México", "Morelos"];
+export const DISTRIBUTOR_REGIONS = ["CDMX", "Estado de México", "Morelos", "Puebla"];
 
 export const ONLINE_STORES = [
   {
