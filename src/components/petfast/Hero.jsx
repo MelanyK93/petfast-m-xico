@@ -20,10 +20,7 @@ export default function Hero({ scrollToId }) {
           <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl font-extrabold text-[#1A1A1B] leading-[1.05] mb-6">
             Se disuelve en segundos.
             <br />
-            <span
-              className="bg-clip-text text-transparent"
-              style={{ backgroundImage: "linear-gradient(90deg,#005CB9,#F39200)" }}
-            >
+            <span className="text-[#F2854D]">
               Sin pelear.
             </span>
           </h1>

@@ -80,7 +80,7 @@ export default function VetSection() {
             <CheckCircle2 className="w-12 h-12 text-white" />
           </div>
           <h3 className="font-heading text-3xl font-extrabold mb-2">
-            <span className="bg-gradient-to-r from-[#7C8AAF] to-[#F2854D] bg-clip-text text-transparent">
+            <span className="text-[#F2854D]">
               ¡Gracias, {form.vet_name}! 🎉
             </span>
           </h3>

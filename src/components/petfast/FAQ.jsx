@@ -33,7 +33,7 @@ export default function FAQ() {
             ✦ Resuelve tus dudas
           </span>
           <h2 className="font-heading text-4xl md:text-5xl font-extrabold">
-            <span className="bg-gradient-to-r from-[#7C8AAF] to-[#F2854D] bg-clip-text text-transparent">
+            <span className="text-[#F2854D]">
               Preguntas frecuentes
             </span>
           </h2>

@@ -58,7 +58,7 @@ export default function CouponForm({ preselectedProduct }) {
             <CheckCircle2 className="w-12 h-12 text-white" />
           </div>
           <h3 className="font-heading text-3xl font-extrabold mb-2">
-            <span className="bg-gradient-to-r from-[#F2854D] to-[#7C8AAF] bg-clip-text text-transparent">
+            <span className="text-[#F2854D]">
               ¡Listo, {form.full_name}! 🎉
             </span>
           </h3>

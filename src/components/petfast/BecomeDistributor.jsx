@@ -55,7 +55,7 @@ export default function BecomeDistributor({ onCTA }) {
             ✦ Alianza PETFAST
           </span>
           <h2 className="font-heading text-4xl md:text-5xl font-extrabold mb-4 max-w-3xl mx-auto leading-tight">
-            <span className="bg-gradient-to-r from-[#7C8AAF] to-[#F2854D] bg-clip-text text-transparent">
+            <span className="text-[#F2854D]">
               Lleva PETFAST a tu negocio
             </span>
           </h2>

@@ -12,7 +12,7 @@ export default function VetProductFamily({ onShowProduct }) {
             ✦ Línea PETFAST
           </span>
           <h2 className="font-heading text-4xl md:text-5xl font-extrabold mb-3">
-            <span className="bg-gradient-to-r from-[#7C8AAF] to-[#F2854D] bg-clip-text text-transparent">
+            <span className="text-[#F2854D]">
               1 línea, 5 soluciones
             </span>
           </h2>

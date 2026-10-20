@@ -32,7 +32,7 @@ export default function HowItWorks() {
             ✦ Así de fácil
           </span>
           <h2 className="font-heading text-4xl md:text-5xl font-extrabold leading-tight">
-            <span className="bg-gradient-to-r from-[#7C8AAF] to-[#F2854D] bg-clip-text text-transparent">
+            <span className="text-[#F2854D]">
               3 pasos. Cero estrés.
             </span>
           </h2>

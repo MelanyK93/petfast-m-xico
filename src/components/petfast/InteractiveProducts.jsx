@@ -77,7 +77,7 @@ export default function InteractiveProducts({ onShowProduct }) {
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-6">
           <h2 className="font-heading text-4xl md:text-5xl font-extrabold mb-2">
-            <span className="bg-gradient-to-r from-[#7C8AAF] to-[#F2854D] bg-clip-text text-transparent">
+            <span className="text-[#F2854D]">
               La línea PETFAST
             </span>
           </h2>

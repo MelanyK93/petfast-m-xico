@@ -14,7 +14,7 @@ export default function TrustSection() {
           ✦ Respaldo de marca
         </span>
         <h2 className="font-heading text-4xl md:text-5xl font-extrabold mt-2 mb-4">
-          <span className="bg-gradient-to-r from-[#7C8AAF] to-[#F2854D] bg-clip-text text-transparent">
+          <span className="text-[#F2854D]">
             Bimeda: salud animal global
           </span>
         </h2>

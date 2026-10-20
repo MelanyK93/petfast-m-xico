@@ -274,7 +274,7 @@ export default function VitalityQuiz({ onFinish, initialPet }) {
                 ✦ Quiz PETFAST
               </span>
               <h2 className="font-heading text-3xl md:text-4xl font-extrabold mb-3">
-                <span className="bg-gradient-to-r from-[#7C8AAF] to-[#F2854D] bg-clip-text text-transparent">
+                <span className="text-[#F2854D]">
                   ¿Cuál es el match ideal para tu compañero?
                 </span>
               </h2>
@@ -551,7 +551,7 @@ export default function VitalityQuiz({ onFinish, initialPet }) {
                   ✦ Resultado
                 </span>
                 <h3 className="font-heading text-2xl md:text-3xl font-extrabold">
-                  <span className="bg-gradient-to-r from-[#7C8AAF] to-[#F2854D] bg-clip-text text-transparent">
+                  <span className="text-[#F2854D]">
                     ¡Encontramos el match de {answers.name || "tu compañero"}! 🎉
                   </span>
                 </h3>
