@@ -1,10 +1,19 @@
-import React from "react";
-import { MapPin, ExternalLink, Store } from "lucide-react";
+import React, { useMemo, useState } from "react";
 import DistributorLocationsMap from "./DistributorLocationsMap";
+import DistributorCarousel from "./DistributorCarousel";
 import OnlineStores from "./OnlineStores";
-import { DISTRIBUTOR_LOCATIONS } from "./distributorsData";
+import { DISTRIBUTOR_LOCATIONS, DISTRIBUTOR_REGIONS } from "./distributorsData";
+
+const REGION_FILTERS = ["Todos", ...DISTRIBUTOR_REGIONS];
 
 export default function DistributorMap() {
+  const [region, setRegion] = useState("Todos");
+
+  const locations = useMemo(
+    () => (region === "Todos" ? DISTRIBUTOR_LOCATIONS : DISTRIBUTOR_LOCATIONS.filter((loc) => loc.region === region)),
+    [region]
+  );
+
   return (
     <section id="distribuidores" className="scroll-mt-20 py-14 px-4 sm:px-6 bg-gradient-to-b from-slate-50 to-white">
       <div className="max-w-5xl mx-auto">
@@ -17,40 +26,35 @@ export default function DistributorMap() {
               ¿Dónde conseguir PETFAST?
             </span>
           </h2>
-          <p className="text-lg text-slate-500 max-w-xl mx-auto">
-            Estos son los puntos autorizados donde ya puedes encontrar la línea PETFAST.
+        </div>
+
+        <div className="rounded-3xl bg-white p-5 sm:p-6 shadow-md border-2 border-[#F2854D]/15 mb-5">
+          <p className="font-heading font-extrabold text-xl sm:text-2xl text-[#0f2249] text-center mb-1">
+            ¿Dónde vives?
           </p>
+          <p className="text-sm sm:text-base text-slate-500 text-center mb-4">
+            Elige tu estado y te mostramos los puntos autorizados más cercanos.
+          </p>
+          <div className="flex flex-wrap justify-center gap-2">
+            {REGION_FILTERS.map((r) => (
+              <button
+                key={r}
+                onClick={() => setRegion(r)}
+                className={`min-h-[44px] px-5 rounded-full font-heading font-extrabold text-sm sm:text-base transition-colors ${
+                  region === r
+                    ? "bg-[#F2854D] text-white shadow-md"
+                    : "bg-slate-100 text-[#0f2249] hover:bg-[#F2854D]/15"
+                }`}
+              >
+                {r === "Todos" ? "Todos los estados" : r}
+              </button>
+            ))}
+          </div>
         </div>
 
-        <DistributorLocationsMap />
+        <DistributorLocationsMap locations={locations} />
 
-        <div className="grid sm:grid-cols-2 gap-4 mt-6">
-          {DISTRIBUTOR_LOCATIONS.map((loc) => (
-            <div
-              key={loc.id}
-              className="bg-white rounded-2xl p-5 shadow-md border-2 border-[#F2854D]/15 hover:shadow-lg transition-shadow"
-            >
-              <div className="flex items-start gap-3">
-                <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#F2854D] to-[#7C8AAF] flex items-center justify-center flex-shrink-0">
-                  <Store className="w-5 h-5 text-white" />
-                </div>
-                <div className="min-w-0">
-                  <h3 className="font-heading font-extrabold text-lg text-[#0f2249] leading-tight">{loc.name}</h3>
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#F2854D] mb-1">{loc.city}</p>
-                  <p className="text-sm text-slate-500 leading-snug">{loc.address}</p>
-                  <a
-                    href={loc.mapsUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 mt-3 text-sm font-bold text-[#0f2249] hover:text-[#F2854D] transition-colors"
-                  >
-                    <MapPin className="w-4 h-4" /> Ver en Google Maps <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
+        <DistributorCarousel locations={locations} />
 
         <OnlineStores />
 

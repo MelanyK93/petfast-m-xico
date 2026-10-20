@@ -1,8 +1,7 @@
-import React from "react";
-import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
+import React, { useEffect } from "react";
+import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
-import { DISTRIBUTOR_LOCATIONS } from "./distributorsData";
 
 const PIN_ICON = L.divIcon({
   className: "",
@@ -12,13 +11,29 @@ const PIN_ICON = L.divIcon({
   popupAnchor: [0, -18],
 });
 
-const BOUNDS = L.latLngBounds(DISTRIBUTOR_LOCATIONS.map((loc) => [loc.lat, loc.lng]));
+function FitBounds({ locations }) {
+  const map = useMap();
 
-export default function DistributorLocationsMap() {
+  useEffect(() => {
+    if (locations.length === 0) return;
+    if (locations.length === 1) {
+      map.setView([locations[0].lat, locations[0].lng], 13, { animate: true });
+    } else {
+      map.fitBounds(
+        L.latLngBounds(locations.map((loc) => [loc.lat, loc.lng])),
+        { padding: [50, 50], animate: true }
+      );
+    }
+  }, [locations, map]);
+
+  return null;
+}
+
+export default function DistributorLocationsMap({ locations }) {
   return (
     <div className="relative z-0 rounded-3xl overflow-hidden shadow-xl border-2 border-[#F2854D]/20">
       <MapContainer
-        bounds={BOUNDS}
+        bounds={L.latLngBounds(locations.map((loc) => [loc.lat, loc.lng]))}
         boundsOptions={{ padding: [50, 50] }}
         scrollWheelZoom={false}
         className="h-[380px] sm:h-[460px] w-full"
@@ -27,7 +42,7 @@ export default function DistributorLocationsMap() {
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
-        {DISTRIBUTOR_LOCATIONS.map((loc) => (
+        {locations.map((loc) => (
           <Marker key={loc.id} position={[loc.lat, loc.lng]} icon={PIN_ICON}>
             <Popup>
               <div className="min-w-[180px]">
@@ -45,6 +60,7 @@ export default function DistributorLocationsMap() {
             </Popup>
           </Marker>
         ))}
+        <FitBounds locations={locations} />
       </MapContainer>
     </div>
   );
