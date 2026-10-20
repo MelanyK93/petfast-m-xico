@@ -30,6 +30,16 @@ export const DISTRIBUTOR_LOCATIONS = [
     mapsUrl: "https://share.google/zg6dmrwq4XAy3Wbtl",
   },
   {
+    id: "invett",
+    name: "Invett",
+    city: "Tlalnepantla, Estado de México",
+    region: "Estado de México",
+    address: "2a. Cerrada de Hidalgo 2, Puente de Vigas, 54080, Tlalnepantla",
+    lat: 19.5121596,
+    lng: -99.2161808,
+    mapsUrl: "https://share.google/oaCEZDwmIXMPznisD",
+  },
+  {
     id: "super-megapet",
     name: "Super Megapet",
     city: "CDMX",
