@@ -45,3 +45,11 @@ export const DISTRIBUTOR_LOCATIONS = [
     mapsUrl: "https://share.google/gwYs4lSpFJxw4F6YP",
   },
 ];
+
+export const ONLINE_STORES = [
+  {
+    id: "distritovet",
+    name: "Distritovet",
+    url: "https://www.distritovet.com/search?q=petfast",
+  },
+];

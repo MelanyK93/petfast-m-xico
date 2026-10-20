@@ -1,6 +1,7 @@
 import React from "react";
 import { MapPin, ExternalLink, Store } from "lucide-react";
 import DistributorLocationsMap from "./DistributorLocationsMap";
+import OnlineStores from "./OnlineStores";
 import { DISTRIBUTOR_LOCATIONS } from "./distributorsData";
 
 export default function DistributorMap() {
@@ -50,6 +51,8 @@ export default function DistributorMap() {
             </div>
           ))}
         </div>
+
+        <OnlineStores />
 
         <div className="mt-6 rounded-2xl bg-gradient-to-br from-[#7C8AAF]/10 to-[#F2854D]/10 p-4 text-center text-sm text-slate-500 font-semibold">
           📍 Próximamente más distribuidores en tu ciudad.
