@@ -29,7 +29,7 @@ export default function FAQ() {
     <section className="py-20 px-4 sm:px-6 bg-slate-50">
       <div className="max-w-2xl mx-auto">
         <div className="text-center mb-10">
-          <span className="inline-block text-sm font-extrabold uppercase tracking-[0.2em] text-[#F2854D] mb-2">
+          <span className="inline-block text-sm font-extrabold uppercase tracking-[0.2em] text-[#005CB9] mb-2">
             ✦ Resuelve tus dudas
           </span>
           <h2 className="font-heading text-4xl md:text-5xl font-extrabold">

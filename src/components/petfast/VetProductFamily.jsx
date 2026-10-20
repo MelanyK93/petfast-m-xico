@@ -8,7 +8,7 @@ export default function VetProductFamily({ onShowProduct }) {
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="text-center mb-10">
-          <span className="inline-block text-sm font-extrabold uppercase tracking-[0.2em] text-[#F2854D] mb-2">
+          <span className="inline-block text-sm font-extrabold uppercase tracking-[0.2em] text-[#005CB9] mb-2">
             ✦ Línea PETFAST
           </span>
           <h2 className="font-heading text-4xl md:text-5xl font-extrabold mb-3">

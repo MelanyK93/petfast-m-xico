@@ -10,7 +10,7 @@ export default function TrustSection() {
   return (
     <section className="py-20 px-4 sm:px-6 bg-white">
       <div className="max-w-5xl mx-auto text-center mb-14">
-        <span className="inline-block text-sm font-extrabold uppercase tracking-[0.2em] text-[#F2854D] mb-2">
+        <span className="inline-block text-sm font-extrabold uppercase tracking-[0.2em] text-[#005CB9] mb-2">
           ✦ Respaldo de marca
         </span>
         <h2 className="font-heading text-4xl md:text-5xl font-extrabold mt-2 mb-4">

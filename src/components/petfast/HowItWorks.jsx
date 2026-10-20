@@ -28,7 +28,7 @@ export default function HowItWorks() {
 
       <div className="max-w-5xl mx-auto relative z-10">
         <div className="text-center mb-10">
-          <span className="inline-block text-sm font-extrabold uppercase tracking-[0.2em] text-[#F2854D] mb-2">
+          <span className="inline-block text-sm font-extrabold uppercase tracking-[0.2em] text-[#005CB9] mb-2">
             ✦ Así de fácil
           </span>
           <h2 className="font-heading text-4xl md:text-5xl font-extrabold leading-tight">

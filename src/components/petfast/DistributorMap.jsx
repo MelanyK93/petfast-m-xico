@@ -8,7 +8,7 @@ export default function DistributorMap() {
     <section id="distribuidores" className="scroll-mt-20 py-14 px-4 sm:px-6 bg-gradient-to-b from-slate-50 to-white">
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-8">
-          <span className="inline-block text-sm font-extrabold uppercase tracking-[0.2em] text-[#F2854D] mb-2">
+          <span className="inline-block text-sm font-extrabold uppercase tracking-[0.2em] text-[#005CB9] mb-2">
             ✦ Distribuidores
           </span>
           <h2 className="font-heading text-4xl md:text-5xl font-extrabold mb-3">

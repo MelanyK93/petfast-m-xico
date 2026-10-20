@@ -270,7 +270,7 @@ export default function VitalityQuiz({ onFinish, initialPet }) {
           {/* START */}
           {step === 0 && (
             <div className="text-center">
-              <span className="inline-block text-sm font-extrabold uppercase tracking-[0.2em] text-[#F2854D] mb-3">
+              <span className="inline-block text-sm font-extrabold uppercase tracking-[0.2em] text-[#005CB9] mb-3">
                 ✦ Quiz PETFAST
               </span>
               <h2 className="font-heading text-3xl md:text-4xl font-extrabold mb-3">
@@ -547,7 +547,7 @@ export default function VitalityQuiz({ onFinish, initialPet }) {
                 >
                   <Sparkles className="w-10 h-10 text-white" />
                 </motion.div>
-                <span className="inline-block text-sm font-extrabold uppercase tracking-[0.2em] text-[#F2854D] mb-2">
+                <span className="inline-block text-sm font-extrabold uppercase tracking-[0.2em] text-[#005CB9] mb-2">
                   ✦ Resultado
                 </span>
                 <h3 className="font-heading text-2xl md:text-3xl font-extrabold">
