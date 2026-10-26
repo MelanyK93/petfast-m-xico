@@ -7,10 +7,10 @@ export default function Portal({ onSelect }) {
     setTimeout(() => onSelect(mode), 300);
   };
 
-  const Card = ({ mode, img, alt, delay }) => (
+  const Card = ({ mode, img, alt, delay, className = "" }) => (
     <motion.button
       onClick={() => handleSelect(mode)}
-      className="flex-1 relative cursor-pointer block overflow-hidden rounded-3xl"
+      className={`flex-1 relative cursor-pointer block overflow-hidden rounded-3xl ${className}`}
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay }}
@@ -38,39 +38,31 @@ export default function Portal({ onSelect }) {
           transition={{ duration: 0.4 }}
         />
 
-        {/* Title - texto en móvil, imagen en desktop */}
-        <motion.h1
-          className="md:hidden font-heading text-2xl font-extrabold text-center mb-3 px-2 leading-tight"
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, delay: 0.1 }}
-        >
-          <span className="text-[#7C8AAF]">¿Cómo quieres conocer </span>
-          <span className="text-[#F2854D]">PETFAST</span>
-          <span className="text-[#7C8AAF]">?</span>
-        </motion.h1>
-        <motion.img
-          src={IMAGES.portalTitle}
-          alt="¿Cómo quieres conocer PETFAST?"
-          className="hidden md:block w-full max-w-2xl md:max-w-3xl mb-3 md:mb-5"
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, delay: 0.1 }}
-        />
-
-        {/* Cards */}
-        <div className="flex flex-col md:flex-row gap-2 md:gap-6 w-full max-w-4xl">
+        {/* Selección: en móvil la imagen va al centro, con las tarjetas arriba y abajo */}
+        <div className="flex flex-col md:flex-row md:flex-wrap items-center justify-center gap-2 md:gap-6 w-full max-w-4xl">
           <Card
             mode="b2c"
             img={IMAGES.portalTutorActive}
             alt="Para mi mascota"
             delay={0.15}
+            className="md:order-2"
           />
+          <div className="w-full md:order-1 md:basis-full flex justify-center">
+            <motion.img
+              src={IMAGES.portalTitle}
+              alt="¿Cómo quieres conocer PETFAST?"
+              className="w-full max-w-sm sm:max-w-md md:max-w-3xl my-2 md:my-3"
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: 0.1 }}
+            />
+          </div>
           <Card
             mode="b2b"
             img={IMAGES.portalVetActive}
             alt="Para mi clínica"
             delay={0.2}
+            className="md:order-3"
           />
         </div>
       </div>
