@@ -4,9 +4,9 @@ import { IMAGES } from "./productsData";
 
 // Recortes: eliminan el espacio vacío de cada PNG para que los elementos queden pegados entre sí
 const CROPS = {
-  tutor: { aspect: "aspect-[700/641]", position: "object-[52.4%_46.5%]" },
-  vet: { aspect: "aspect-[745/656]", position: "object-[52.9%_45.6%]" },
-  title: { aspect: "aspect-[677/598]", position: "object-[51.6%_51.9%]" },
+  tutor: { aspect: "aspect-[700/641]", position: "object-[70%_32.7%]" },
+  vet: { aspect: "aspect-[745/656]", position: "object-[92.7%_25.7%]" },
+  title: { aspect: "aspect-[677/598]", position: "object-[61%_57.9%]" },
 };
 
 export default function Portal({ onSelect }) {
@@ -56,7 +56,7 @@ export default function Portal({ onSelect }) {
             className="order-1 w-full max-w-[18rem] justify-self-center sm:max-w-none md:col-start-1 md:row-start-2"
           />
           <motion.div
-            className={`order-2 md:col-span-2 md:row-start-1 justify-self-center w-full max-w-[18rem] sm:max-w-md md:max-w-md overflow-hidden ${CROPS.title.aspect}`}
+            className={`order-2 md:col-span-2 md:row-start-1 justify-self-center w-full max-w-[16rem] sm:max-w-md md:max-w-md overflow-hidden ${CROPS.title.aspect}`}
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: 0.1 }}
