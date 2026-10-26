@@ -38,7 +38,7 @@ export const IMAGES = {
   footerImageMobile: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/d54f595b9_footerpetfastcelular.png",
   bimedaLogo: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/9cc2ecb81_2024noviembrebimedalogotransparente.png",
   portalWallpaper: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/ab1adba11_Petfast-fondowallpaper.png",
-  portalTitle: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/30556aef5_image.png",
+  portalTitle: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/a0d1544aa_Eligeatucompaero.png",
   portalTutorDefault: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/712def659_tutormascota1.png",
   portalTutorActive: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/f0db92a5c_tutormascota2.png",
   portalVetDefault: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/b80b9f7f8_clinicavet1.png",
