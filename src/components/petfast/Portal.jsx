@@ -28,41 +28,29 @@ export default function Portal({ onSelect }) {
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-white">
       <div className="relative z-10 min-h-full flex flex-col items-center justify-center px-4 py-4 md:py-10">
-        {/* Logo */}
-        <motion.img
-          src={IMAGES.logo}
-          alt="PETFAST"
-          className="h-10 md:h-16 mb-1 md:mb-3 w-auto"
-          initial={{ opacity: 0, y: -15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
-        />
-
         {/* Selección: en móvil la imagen va al centro, con las tarjetas arriba y abajo */}
-        <div className="flex flex-col md:flex-row md:flex-wrap items-center justify-center gap-2 md:gap-6 w-full max-w-4xl">
+        <div className="grid grid-cols-1 md:grid-cols-2 items-center justify-center gap-0 w-full max-w-4xl">
           <Card
             mode="b2c"
             img={IMAGES.portalTutorActive}
             alt="Para mi mascota"
             delay={0.15}
-            className="md:order-2"
+            className="order-1 md:col-start-1 md:row-start-2"
           />
-          <div className="w-full md:order-1 md:basis-full flex justify-center">
-            <motion.img
-              src={IMAGES.portalTitle}
-              alt="¿Cómo quieres conocer PETFAST?"
-              className="w-full max-w-sm sm:max-w-md md:max-w-3xl my-2 md:my-3"
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.1 }}
-            />
-          </div>
+          <motion.img
+            src={IMAGES.portalTitle}
+            alt="¿Cómo quieres conocer PETFAST?"
+            className="order-2 md:col-span-2 md:row-start-1 justify-self-center w-full max-w-sm sm:max-w-md md:max-w-3xl"
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: 0.1 }}
+          />
           <Card
             mode="b2b"
             img={IMAGES.portalVetActive}
-            alt="Para mi clínica"
+            alt="Para mi negocio"
             delay={0.2}
-            className="md:order-3"
+            className="order-3 md:col-start-2 md:row-start-2"
           />
         </div>
       </div>

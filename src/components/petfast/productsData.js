@@ -42,7 +42,7 @@ export const IMAGES = {
   portalTutorDefault: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/712def659_tutormascota1.png",
   portalTutorActive: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/f0db92a5c_tutormascota2.png",
   portalVetDefault: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/b80b9f7f8_clinicavet1.png",
-  portalVetActive: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/77bb81e4c_clinicavet2.png",
+  portalVetActive: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/5936269f4_Paraminegocio.png",
   laminaAlDia: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/9e2db5a54_1laminaaldia.png",
   stepIcon1: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/cd201f55e_image.png",
   stepIcon2: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/53c55e6bc_image.png",
