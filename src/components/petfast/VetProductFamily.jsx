@@ -1,6 +1,7 @@
 import React from "react";
 import { PRODUCTS } from "./productsData";
 import { Check, ChevronRight } from "lucide-react";
+import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
 
 export default function VetProductFamily({ onShowProduct }) {
   return (
@@ -43,51 +44,58 @@ export default function VetProductFamily({ onShowProduct }) {
           ))}
         </div>
 
-        {/* Tarjetas técnicas de cada producto */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Ficha técnica de cada producto en acordeón */}
+        <Accordion type="single" collapsible className="max-w-4xl mx-auto space-y-3">
           {PRODUCTS.map((p) => (
-            <div
+            <AccordionItem
               key={p.id}
-              className="bg-white rounded-3xl p-6 shadow-lg hover:shadow-xl transition-all border border-black/5 hover:scale-105 duration-300"
+              value={p.id}
+              className="bg-white rounded-3xl shadow-lg border border-black/5 overflow-hidden data-[state=open]:shadow-xl"
               style={{ borderTop: `6px solid ${p.color}` }}
             >
-              <div className="flex items-center gap-3 mb-4">
-                <div
-                  className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0"
-                  style={{ backgroundColor: p.colorLight }}
+              <AccordionTrigger className="px-5 sm:px-6 py-4 hover:no-underline">
+                <div className="flex items-center gap-3 text-left">
+                  <div
+                    className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0"
+                    style={{ backgroundColor: p.colorLight }}
+                  >
+                    <img src={p.iconBadge} alt={p.name} className="w-8 h-8 object-contain" />
+                  </div>
+                  <div>
+                    <h3 className="font-heading font-extrabold text-lg leading-tight" style={{ color: p.color }}>{p.name}</h3>
+                    <p className="text-xs text-slate-500">{p.tagline}</p>
+                  </div>
+                </div>
+              </AccordionTrigger>
+
+              <AccordionContent className="px-5 sm:px-6 pb-6">
+                <ul className="space-y-2 mb-4">
+                  {p.benefits.map((b, i) => (
+                    <li key={i} className="flex items-start gap-2 text-sm text-slate-600">
+                      <Check className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: "#F2854D" }} strokeWidth={3} />
+                      {b}
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="space-y-1.5 text-xs text-slate-500 border-t border-slate-100 pt-3">
+                  <p><span className="font-bold text-[#0f2249]">Sabor:</span> {p.flavor}</p>
+                  <p><span className="font-bold text-[#0f2249]">Dosis:</span> {p.dose}</p>
+                  <p><span className="font-bold text-[#0f2249]">Modo de uso:</span> {p.uso}</p>
+                  <p><span className="font-bold text-[#0f2249]">Respaldo:</span> {p.respaldo}</p>
+                </div>
+
+                <button
+                  onClick={() => onShowProduct(p.id)}
+                  className="mt-4 w-full text-sm font-bold py-2.5 rounded-xl transition-all hover:scale-[1.02] flex items-center justify-center gap-1"
+                  style={{ color: p.color, backgroundColor: p.colorLight }}
                 >
-                  <img src={p.iconBadge} alt={p.name} className="w-8 h-8 object-contain" />
-                </div>
-                <div>
-                  <h3 className="font-heading font-extrabold text-lg" style={{ color: p.color }}>{p.name}</h3>
-                  <p className="text-xs text-slate-500">{p.concern}</p>
-                </div>
-              </div>
-
-              <ul className="space-y-2 mb-4">
-                {p.benefits.map((b, i) => (
-                  <li key={i} className="flex items-start gap-2 text-sm text-slate-600">
-                    <Check className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: "#F2854D" }} strokeWidth={3} />
-                    {b}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="space-y-1 text-xs text-slate-500 border-t border-slate-100 pt-3">
-                <p><span className="font-bold text-[#0f2249]">Sabor:</span> {p.flavor}</p>
-                <p><span className="font-bold text-[#0f2249]">Dosis:</span> {p.dose}</p>
-              </div>
-
-              <button
-                onClick={() => onShowProduct(p.id)}
-                className="mt-4 w-full text-sm font-bold py-2.5 rounded-xl transition-all hover:scale-[1.02] flex items-center justify-center gap-1"
-                style={{ color: p.color, backgroundColor: p.colorLight }}
-              >
-                Ver información técnica <ChevronRight className="w-4 h-4" />
-              </button>
-            </div>
+                  Ver información técnica <ChevronRight className="w-4 h-4" />
+                </button>
+              </AccordionContent>
+            </AccordionItem>
           ))}
-        </div>
+        </Accordion>
       </div>
     </section>
   );
