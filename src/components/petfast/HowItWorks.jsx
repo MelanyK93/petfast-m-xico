@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { IMAGES } from "./productsData";
 
 const STEPS = [
-  { icon: IMAGES.stepIcon1, title: "Coloca", text: "Pon la lámina sobre la lengua de tu mascota.", color: "#7C8AAF" },
+  { icon: IMAGES.stepIcon1, title: "Coloca", text: "Coloca la tira dentro de la boca, sobre la encía o el paladar.", color: "#7C8AAF" },
   { icon: IMAGES.stepIcon2, title: "Se disuelve", text: "En segundos, sin agua ni masticar.", color: "#F2854D" },
   { icon: IMAGES.stepIcon3, title: "Listo", text: "Una vez al día, todos los días. Así de fácil.", color: "#E6123D" },
 ];
