@@ -37,6 +37,7 @@ export const IMAGES = {
   footerImage: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/2344e15c3_Imagen-footer.png",
   footerImageMobile: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/d54f595b9_footerpetfastcelular.png",
   bimedaLogo: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/9cc2ecb81_2024noviembrebimedalogotransparente.png",
+  bimedaVideo: "https://media.base44.com/videos/public/6aac1c5e7b793acd1314051e/50317a59f_VideoinstitucionalBimeda-empresarialenesp.mp4",
   portalWallpaper: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/ab1adba11_Petfast-fondowallpaper.png",
   portalTitle: "/portal-titulo-petfast.png",
   portalFondo: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/103fe4402_Fondo-web.png",
