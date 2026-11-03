@@ -1,11 +1,9 @@
-import React, { useState } from "react";
+import React from "react";
+import { Link } from "react-router-dom";
 import { Instagram, Facebook, Mail, Phone } from "lucide-react";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { IMAGES } from "./productsData";
 
 export default function Footer() {
-  const [open, setOpen] = useState(false);
-
   return (
     <footer id="cupon-footer" className="bg-[#0B1622] text-white/70">
       <div className="w-full">
@@ -56,21 +54,12 @@ export default function Footer() {
 
         <div>
           <h4 className="font-bold text-white mb-3 text-sm uppercase tracking-wide">Legal</h4>
-          <Dialog open={open} onOpenChange={setOpen}>
-            <DialogTrigger asChild>
-              <button className="text-sm hover:text-white underline">Aviso de privacidad</button>
-            </DialogTrigger>
-            <DialogContent>
-              <DialogHeader>
-                <DialogTitle>Aviso de privacidad</DialogTitle>
-              </DialogHeader>
-              <p className="text-sm text-slate-600 leading-relaxed">
-                Los datos que nos compartes en este sitio (nombre, correo, teléfono y datos de contacto) son
-                utilizados únicamente por Bimeda México para fines de contacto comercial relacionados con PETFAST.
-                No compartimos tu información con terceros ajenos a Bimeda.
-              </p>
-            </DialogContent>
-          </Dialog>
+          <Link to="/aviso-de-privacidad" className="block text-sm hover:text-white underline mb-2">
+            Aviso de privacidad
+          </Link>
+          <Link to="/terminos-y-condiciones" className="block text-sm hover:text-white underline">
+            Términos y condiciones
+          </Link>
           <p className="text-xs mt-4">Consulte siempre a su médico veterinario de confianza.</p>
         </div>
       </div>
