@@ -4,6 +4,8 @@ import DistributorSearch from "./DistributorSearch";
 import LocatorMap from "./LocatorMap";
 import DistributorCard from "./DistributorCard";
 import { coordsOf, distanceKm } from "./geo";
+import { PETFAST_ONLINE_URL } from "./distributorsData";
+import { ShoppingCart, ExternalLink } from "lucide-react";
 
 const NEARBY_KM = 80;
 
@@ -131,6 +133,20 @@ export default function DistributorMap() {
           locating={locating}
         />
 
+        <div className="mt-4 flex flex-col sm:flex-row items-center justify-center gap-3 rounded-2xl bg-white p-4 shadow-md border-2 border-[#F2854D]/15">
+          <p className="text-sm font-semibold text-[#0f2249] text-center sm:text-left">
+            ¿Prefieres no salir de casa? Compra PETFAST en línea con envío a todo México.
+          </p>
+          <a
+            href={PETFAST_ONLINE_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-full bg-[#F2854D] text-white text-sm font-bold shadow-md hover:scale-[1.02] transition-transform whitespace-nowrap"
+          >
+            <ShoppingCart className="w-4 h-4" /> Compra PETFAST en línea <ExternalLink className="w-3.5 h-3.5" />
+          </a>
+        </div>
+
         {message && <p className="text-sm font-semibold text-[#0f2249] text-center mt-4">{message}</p>}
 
         {noZone && (
@@ -139,7 +155,9 @@ export default function DistributorMap() {
               Aún no tenemos un distribuidor en tu zona, pero puedes comprar PETFAST en línea con envío a todo México.
             </p>
             <a
-              href="#compra-en-linea"
+              href={PETFAST_ONLINE_URL}
+              target="_blank"
+              rel="noreferrer"
               className="inline-flex items-center justify-center min-h-[48px] px-6 rounded-full bg-[#F2854D] text-white text-sm font-bold shadow-md hover:scale-[1.02] transition-transform"
             >
               Comprar en línea

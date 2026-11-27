@@ -17,7 +17,6 @@ import Footer from "@/components/petfast/Footer";
 import ProductModal from "@/components/petfast/ProductModal";
 import DistributorMap from "@/components/petfast/DistributorMap";
 import OnlineStores from "@/components/petfast/OnlineStores";
-import OnlinePurchase from "@/components/petfast/OnlinePurchase";
 import BecomeDistributor from "@/components/petfast/BecomeDistributor";
 import { X } from "lucide-react";
 
@@ -79,7 +78,6 @@ export default function Home() {
           <InteractiveProducts onShowProduct={setSelectedProduct} />
           <Testimonials />
           <DistributorMap />
-          <OnlinePurchase />
         </>
       ) : (
         <>
@@ -95,7 +93,6 @@ export default function Home() {
               <OnlineStores />
             </div>
           </section>
-          <OnlinePurchase />
           <TrustSection />
           <FAQ />
         </>
