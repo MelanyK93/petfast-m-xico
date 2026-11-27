@@ -8,7 +8,7 @@ export const IMAGES = {
   poster1: "https://media.base44.com/images/public/user_690c42020e9cab5803b3589d/d3ca00f6a_14.png",
   poster2: "https://media.base44.com/images/public/user_690c42020e9cab5803b3589d/66095d63b_15.png",
   lineup: "https://media.base44.com/images/public/user_690c42020e9cab5803b3589d/cb93d2cbe_1.png",
-  mascotMobility: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/8154b64e5_PETFAST-Mobilitystrips.png",
+  mascotMobility: "https://base44.app/api/apps/6aac1c5e7b793acd1314051e/files/mp/public/6aac1c5e7b793acd1314051e/269174434f3b665f2244bd815a137a1a_mascotas-mobility.png",
   mascotMultivitamin: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/4a777f645_PETFAST-multivitamin.png",
   mascotDental: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/64ae73e64_PETFAST-Dentalstrips.png",
   mascotCalming: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/897436174_PETFAST-Calmingstrips.png",
