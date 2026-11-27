@@ -1,9 +1,13 @@
-import React from "react";
+import React, { useState } from "react";
 import { PRODUCTS } from "./productsData";
-import { Check, ChevronRight } from "lucide-react";
+import { FICHAS, SELLOS } from "./fichasData";
+import FichaModal from "./FichaModal";
+import { ChevronRight } from "lucide-react";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
 
 export default function VetProductFamily({ onShowProduct }) {
+  const [fichaProduct, setFichaProduct] = useState(null);
+
   return (
     <section id="familia-vet" className="scroll-mt-20 py-10 px-4 sm:px-6 bg-white">
       <div className="max-w-7xl mx-auto">
@@ -46,7 +50,9 @@ export default function VetProductFamily({ onShowProduct }) {
 
         {/* Ficha técnica de cada producto en acordeón */}
         <Accordion type="single" collapsible className="max-w-4xl mx-auto space-y-3">
-          {PRODUCTS.map((p) => (
+          {PRODUCTS.map((p) => {
+            const ficha = FICHAS[p.id];
+            return (
             <AccordionItem
               key={p.id}
               value={p.id}
@@ -69,34 +75,55 @@ export default function VetProductFamily({ onShowProduct }) {
               </AccordionTrigger>
 
               <AccordionContent className="px-5 sm:px-6 pb-6">
-                <ul className="space-y-2 mb-4">
-                  {p.benefits.map((b, i) => (
-                    <li key={i} className="flex items-start gap-2 text-sm text-slate-600">
-                      <Check className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: "#F2854D" }} strokeWidth={3} />
-                      {b}
-                    </li>
-                  ))}
-                </ul>
+                <p className="text-sm text-slate-600 leading-relaxed mb-4">{ficha.description}</p>
 
-                <div className="space-y-1.5 text-xs text-slate-500 border-t border-slate-100 pt-3">
-                  <p><span className="font-bold text-[#0f2249]">Sabor:</span> {p.flavor}</p>
-                  <p><span className="font-bold text-[#0f2249]">Dosis:</span> {p.dose}</p>
+                <div className="rounded-2xl border border-slate-100 bg-slate-50/70 p-4 mb-4">
+                  <p className="text-xs font-extrabold uppercase tracking-wide text-[#0f2249] mb-1">Fórmula</p>
+                  <p className="text-[11px] font-semibold text-slate-500 mb-2">{ficha.formulaNote}</p>
+                  <ul className="divide-y divide-slate-200/70">
+                    {ficha.formula.map((item, i) => (
+                      <li key={i} className="flex items-start justify-between gap-4 py-1.5">
+                        <span className="text-xs text-slate-600">{item.label}</span>
+                        <span className="text-xs font-bold text-[#0f2249] whitespace-nowrap">{item.value}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="space-y-2 text-xs text-slate-500 mb-4">
+                  <p><span className="font-bold text-[#0f2249]">Ingredientes inactivos:</span> {ficha.inactive}</p>
+                  <p><span className="font-bold text-[#0f2249]">Indicaciones:</span> {ficha.indications}</p>
                   <p><span className="font-bold text-[#0f2249]">Modo de uso:</span> {p.uso}</p>
-                  <p><span className="font-bold text-[#0f2249]">Respaldo:</span> {p.respaldo}</p>
+                  <p><span className="font-bold text-[#0f2249]">Presentación:</span> {ficha.presentation}</p>
+                </div>
+
+                <div className="flex flex-wrap gap-2 mb-4">
+                  {SELLOS.map((s) => (
+                    <span
+                      key={s}
+                      className="text-[10px] font-bold uppercase tracking-wide px-2.5 py-1 rounded-full"
+                      style={{ color: p.color, backgroundColor: p.colorLight }}
+                    >
+                      {s}
+                    </span>
+                  ))}
                 </div>
 
                 <button
-                  onClick={() => onShowProduct(p.id)}
-                  className="mt-4 w-full text-sm font-bold py-2.5 rounded-xl transition-all hover:scale-[1.02] flex items-center justify-center gap-1"
+                  onClick={() => setFichaProduct(p)}
+                  className="mt-1 w-full text-sm font-bold py-2.5 rounded-xl transition-all hover:scale-[1.02] flex items-center justify-center gap-1"
                   style={{ color: p.color, backgroundColor: p.colorLight }}
                 >
                   Ver información técnica <ChevronRight className="w-4 h-4" />
                 </button>
               </AccordionContent>
             </AccordionItem>
-          ))}
+            );
+          })}
         </Accordion>
       </div>
+
+      {fichaProduct && <FichaModal product={fichaProduct} onClose={() => setFichaProduct(null)} />}
     </section>
   );
 }
