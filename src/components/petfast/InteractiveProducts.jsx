@@ -4,11 +4,11 @@ import { PRODUCTS, IMAGES } from "./productsData";
 import { ArrowRight } from "lucide-react";
 
 const PRODUCT_CARDS = {
-  Mobility: IMAGES.productCardMobility,
-  Multivitamin: IMAGES.productCardMultivitamin,
-  Dental: IMAGES.productCardDental,
-  Calming: IMAGES.productCardCalming,
-  Omega: IMAGES.productCardOmega,
+  Mobility: IMAGES.boxMobility,
+  Multivitamin: IMAGES.boxMultivitamin,
+  Dental: IMAGES.boxDental,
+  Calming: IMAGES.boxCalming,
+  Omega: IMAGES.boxOmega,
 };
 
 const PRODUCT_ORDER = ["Mobility", "Dental", "Multivitamin", "Calming", "Omega"];
