@@ -28,14 +28,11 @@ export default function ProductModal({ productId, onClose, onSelectCoupon }) {
 
         <div className="grid grid-cols-1 md:grid-cols-2">
           {/* Mascotas de la línea */}
-          <div
-            className="relative flex items-center justify-center p-6 sm:p-8 min-h-[240px] md:min-h-[420px]"
-            style={{ background: `linear-gradient(160deg, ${product.colorLight} 0%, #ffffff 100%)` }}
-          >
+          <div className="relative min-h-[260px] sm:min-h-[320px] md:min-h-[460px] bg-white overflow-hidden">
             <img
               src={product.mascot}
               alt={`Mascotas PETFAST ${product.name}`}
-              className="w-full max-h-[300px] md:max-h-[360px] object-contain drop-shadow-xl"
+              className="absolute inset-0 w-full h-full object-cover object-center"
             />
             <div
               className="absolute bottom-4 left-4 right-4 md:left-6 md:right-auto rounded-2xl px-4 py-2 text-center shadow-md"
@@ -84,7 +81,7 @@ export default function ProductModal({ productId, onClose, onSelectCoupon }) {
             <button
               onClick={() => onSelectCoupon(product.id)}
               className="w-full min-h-[50px] rounded-full text-white font-heading font-extrabold shadow-lg flex items-center justify-center gap-2 hover:scale-[1.02] transition-transform"
-              style={{ background: `linear-gradient(90deg, ${product.color}, #F2854D)` }}
+              style={{ backgroundColor: product.color }}
             >
               Quiero este producto <ArrowRight className="w-5 h-5" />
             </button>
