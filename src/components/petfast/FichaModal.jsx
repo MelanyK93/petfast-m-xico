@@ -54,6 +54,30 @@ export default function FichaModal({ product, onClose }) {
             ))}
           </div>
 
+          {ficha.formula?.length > 0 && (
+            <div className="rounded-2xl border border-black/5 overflow-hidden mb-5">
+              <div className="px-4 py-2" style={{ backgroundColor: product.color }}>
+                <p className="text-[11px] font-extrabold uppercase tracking-wide text-white">Fórmula</p>
+              </div>
+              <div className="p-4">
+                <p className="text-xs font-semibold text-[#0f2249] mb-3">{ficha.formulaNote}</p>
+                <ul className="space-y-1.5">
+                  {ficha.formula.map((f) => (
+                    <li
+                      key={f.label}
+                      className="flex items-start justify-between gap-3 text-xs text-slate-600 border-b border-dashed border-slate-100 pb-1.5 last:border-0 last:pb-0"
+                    >
+                      <span className="leading-snug">{f.label}</span>
+                      <span className="font-bold whitespace-nowrap" style={{ color: product.color }}>
+                        {f.value}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          )}
+
           <div className="space-y-3 text-xs text-slate-500">
             <p>
               <span className="font-bold text-[#0f2249]">Ingredientes inactivos:</span> {ficha.inactive}
