@@ -81,7 +81,7 @@ export const PRODUCTS = [
     ],
     flavor: "Tocino y maple",
     dose: "1 lámina al día, cualquier tamaño de mascota.",
-    uso: "Coloca la lámina sobre la lengua de tu mascota; se disuelve sola en segundos, sin agua.",
+    uso: "Coloca la lámina sobre la encía o el paladar de tu mascota; se disuelve sola en segundos, sin agua.",
     respaldo: "Fórmula avanzada con UC-II, desarrollada bajo los estándares de calidad de Bimeda.",
   },
   {
@@ -104,7 +104,7 @@ export const PRODUCTS = [
     ],
     flavor: "Maple e hígado",
     dose: "1 lámina al día, cualquier tamaño de mascota.",
-    uso: "Coloca la lámina sobre la lengua de tu mascota; se disuelve sola en segundos, sin agua.",
+    uso: "Coloca la lámina sobre la encía o el paladar de tu mascota; se disuelve sola en segundos, sin agua.",
     respaldo: "Vitaminas y minerales formulados con el respaldo científico de Bimeda.",
   },
   {
@@ -123,7 +123,7 @@ export const PRODUCTS = [
     benefits: ["Refrescante oral inmediato", "Cuidado bucal diario", "Aliento fresco todo el día"],
     flavor: "Menta natural",
     dose: "1 lámina al día, cualquier tamaño de mascota.",
-    uso: "Coloca la lámina sobre la lengua de tu mascota; se disuelve sola en segundos, sin agua.",
+    uso: "Coloca la lámina sobre la encía o el paladar de tu mascota; se disuelve sola en segundos, sin agua.",
     respaldo: "Refrescante oral desarrollado con estándares veterinarios de Bimeda.",
   },
   {
@@ -142,7 +142,7 @@ export const PRODUCTS = [
     benefits: ["Calma en momentos de estrés", "Ideal para viajes y tormentas", "Ayuda en situaciones difíciles"],
     flavor: "Natilla y maple",
     dose: "1 lámina al día, cualquier tamaño de mascota.",
-    uso: "Coloca la lámina sobre la lengua de tu mascota; se disuelve sola en segundos, sin agua.",
+    uso: "Coloca la lámina sobre la encía o el paladar de tu mascota; se disuelve sola en segundos, sin agua.",
     respaldo: "Fórmula calmante avalada por el equipo de innovación en Zoeuticals de Bimeda.",
   },
   {
@@ -161,7 +161,7 @@ export const PRODUCTS = [
     benefits: ["Piel sana y pelaje brillante", "Ayuda con alergias", "Nutrición para el cuidado dermatológico"],
     flavor: "Aceite de salmón",
     dose: "1 lámina al día, cualquier tamaño de mascota.",
-    uso: "Coloca la lámina sobre la lengua de tu mascota; se disuelve sola en segundos, sin agua.",
+    uso: "Coloca la lámina sobre la encía o el paladar de tu mascota; se disuelve sola en segundos, sin agua.",
     respaldo: "Omega marino de alta calidad, respaldado por Bimeda Global Excellence in Animal Health.",
     video: IMAGES.omegaVideo,
   },

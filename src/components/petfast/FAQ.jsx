@@ -4,7 +4,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 const FAQS = [
   {
     q: "¿Cómo se administra una lámina PETFAST?",
-    a: "Solo coloca la lámina sobre la lengua de tu mascota. Se disuelve sola en segundos, sin necesidad de agua ni de mezclarla con alimento.",
+    a: "Solo coloca la lámina sobre la encía o el paladar de tu mascota. Se disuelve sola en segundos, sin necesidad de agua ni de mezclarla con alimento.",
   },
   {
     q: "¿Es seguro para cachorros o gatitos?",

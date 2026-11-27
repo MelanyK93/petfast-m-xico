@@ -77,19 +77,6 @@ export default function VetProductFamily({ onShowProduct }) {
               <AccordionContent className="px-5 sm:px-6 pb-6">
                 <p className="text-sm text-slate-600 leading-relaxed mb-4">{ficha.description}</p>
 
-                <div className="rounded-2xl border border-slate-100 bg-slate-50/70 p-4 mb-4">
-                  <p className="text-xs font-extrabold uppercase tracking-wide text-[#0f2249] mb-1">Fórmula</p>
-                  <p className="text-[11px] font-semibold text-slate-500 mb-2">{ficha.formulaNote}</p>
-                  <ul className="divide-y divide-slate-200/70">
-                    {ficha.formula.map((item, i) => (
-                      <li key={i} className="flex items-start justify-between gap-4 py-1.5">
-                        <span className="text-xs text-slate-600">{item.label}</span>
-                        <span className="text-xs font-bold text-[#0f2249] whitespace-nowrap">{item.value}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
                 <div className="space-y-2 text-xs text-slate-500 mb-4">
                   <p><span className="font-bold text-[#0f2249]">Ingredientes inactivos:</span> {ficha.inactive}</p>
                   <p><span className="font-bold text-[#0f2249]">Indicaciones:</span> {ficha.indications}</p>
