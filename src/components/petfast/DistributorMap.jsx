@@ -1,62 +1,170 @@
-import React, { useMemo, useState } from "react";
-import DistributorLocationsMap from "./DistributorLocationsMap";
-import DistributorCarousel from "./DistributorCarousel";
-import { DISTRIBUTOR_LOCATIONS, DISTRIBUTOR_REGIONS } from "./distributorsData";
+import React, { useEffect, useMemo, useState } from "react";
+import { base44 } from "@/api/base44Client";
+import DistributorSearch from "./DistributorSearch";
+import LocatorMap from "./LocatorMap";
+import DistributorCard from "./DistributorCard";
+import { coordsOf, distanceKm } from "./geo";
 
-const REGION_FILTERS = ["Todos", ...DISTRIBUTOR_REGIONS];
+const NEARBY_KM = 80;
 
 export default function DistributorMap() {
-  const [region, setRegion] = useState("Todos");
+  const [distributors, setDistributors] = useState([]);
+  const [loaded, setLoaded] = useState(false);
+  const [query, setQuery] = useState("");
+  const [anchor, setAnchor] = useState(null);
+  const [center, setCenter] = useState(null);
+  const [userLocation, setUserLocation] = useState(null);
+  const [noZone, setNoZone] = useState(false);
+  const [locating, setLocating] = useState(false);
+  const [message, setMessage] = useState("");
 
-  const locations = useMemo(
-    () => (region === "Todos" ? DISTRIBUTOR_LOCATIONS : DISTRIBUTOR_LOCATIONS.filter((loc) => loc.region === region)),
-    [region]
-  );
+  useEffect(() => {
+    base44.entities.Distribuidor.filter({ activo: true }, { limit: 200 }).then((page) => {
+      setDistributors(page.items);
+      setLoaded(true);
+    });
+  }, []);
+
+  const items = useMemo(() => {
+    const list = distributors.filter((d) => coordsOf(d));
+    if (!anchor) return list.map((d) => ({ d, dist: null }));
+    return list
+      .map((d) => ({ d, dist: distanceKm(anchor, coordsOf(d)) }))
+      .sort((a, b) => a.dist - b.dist);
+  }, [distributors, anchor]);
+
+  const search = () => {
+    const q = query
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .trim();
+    if (!q) {
+      setAnchor(null);
+      setCenter(null);
+      setNoZone(false);
+      setMessage("");
+      return;
+    }
+    const matches = distributors.filter(
+      (d) =>
+        coordsOf(d) &&
+        [d.ciudad, d.estado, d.codigo_postal, d.colonia, d.sucursal, d.nombre].some((f) =>
+          String(f || "")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLowerCase()
+            .includes(q)
+        )
+    );
+    if (matches.length) {
+      const point = coordsOf(matches[0]);
+      setAnchor(point);
+      setCenter(point);
+      setNoZone(false);
+      setUserLocation(null);
+      setMessage(
+        `${matches.length} ${matches.length === 1 ? "distribuidor" : "distribuidores"} en “${query.trim()}”, del más cercano al más lejano.`
+      );
+    } else {
+      setAnchor(null);
+      setCenter(null);
+      setUserLocation(null);
+      setNoZone(true);
+      setMessage("");
+    }
+  };
+
+  const useMyLocation = () => {
+    if (!navigator.geolocation) {
+      setNoZone(true);
+      setMessage("Tu navegador no permite geolocalización. Busca por ciudad o código postal.");
+      return;
+    }
+    setLocating(true);
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const point = [pos.coords.latitude, pos.coords.longitude];
+        const near = distributors.filter((d) => {
+          const c = coordsOf(d);
+          return c && distanceKm(point, c) <= NEARBY_KM;
+        });
+        setUserLocation(point);
+        setAnchor(point);
+        setCenter(point);
+        setNoZone(near.length === 0);
+        setMessage(
+          near.length
+            ? "Estos son los distribuidores autorizados más cercanos a tu ubicación."
+            : ""
+        );
+        setLocating(false);
+      },
+      () => {
+        setLocating(false);
+        setMessage("No pudimos obtener tu ubicación. Busca por ciudad o código postal.");
+      },
+      { timeout: 10000 }
+    );
+  };
 
   return (
     <section id="distribuidores" className="scroll-mt-20 py-14 px-4 sm:px-6 bg-gradient-to-b from-slate-50 to-white">
-      <div className="max-w-5xl mx-auto">
-        <div className="text-center mb-8">
+      <div className="max-w-6xl mx-auto">
+        <div className="text-center mb-6">
           <span className="inline-block text-sm font-extrabold uppercase tracking-[0.2em] text-[#005CB9] mb-2">
             ✦ Distribuidores
           </span>
           <h2 className="font-heading text-4xl md:text-5xl font-extrabold mb-3">
-            <span className="text-[#F2854D]">
-              ¿Dónde conseguir PETFAST?
-            </span>
+            <span className="text-[#F2854D]">Encuentra tu distribuidor PETFAST</span>
           </h2>
+          <p className="text-base sm:text-lg text-slate-500 max-w-2xl mx-auto">
+            Puntos autorizados donde puedes conseguir la línea PETFAST. Busca por ciudad, estado o código postal.
+          </p>
         </div>
 
-        <div className="rounded-3xl bg-white p-5 sm:p-6 shadow-md border-2 border-[#F2854D]/15 mb-5">
-          <p className="font-heading font-extrabold text-xl sm:text-2xl text-[#0f2249] text-center mb-1">
-            ¿Dónde vives?
-          </p>
-          <p className="text-sm sm:text-base text-slate-500 text-center mb-4">
-            Elige tu estado y te mostramos los puntos autorizados más cercanos.
-          </p>
-          <div className="flex flex-wrap justify-center gap-2">
-            {REGION_FILTERS.map((r) => (
-              <button
-                key={r}
-                onClick={() => setRegion(r)}
-                className={`min-h-[44px] px-5 rounded-full font-heading font-extrabold text-sm sm:text-base transition-colors ${
-                  region === r
-                    ? "bg-[#F2854D] text-white shadow-md"
-                    : "bg-slate-100 text-[#0f2249] hover:bg-[#F2854D]/15"
-                }`}
-              >
-                {r === "Todos" ? "Todos los estados" : r}
-              </button>
-            ))}
+        <DistributorSearch
+          value={query}
+          onChange={setQuery}
+          onSubmit={search}
+          onUseLocation={useMyLocation}
+          locating={locating}
+        />
+
+        {message && <p className="text-sm font-semibold text-[#0f2249] text-center mt-4">{message}</p>}
+
+        {noZone && (
+          <div className="mt-4 rounded-2xl bg-gradient-to-br from-[#F2854D]/12 to-[#005CB9]/12 border border-[#F2854D]/25 p-5 text-center">
+            <p className="text-sm sm:text-base font-semibold text-[#0f2249] mb-3">
+              Aún no tenemos un distribuidor en tu zona, pero puedes comprar PETFAST en línea con envío a todo México.
+            </p>
+            <a
+              href="#compra-en-linea"
+              className="inline-flex items-center justify-center min-h-[48px] px-6 rounded-full bg-[#F2854D] text-white text-sm font-bold shadow-md hover:scale-[1.02] transition-transform"
+            >
+              Comprar en línea
+            </a>
           </div>
-        </div>
+        )}
 
-        <DistributorLocationsMap locations={locations} />
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-5 mt-5">
+          <div className="lg:col-span-3">
+            <LocatorMap distributors={distributors} center={center} userLocation={userLocation} />
+          </div>
 
-        <DistributorCarousel locations={locations} />
+          <div className="lg:col-span-2">
+            <div className="flex flex-col gap-3 lg:max-h-[520px] lg:overflow-y-auto lg:pr-1">
+              {items.map(({ d, dist }) => (
+                <DistributorCard key={d.id} distributor={d} distance={dist} />
+              ))}
 
-        <div className="mt-6 rounded-2xl bg-gradient-to-br from-[#7C8AAF]/10 to-[#F2854D]/10 p-4 text-center text-sm text-slate-500 font-semibold">
-          📍 Próximamente más distribuidores en tu ciudad.
+              {loaded && items.length === 0 && (
+                <p className="text-sm text-slate-500 text-center py-8">
+                  Aún no hay distribuidores publicados. Puedes comprar PETFAST en línea con envío a todo México.
+                </p>
+              )}
+            </div>
+          </div>
         </div>
       </div>
     </section>

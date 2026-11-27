@@ -1,0 +1,85 @@
+{
+  "name": "Distribuidor",
+  "type": "object",
+  "properties": {
+    "nombre": {
+      "type": "string"
+    },
+    "sucursal": {
+      "type": "string"
+    },
+    "direccion": {
+      "type": "string"
+    },
+    "colonia": {
+      "type": "string"
+    },
+    "ciudad": {
+      "type": "string"
+    },
+    "estado": {
+      "type": "string"
+    },
+    "codigo_postal": {
+      "type": "string"
+    },
+    "latitud": {
+      "type": "number"
+    },
+    "longitud": {
+      "type": "number"
+    },
+    "telefono": {
+      "type": "string"
+    },
+    "whatsapp": {
+      "type": "string"
+    },
+    "tipo_venta": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "sitio_web": {
+      "type": "string"
+    },
+    "tienda_online_url": {
+      "type": "string"
+    },
+    "google_maps_url": {
+      "type": "string"
+    },
+    "whatsapp_url": {
+      "type": "string"
+    },
+    "activo": {
+      "type": "boolean",
+      "default": true
+    },
+    "notas": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "nombre"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "name": "ProductoOnline",
+  "type": "object",
+  "properties": {
+    "producto": {
+      "type": "string"
+    },
+    "beneficio": {
+      "type": "string"
+    },
+    "tienda": {
+      "type": "string"
+    },
+    "url_compra": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "producto",
+    "url_compra"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

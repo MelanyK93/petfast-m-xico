@@ -1,12 +1,15 @@
 import React, { useState } from "react";
 import { Image } from "@/components/ui/image";
-import { Bone, Sparkles, Smile, Moon, Droplet, Check, ChevronDown } from "lucide-react";
+import { Bone, Sparkles, Smile, Moon, Droplet, Check, ChevronDown, ShoppingCart } from "lucide-react";
+import useOnlineProducts, { findOnlineProduct } from "@/hooks/useOnlineProducts";
 
 const ICONS = { Bone, Sparkles, Smile, Moon, Droplet };
 
 export default function ProductCard({ product }) {
   const [open, setOpen] = useState(false);
   const Icon = ICONS[product.icon];
+  const onlineProducts = useOnlineProducts();
+  const online = findOnlineProduct(onlineProducts, product.id);
 
   return (
     <div
@@ -65,6 +68,17 @@ export default function ProductCard({ product }) {
               {product.respaldo}
             </p>
           </div>
+        )}
+
+        {online && (
+          <a
+            href={online.url_compra}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-3 w-full flex items-center justify-center gap-2 text-sm font-bold min-h-[48px] px-4 rounded-xl bg-[#F2854D] text-white hover:scale-[1.02] transition-transform"
+          >
+            <ShoppingCart className="w-4 h-4" /> Comprar en línea
+          </a>
         )}
       </div>
     </div>

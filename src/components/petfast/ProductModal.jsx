@@ -1,10 +1,13 @@
 import React from "react";
 import { PRODUCTS, IMAGES } from "./productsData";
-import { ArrowRight, X, Check } from "lucide-react";
+import { ArrowRight, X, Check, ShoppingCart } from "lucide-react";
+import useOnlineProducts, { findOnlineProduct } from "@/hooks/useOnlineProducts";
 
 export default function ProductModal({ productId, onClose, onSelectCoupon }) {
+  const onlineProducts = useOnlineProducts();
   const product = PRODUCTS.find((p) => p.id === productId);
   if (!product) return null;
+  const online = findOnlineProduct(onlineProducts, product.id);
 
   return (
     <div
@@ -80,6 +83,17 @@ export default function ProductModal({ productId, onClose, onSelectCoupon }) {
             >
               Quiero este producto <ArrowRight className="w-5 h-5" />
             </button>
+
+            {online && (
+              <a
+                href={online.url_compra}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-2 w-full min-h-[48px] rounded-full border-2 border-[#F2854D] text-[#F2854D] font-heading font-extrabold flex items-center justify-center gap-2 hover:bg-[#F2854D]/10 transition-colors"
+              >
+                <ShoppingCart className="w-5 h-5" /> Comprar en línea
+              </a>
+            )}
           </div>
         </div>
       </div>
