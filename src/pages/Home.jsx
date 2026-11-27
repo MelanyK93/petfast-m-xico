@@ -104,7 +104,7 @@ export default function Home() {
         onSelectCoupon={(id) => {
           setSelectedProduct(null);
           if (mode === "b2c") {
-            openInfoForm(id);
+            setTimeout(() => scrollToId("distribuidores"), 100);
           } else {
             scrollToId("veterinarios");
           }
