@@ -12,7 +12,7 @@ export const IMAGES = {
   mascotMultivitamin: "https://base44.app/api/apps/6aac1c5e7b793acd1314051e/files/mp/public/6aac1c5e7b793acd1314051e/53489898654dfbc8f21bb67dd0b591b4_mascotas-multivitamin.png",
   mascotDental: "https://base44.app/api/apps/6aac1c5e7b793acd1314051e/files/mp/public/6aac1c5e7b793acd1314051e/16ebdeda562e2d5079e08baad3de3aba_mascotas-dental.png",
   mascotCalming: "https://base44.app/api/apps/6aac1c5e7b793acd1314051e/files/mp/public/6aac1c5e7b793acd1314051e/a4928982d77ff1a9af285d0225e2b5b7_mascotas-calming.png",
-  mascotOmega: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/d91b2f7a1_PETFAST-omega.png",
+  mascotOmega: "https://base44.app/api/apps/6aac1c5e7b793acd1314051e/files/mp/public/6aac1c5e7b793acd1314051e/2fca49aa82650022834dd312a37f5a26_mascotas-omega.png",
   logo: "https://media.base44.com/images/public/6aac1c5e7b793acd1314051e/b715e24b6_LOGOPETFAST.png",
   heroVideo: "https://media.base44.com/videos/public/6aac1c5e7b793acd1314051e/04040e794_Petfast-herovideo.mp4",
   heroVideoMobile: "https://media.base44.com/videos/public/6aac1c5e7b793acd1314051e/f04baef26_petfastherosectioncelular.mp4",
