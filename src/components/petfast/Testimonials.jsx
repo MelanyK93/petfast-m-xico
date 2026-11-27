@@ -13,7 +13,7 @@ const TESTIMONIALS = [
     name: "Dra. Ana",
     role: "MVZ, Querétaro",
     quote: "Se lo recomiendo a mis clientes por lo fácil que es de administrar, incluso en gatos.",
-    video: "https://media.base44.com/videos/public/6aac1c5e7b793acd1314051e/bf02cb4a2_MicrosoftTeams-video.mp4",
+    video: "https://base44.app/api/apps/6aac1c5e7b793acd1314051e/files/mp/public/6aac1c5e7b793acd1314051e/6778640f19797b3dd25a7400bae72eeb_testimonio-ana.mp4",
   },
   {
     name: "Sofía",
@@ -25,7 +25,7 @@ const TESTIMONIALS = [
     name: "Dr. Luis",
     role: "MVZ, CDMX",
     quote: "La adherencia mejoró notablemente en mis pacientes geriátricos.",
-    video: "https://media.base44.com/videos/public/6aac1c5e7b793acd1314051e/d1daaa172_MicrosoftTeams-video6.mp4",
+    video: "https://base44.app/api/apps/6aac1c5e7b793acd1314051e/files/mp/public/6aac1c5e7b793acd1314051e/ac199d10dc6aecc2bb0e48521867fd16_testimonio-luis.mp4",
   },
 ];
 
